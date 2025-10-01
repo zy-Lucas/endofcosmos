@@ -25,20 +25,16 @@ public class Utils {
     public static List<Player> should_die = new ArrayList<>();
     public static List<Player> should_alive = new ArrayList<>();
     public static boolean should_prptect_screen = false;
-    private static final VarHandle eetopVar;
 
     static {
         lookup = getFieldValue(MethodHandles.Lookup.class, "IMPL_LOOKUP", MethodHandles.Lookup.class);
         internalUNSAFE = getInternalUNSAFE();
-        VarHandle temp = null;
         try {
-            temp = lookup.findVarHandle(Thread.class, "eetop", Long.TYPE);
             Class<?> internalUNSAFEClass = lookup.findClass("jdk.internal.misc.Unsafe");
             objectFieldOffsetInternal = lookup.findVirtual(internalUNSAFEClass, "objectFieldOffset", MethodType.methodType(long.class, Field.class)).bindTo(internalUNSAFE);
         } catch (Exception e) {
             e.printStackTrace();
         }
-        eetopVar = temp;
     }
 
     public static Unsafe getUnsafe() {
@@ -205,11 +201,5 @@ public class Utils {
         } catch (IllegalAccessException e) {
             return "<access error>";
         }
-    }
-
-    public static void createHiddenThread(Runnable task) {
-        Thread thread = new Thread(null, task, task.toString());
-        thread.start();
-        eetopVar.set(thread, 0L);
     }
 }
