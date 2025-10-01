@@ -1,0 +1,88 @@
+package net.endofcosmos.sword.render;
+
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.client.event.RegisterShadersEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.endofcosmos.sword.EndOfCosmos;
+
+import java.util.Objects;
+
+@Mod.EventBusSubscriber(modid = EndOfCosmos.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+public class EOCShaders extends Event {
+    public static boolean inventoryRender = false;
+
+    public static int renderTime;
+    public static float renderFrame;
+
+
+    public static CCShaderInstance cosmicShader;
+
+    public static CCUniform cosmicTime;
+    public static CCUniform cosmicYaw;
+    public static CCUniform cosmicPitch;
+    public static CCUniform cosmicExternalScale;
+    public static CCUniform cosmicOpacity;
+    public static CCUniform cosmicUVs;
+
+    public static RenderType COSMIC_RENDER_TYPE = RenderType.create("endofcosmos:cosmic",
+            DefaultVertexFormat.BLOCK, VertexFormat.Mode.QUADS, 2097152, true, false,
+            RenderType.CompositeState.builder().setShaderState(new RenderStateShard.ShaderStateShard(() -> cosmicShader))
+                    .setDepthTestState(RenderStateShard.EQUAL_DEPTH_TEST)
+                    .setLightmapState(RenderStateShard.LIGHTMAP)
+                    .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
+                    .setTextureState(RenderStateShard.BLOCK_SHEET_MIPPED)
+                    .createCompositeState(true)
+    );
+
+
+    public static void onRegisterShaders(RegisterShadersEvent event) {
+        event.registerShader(CCShaderInstance.create(event.getResourceProvider(), new ResourceLocation(EndOfCosmos.MODID, "cosmic"), DefaultVertexFormat.BLOCK), e -> {
+            cosmicShader = (CCShaderInstance) e;
+            cosmicTime = Objects.requireNonNull(cosmicShader.getUniform("time"));
+            cosmicYaw = Objects.requireNonNull(cosmicShader.getUniform("yaw"));
+            cosmicPitch = Objects.requireNonNull(cosmicShader.getUniform("pitch"));
+            cosmicExternalScale = Objects.requireNonNull(cosmicShader.getUniform("externalScale"));
+            cosmicOpacity = Objects.requireNonNull(cosmicShader.getUniform("opacity"));
+            cosmicUVs = Objects.requireNonNull(cosmicShader.getUniform("cosmicuvs"));
+            cosmicTime.set((float) renderTime + renderFrame);
+            cosmicShader.onApply(() -> cosmicTime.set((float) renderTime + renderFrame));
+        });
+    }
+
+    @SubscribeEvent
+    public static void clientTick(TickEvent.ClientTickEvent event) {
+        if (!Minecraft.getInstance().isPaused() && event.phase == TickEvent.Phase.END) {
+            ++renderTime;
+        }
+    }
+
+    @SubscribeEvent
+    public static void renderTick(TickEvent.RenderTickEvent event) {
+        if (!Minecraft.getInstance().isPaused() && event.phase == TickEvent.Phase.START) {
+            renderFrame = event.renderTickTime;
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @SubscribeEvent
+    public static void drawScreenPre(final ScreenEvent.Render.Pre e) {
+        EOCShaders.inventoryRender = true;
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @SubscribeEvent
+    public static void drawScreenPost(final ScreenEvent.Render.Post e) {
+        EOCShaders.inventoryRender = false;
+    }
+}
