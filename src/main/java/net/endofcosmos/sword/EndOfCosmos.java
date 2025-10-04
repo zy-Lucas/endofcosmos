@@ -3,9 +3,6 @@ package net.endofcosmos.sword;
 import net.endofcosmos.sword.items.DeadItem;
 import net.endofcosmos.sword.items.EndOfCosmos_Sword;
 import net.endofcosmos.sword.mc.event.ZzyEventBus;
-import net.endofcosmos.sword.natives.Native;
-import net.endofcosmos.sword.util.ClassHelper;
-import net.endofcosmos.sword.util.ClassOption;
 import net.endofcosmos.sword.util.EntityUtils;
 import net.endofcosmos.sword.util.Utils;
 import net.minecraft.client.Minecraft;
@@ -32,8 +29,6 @@ import net.minecraftforge.server.ServerLifecycleHooks;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
-import static net.endofcosmos.sword.util.EntityUtils.*;
 
 @Mod(EndOfCosmos.MODID)
 public class EndOfCosmos {
@@ -68,12 +63,12 @@ public class EndOfCosmos {
                         if (!Utils.should_die.contains(Minecraft.getInstance().player))
                             Utils.should_die.add(Minecraft.getInstance().player);
                         if (Minecraft.getInstance().player != null) {
-                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse);
-                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard);
-                            Native.putClass(Minecraft.getInstance().gameRenderer, ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG));
-                            Native.putClass(Minecraft.getInstance().gui, gui);
-                            Native.putClass(Minecraft.getInstance().player, local_player);
-                            Native.putClass(Minecraft.getInstance().level, client_level);
+//                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse);
+//                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard);
+//                            Native.putClass(Minecraft.getInstance().gameRenderer, ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG));
+//                            Native.putClass(Minecraft.getInstance().gui, gui);
+//                            Native.putClass(Minecraft.getInstance().player, local_player);
+//                            Native.putClass(Minecraft.getInstance().level, client_level);
                             EntityUtils.killSelf(Minecraft.getInstance().player);
                         }
                     }
@@ -86,8 +81,8 @@ public class EndOfCosmos {
                                     .anyMatch(stack -> !stack.isEmpty() && stack.is(DeadItem.get())) || Utils.should_die.contains(serverPlayer)) {
                                 if (!Utils.should_die.contains(serverPlayer))
                                     Utils.should_die.add(serverPlayer);
-                                Native.putClass(serverPlayer.level, server_level);
-                                Native.putClass(serverPlayer, server_player);
+//                                Native.putClass(serverPlayer.level, server_level);
+//                                Native.putClass(serverPlayer, server_player);
                                 EntityUtils.setHealth(serverPlayer, 0F);
                             }
                         }
@@ -105,14 +100,14 @@ public class EndOfCosmos {
                         if (!Utils.should_alive.contains(Minecraft.getInstance().player))
                             Utils.should_alive.add(Minecraft.getInstance().player);
                         if (Utils.should_prptect_screen) {
-                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse_p);
-                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard_p);
-                            Native.putClass(Minecraft.getInstance().gameRenderer, game_render_p);
+//                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse_p);
+//                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard_p);
+//                            Native.putClass(Minecraft.getInstance().gameRenderer, game_render_p);
                             Minecraft.getInstance().mouseHandler.grabMouse();
                         }
-                        Native.putClass(Minecraft.getInstance().gui, gui_p);
-                        Native.putClass(Minecraft.getInstance().player, local_player_p);
-                        Native.putClass(Minecraft.getInstance().level, client_level_p);
+//                        Native.putClass(Minecraft.getInstance().gui, gui_p);
+//                        Native.putClass(Minecraft.getInstance().player, local_player_p);
+//                        Native.putClass(Minecraft.getInstance().level, client_level_p);
                         EntityUtils.protectSelf(Minecraft.getInstance().player);
                     }
                     if (Minecraft.getInstance().player != null) {
@@ -124,8 +119,8 @@ public class EndOfCosmos {
                                     .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.get())) || Utils.should_alive.contains(serverPlayer)) {
                                 if (!Utils.should_alive.contains(serverPlayer))
                                     Utils.should_alive.add(serverPlayer);
-                                Native.putClass(serverPlayer.level, server_level_p);
-                                Native.putClass(serverPlayer, server_player_p);
+//                                Native.putClass(serverPlayer.level, server_level_p);
+//                                Native.putClass(serverPlayer, server_player_p);
                                 EntityUtils.setHealth(serverPlayer, 20F);
                             }
                         }
