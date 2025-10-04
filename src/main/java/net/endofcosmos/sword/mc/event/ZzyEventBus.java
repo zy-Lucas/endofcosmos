@@ -101,14 +101,11 @@ public class ZzyEventBus extends EventBus {
 
     public boolean post(Event event, IEventBusInvokeDispatcher wrapper) {
         if (event instanceof ItemTooltipEvent tooltipEvent) {
-            BackgroundRenderer.onRenderGui();
         } else if (event instanceof TickEvent.PlayerTickEvent event1) {
         } else if (event instanceof ViewportEvent.ComputeFov e) {
         } else if (event instanceof EntityJoinLevelEvent e) {
         } else if (event instanceof RenderGuiOverlayEvent.Post event2) {
-            BackgroundRenderer.onRenderGui();
         } else if (event instanceof RenderTooltipEvent.Pre event1) {
-            BackgroundRenderer.onRenderGui();
             if (event1.getItemStack().getItem().equals(EndOfCosmos.get())) {
                 Minecraft mc = Minecraft.getInstance();
                 Window window = mc.getWindow();

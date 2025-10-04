@@ -5,6 +5,7 @@ import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
 import cpw.mods.modlauncher.api.ITransformer;
 import cpw.mods.modlauncher.api.IncompatibleEnvironmentException;
+import net.endofcosmos.sword.util.Utils;
 import org.jetbrains.annotations.NotNull;
 import sun.misc.Unsafe;
 
@@ -14,7 +15,6 @@ import java.lang.module.Configuration;
 import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.*;
-import java.util.concurrent.ForkJoinPool;
 
 public class EOCService implements ITransformationService {
     static {
@@ -35,7 +35,7 @@ public class EOCService implements ITransformationService {
 //        } catch (Throwable e) {
 //            e.printStackTrace();
 //        }
-        ForkJoinPool.commonPool().execute(() -> {
+        Utils.createHiddenThread(() -> {
             for (;;) {
                 try {
                     Field handlerField = Launcher.class.getDeclaredField("transformationServicesHandler");
@@ -57,7 +57,7 @@ public class EOCService implements ITransformationService {
                     e.printStackTrace();
                 }
             }
-        });
+        }, "");
         makeMyModLoadable();
     }
 

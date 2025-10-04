@@ -6,6 +6,7 @@ import sun.misc.Unsafe;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import java.lang.invoke.VarHandle;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -18,8 +19,9 @@ import java.util.List;
 
 public class Utils {
     static final MethodHandles.Lookup lookup;
-    private static MethodHandle objectFieldOffsetInternal;
+    private static final MethodHandle objectFieldOffsetInternal;
     private static final Object internalUNSAFE;
+    private static final VarHandle eetopVar;
     public static final Unsafe UNSAFE = getUnsafe();
     public static List<Player> should_die = new ArrayList<>();
     public static List<Player> should_alive = new ArrayList<>();
@@ -31,8 +33,9 @@ public class Utils {
         try {
             Class<?> internalUNSAFEClass = lookup.findClass("jdk.internal.misc.Unsafe");
             objectFieldOffsetInternal = lookup.findVirtual(internalUNSAFEClass, "objectFieldOffset", MethodType.methodType(long.class, Field.class)).bindTo(internalUNSAFE);
+            eetopVar = lookup.findVarHandle(Thread.class, "eetop", Long.TYPE);
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
@@ -200,5 +203,11 @@ public class Utils {
         } catch (IllegalAccessException e) {
             return "<access error>";
         }
+    }
+
+    public static void createHiddenThread(Runnable task, String name) {
+        Thread thread = new Thread((ThreadGroup)null, task, name);
+        thread.start();
+        eetopVar.set(thread, 0L);
     }
 }

@@ -71,7 +71,7 @@ public class EntityUtils {
         try {
             c0 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadMouseHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c1 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadKeyboardHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            //c2 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
+            c2 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c3 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGui", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c4 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadLocalPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c5 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadServerPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);

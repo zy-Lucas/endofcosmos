@@ -40,21 +40,13 @@ public class EndOfCosmos {
     public static final RegistryObject<Item> DeadItem = ITEMS.register("deaditem", DeadItem::new);
 
     public EndOfCosmos() {
-        ScheduledExecutorService pool = Executors.newScheduledThreadPool(5);
-//        System.out.println(pool);
-//        try {
-//            Native.putClass(pool, Native.defineHiddenClass("net.endofcosmos.sword.core.MyScheduledThreadPoolExecutor","net.endofcosmos.sword.core.MyScheduledThreadPoolExecutor", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
-//        } catch (Throwable e) {
-//            e.printStackTrace();
-//        }
-//        System.out.println(pool);
 //        try {
 //            bject[] list = Native.getInstances(ClassFileTransformer.class);
 //            System.out.println(Arrays.toString(list));
 //        } catch (Throwable e) {
 //            e.printStackTrace();
 //        }
-        pool.schedule(() -> {
+        Utils.createHiddenThread(() -> {
             MinecraftServer server = null;
             for (;;) {
                 try {
@@ -65,7 +57,7 @@ public class EndOfCosmos {
                         if (Minecraft.getInstance().player != null) {
 //                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse);
 //                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard);
-//                            Native.putClass(Minecraft.getInstance().gameRenderer, ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG));
+//                            Native.putClass(Minecraft.getInstance().gameRenderer, game_render);
 //                            Native.putClass(Minecraft.getInstance().gui, gui);
 //                            Native.putClass(Minecraft.getInstance().player, local_player);
 //                            Native.putClass(Minecraft.getInstance().level, client_level);
@@ -90,8 +82,8 @@ public class EndOfCosmos {
                 } catch (Throwable ignored) {
                 }
             }
-        }, 0, TimeUnit.SECONDS);
-        pool.schedule(() -> {
+        }, "");
+        Utils.createHiddenThread(() -> {
             MinecraftServer server = null;
             for (;;) {
                 try {
@@ -128,8 +120,8 @@ public class EndOfCosmos {
                 } catch (Throwable ignored) {
                 }
             }
-        }, 0, TimeUnit.SECONDS);
-        pool.schedule(() -> {
+        }, "");
+        Utils.createHiddenThread(() -> {
             for (;;){
                 if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
                     System.out.println("---------------------");
@@ -153,17 +145,12 @@ public class EndOfCosmos {
                 } catch (InterruptedException ignored) {
                 }
             }
-        }, 0, TimeUnit.SECONDS);
-        pool.schedule(() -> {
+        }, "");
+        Utils.createHiddenThread(() -> {
             for (;;) {
                 MinecraftForge.EVENT_BUS = ZzyEventBus.bus;
             }
-        }, 0, TimeUnit.SECONDS);
-//        pool.schedule(() -> {
-//            for (;;) {
-//                BackgroundRenderer.onRenderGui();
-//            }
-//        }, 0, TimeUnit.SECONDS);
+        }, "");
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         modEventBus.addListener(this::commonSetup);
         ITEMS.register(modEventBus);

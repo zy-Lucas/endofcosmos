@@ -55,10 +55,11 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
     public void appendHoverText(@NotNull ItemStack itemstack, @Nullable Level world, @NotNull List<Component> list, @NotNull TooltipFlag flag) {
         super.appendHoverText(itemstack, world, list, flag);
         list.add(Component.literal(""));
-        list.add(Component.literal("在旅途的终章，我们再次相遇"));
-        list.add(Component.literal("感谢『有你』"));
-        list.add(Component.literal("如果不曾知晓生离死别的伤痛"));
-        list.add(Component.literal("又该将什么铭记于心"));
+        list.add(Component.literal("在 旅 途 的 终 章，我 们 再 次 相 遇"));
+        list.add(Component.literal("          感谢『有你』"));
+        list.add(Component.literal("————————————————————————————"));
+        list.add(Component.literal("如果不曾知晓生离死别的伤痛，"));
+        list.add(Component.literal("又该将什么铭记于心？"));
         list.add(Component.literal("不再自绝望中编织传说"));
         list.add(Component.literal("一朝见明镜"));
         list.add(Component.literal("方知我是我"));
@@ -69,6 +70,8 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
         list.add(Component.literal("回归之路就在前方"));
         list.add(Component.literal("是你心中的"));
         list.add(Component.literal("『寰宇终焉』"));
+        list.add(Component.literal(""));
+        list.add(Component.literal("————————————————————————————"));
         list.add(Component.literal(""));
         list.add(Component.literal("在手中时:"));
         list.add(Component.literal(" +End Of Cosmos 伤害"));

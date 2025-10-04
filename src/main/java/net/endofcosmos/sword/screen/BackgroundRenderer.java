@@ -1,6 +1,5 @@
 package net.endofcosmos.sword.screen;
 
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -29,22 +28,19 @@ public class BackgroundRenderer {
                 glTextureId = mc.getTextureManager().getTexture(TEXTURE).getId();
             }
 
-            int screenWidth = mc.getWindow().getGuiScaledWidth();
+            int screenWidth  = mc.getWindow().getGuiScaledWidth();
             int screenHeight = mc.getWindow().getGuiScaledHeight();
 
-            int imgWidth = 2833;
+            int imgWidth  = 2833;
             int imgHeight = 1594;
 
             float scale = Math.max((float) screenWidth / imgWidth, (float) screenHeight / imgHeight);
-            int drawW = (int) (imgWidth * scale);
+            int drawW = (int) (imgWidth  * scale);
             int drawH = (int) (imgHeight * scale);
-            int left = (screenWidth - drawW) / 2;
-            int top = (screenHeight - drawH) / 2;
+            int left = (screenWidth  - drawW) / 2;
+            int top  = (screenHeight - drawH) / 2;
 
-            RenderSystem.enableBlend();
-            RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
             RenderSystem.setShaderTexture(0, TEXTURE);
-            RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
             Tesselator tess = Tesselator.getInstance();
             BufferBuilder buf = tess.getBuilder();
@@ -55,7 +51,6 @@ public class BackgroundRenderer {
             buf.vertex(left, top, 0).uv(0, 0).endVertex();
             tess.end();
 
-            RenderSystem.disableBlend();
         } catch (Exception e) {
             e.printStackTrace();
         }

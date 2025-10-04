@@ -20,8 +20,8 @@ import java.util.function.Function;
 public class FuckFont1 extends Font {
     public static List<String> tips = new ArrayList<>();
     static {
-        tips.add("如果不曾知晓生死别离");
-        tips.add("又该将什么铭记于心");
+        tips.add("如果不曾知晓生离死别的伤痛，");
+        tips.add("又该将什么铭记于心？");
         tips.add("不再自绝望中编织传说");
         tips.add("于最炽烈的代码中『重生』");
         tips.add("『寰宇终焉』");
@@ -72,7 +72,7 @@ public class FuckFont1 extends Font {
             // 修改颜色计算：浅粉(饱和度0.6) → 白(饱和度0)
             float progress = (time * cycleSpeed + index * 0.05f) % 1.0f; // 0~1循环
             float saturation = 0.6f * (1.0f - progress); // 饱和度从0.6线性降到0
-            int color = Mth.hsvToRgb(0.95f, saturation, 1.0f); // 关键修改：色调H=0.95（浅粉色）
+            int color = Mth.hsvToRgb(0.95f, saturation, 1.0f); // 色调H=0.95（浅粉色）
 
             // 主文本 + 半透明残影（增强立体感）
             if (tips.contains(text)) {
@@ -85,7 +85,7 @@ public class FuckFont1 extends Font {
                 super.drawInBatch(s, x + 0.852F, y, c, dropShadow, matrix4f, multiBufferSource, mode, i, i1);
             }
             x += width(s);
-            if (text.contains("starlight"))
+            if (text.contains("starlight/Endofcosmos/ZY/Arisen"))
                 multiBufferSource.getBuffer(RenderType.glint());
         }
         return (int) x;
