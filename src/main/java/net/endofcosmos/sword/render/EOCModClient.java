@@ -1,5 +1,6 @@
 package net.endofcosmos.sword.render;
 
+import net.endofcosmos.sword.EndOfCosmos;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
@@ -9,7 +10,6 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.endofcosmos.sword.EndOfCosmos;
 
 import java.io.IOException;
 

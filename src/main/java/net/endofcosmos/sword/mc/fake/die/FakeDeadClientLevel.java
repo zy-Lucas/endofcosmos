@@ -1,6 +1,7 @@
 package net.endofcosmos.sword.mc.fake.die;
 
 import com.google.common.collect.Iterables;
+import net.endofcosmos.sword.mc.classes.ZyLevelCallback;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -24,7 +25,6 @@ import net.minecraft.world.level.entity.TransientEntitySectionManager;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Scoreboard;
-import net.endofcosmos.sword.mc.classes.ZyLevelCallback;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;

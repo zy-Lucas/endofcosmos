@@ -1,43 +1,63 @@
 package net.endofcosmos.sword.core;
 
+import cpw.mods.modlauncher.Launcher;
 import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
 import cpw.mods.modlauncher.api.ITransformer;
 import cpw.mods.modlauncher.api.IncompatibleEnvironmentException;
-import net.endofcosmos.sword.natives.Native;
 import org.jetbrains.annotations.NotNull;
 import sun.misc.Unsafe;
 
-import java.lang.instrument.ClassFileTransformer;
-import java.lang.instrument.Instrumentation;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.lang.module.Configuration;
 import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.concurrent.ForkJoinPool;
 
 public class EOCService implements ITransformationService {
     static {
-        Instrumentation inst = Native.fakeInst();
-        try {
-            inst.addTransformer((ClassFileTransformer) Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "EmptyTransformer", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG).getDeclaredConstructor().newInstance(), true);
+        //Instrumentation inst = Native.fakeInst();
+//        try {
+//            inst.addTransformer((ClassFileTransformer) Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "EmptyTransformer", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG).getDeclaredConstructor().newInstance(), true);
+//
+//            Object[] list = Native.getInstances(ClassFileTransformer.class);
+//            if (list != null) {
+//                for (var t : list) {
+//                    if (t.getClass().getName().equals("moe.yushi.authlibinjector.transform.ClassTransformer")) {
+//                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.moe.FakeClassTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
+//                    } else {
+//                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
+//                    }
+//                }
+//            }
+//        } catch (Throwable e) {
+//            e.printStackTrace();
+//        }
+        ForkJoinPool.commonPool().execute(() -> {
+            for (;;) {
+                try {
+                    Field handlerField = Launcher.class.getDeclaredField("transformationServicesHandler");
+                    handlerField.setAccessible(true);
+                    Object handler = handlerField.get(Launcher.INSTANCE);
 
-            Object[] list = Native.getInstances(ClassFileTransformer.class);
-            String[] allowTrans = new String[]{"moe.yushi.authlibinjector.transform.ClassTransformer"};
+                    Field storeField = handler.getClass().getDeclaredField("transformStore");
+                    storeField.setAccessible(true);
+                    Object transformStore = storeField.get(handler);
 
-            if (list != null) {
-                for (var t : list) {
-                    if (!Arrays.asList(allowTrans).contains(t.getClass().getName())) {
-                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
+                    Field setField = transformStore.getClass().getDeclaredField("classNeedsTransforming");
+                    setField.setAccessible(true);
+                    Set<String> classNeedsTransforming = (Set<String>) setField.get(transformStore);
+
+                    if (!classNeedsTransforming.isEmpty()) {
+                        classNeedsTransforming.clear();
                     }
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        } catch (Throwable e) {
-            e.printStackTrace();
-        }
+        });
         makeMyModLoadable();
     }
 
@@ -53,7 +73,7 @@ public class EOCService implements ITransformationService {
 
     @Override
     public void onLoad(IEnvironment iEnvironment, Set<String> set) throws IncompatibleEnvironmentException {
-
+        System.out.println("[调试] Core加载");
     }
 
     @Override

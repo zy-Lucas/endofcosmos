@@ -8,9 +8,6 @@ import java.net.URL;
 import java.security.ProtectionDomain;
 
 import static org.objectweb.asm.Opcodes.*;
-import static org.objectweb.asm.Opcodes.ACC_NATIVE;
-import static org.objectweb.asm.Opcodes.ACC_SYNTHETIC;
-import static org.objectweb.asm.Opcodes.ACC_VARARGS;
 
 public class EmptyTransformer implements ClassFileTransformer {
     public EmptyTransformer() {

@@ -1,10 +1,12 @@
 package net.endofcosmos.sword.mc.event;
 
 import com.mojang.blaze3d.platform.Window;
+import net.endofcosmos.sword.screen.BackgroundRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
@@ -18,13 +20,13 @@ import net.minecraftforge.eventbus.api.IEventBusInvokeDispatcher;
 import java.util.List;
 import java.util.Random;
 
-import static net.endofcosmos.sword.EndOfCosmos.MODID;
 import static net.endofcosmos.sword.EndOfCosmos.EndOfCosmos;
+import static net.endofcosmos.sword.EndOfCosmos.MODID;
 
 public class ZzyEventBus extends EventBus {
 
     public static final ZzyEventBus bus = new ZzyEventBus(new BusBuilderImpl());
-    private static final ResourceLocation CUSTOM_IMAGE = new ResourceLocation(MODID, "textures/background.png");
+    private static final ResourceLocation CUSTOM_IMAGE = new ResourceLocation(MODID, "textures/background2.png");
     public int[] colors = new int[]{100, 100};
 
     public ZzyEventBus(BusBuilderImpl busBuilder) {
@@ -99,34 +101,22 @@ public class ZzyEventBus extends EventBus {
 
     public boolean post(Event event, IEventBusInvokeDispatcher wrapper) {
         if (event instanceof ItemTooltipEvent tooltipEvent) {
-            if (tooltipEvent.getItemStack().getItem() == EndOfCosmos.get()) {
-                List<Component> tooltip = tooltipEvent.getToolTip();
-                int size = tooltip.size();
-                Component attackDamage = Component.translatable("attribute.name.generic.attack_damage");
-                String var10000 = RainbowText.makeColour("Infinity ");
-                Component replacementAttackDamage = Component.literal(" " + var10000 + ChatFormatting.DARK_GREEN + "攻击伤害");
-
-                for(int i = 0; i < size; ++i) {
-                    Component line = (Component)tooltip.get(i);
-                    if (line.contains(attackDamage)) {
-                        tooltip.set(i, replacementAttackDamage);
-                    }
-                }
-            }
+            BackgroundRenderer.onRenderGui();
         } else if (event instanceof TickEvent.PlayerTickEvent event1) {
         } else if (event instanceof ViewportEvent.ComputeFov e) {
-
         } else if (event instanceof EntityJoinLevelEvent e) {
-
+        } else if (event instanceof RenderGuiOverlayEvent.Post event2) {
+            BackgroundRenderer.onRenderGui();
         } else if (event instanceof RenderTooltipEvent.Pre event1) {
+            BackgroundRenderer.onRenderGui();
             if (event1.getItemStack().getItem().equals(EndOfCosmos.get())) {
                 Minecraft mc = Minecraft.getInstance();
                 Window window = mc.getWindow();
                 int screenWidth = window.getGuiScaledWidth();
                 int screenHeight = window.getGuiScaledHeight();
 
-                int imgWidth = 10080;
-                int imgHeight = 4320;
+                int imgWidth = 2833;
+                int imgHeight = 1594;
 
                 float scale = Math.max((float) screenWidth / imgWidth, (float) screenHeight / imgHeight);
                 int scaledWidth = (int) (imgWidth * scale);
@@ -138,20 +128,16 @@ public class ZzyEventBus extends EventBus {
                 event1.getGraphics().blit(CUSTOM_IMAGE, startX, startY, 0.0F, 0.0F, scaledWidth, scaledHeight, scaledWidth, scaledHeight);
             }
         } else {
-            if (!(event instanceof RenderTooltipEvent.Color)) {
+            if (!(event instanceof RenderTooltipEvent.Color event1)) {
                 return super.post(event, wrapper);
             }
 
-            RenderTooltipEvent.Color event1 = (RenderTooltipEvent.Color)event;
             if (event1.getItemStack().getItem().equals(EndOfCosmos.get())) {
-                Random randCol = new Random(milliTime());
-                this.colors = new int[]{randCol.nextInt(), randCol.nextInt(), randCol.nextInt()};
-                int r = this.colors[0];
-                int g = this.colors[1];
-                event1.setBackgroundStart(r);
-                event1.setBackgroundEnd(g);
-                event1.setBorderStart(r);
-                event1.setBorderEnd(g);
+                int translucentWhite = 0x80FFFFFF;
+                event1.setBackgroundStart(translucentWhite);
+                event1.setBackgroundEnd(translucentWhite);
+                event1.setBorderStart(translucentWhite);
+                event1.setBorderEnd(translucentWhite);
             }
         }
 

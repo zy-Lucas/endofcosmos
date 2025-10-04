@@ -1,10 +1,10 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "endofcosmos:item/endofcosmos_sword/sword4"
+    "layer0": "endofcosmos:item/endofcosmos_sword/sword5"
   },
   "loader": "endofcosmos:cosmic",
   "cosmic": {
-    "mask": "endofcosmos:mask/endofcosmos_sword"
+    "mask": "endofcosmos:mask/endofcosmos_mask"
   }
 }

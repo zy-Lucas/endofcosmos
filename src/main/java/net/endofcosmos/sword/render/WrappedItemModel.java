@@ -3,6 +3,7 @@ package net.endofcosmos.sword.render;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.endofcosmos.sword.EndOfCosmos;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
@@ -19,7 +20,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.model.data.ModelData;
-import net.endofcosmos.sword.EndOfCosmos;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;

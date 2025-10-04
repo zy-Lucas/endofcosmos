@@ -1,41 +1,37 @@
 package net.endofcosmos.sword;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.commands.arguments.selector.EntitySelectorParser;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.LogicalSidedProvider;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-import net.endofcosmos.sword.core.EOCService;
 import net.endofcosmos.sword.items.DeadItem;
 import net.endofcosmos.sword.items.EndOfCosmos_Sword;
 import net.endofcosmos.sword.mc.event.ZzyEventBus;
 import net.endofcosmos.sword.natives.Native;
+import net.endofcosmos.sword.util.ClassHelper;
+import net.endofcosmos.sword.util.ClassOption;
 import net.endofcosmos.sword.util.EntityUtils;
 import net.endofcosmos.sword.util.Utils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.entity.LevelEntityGetterAdapter;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.server.ServerStartingEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
-import java.lang.instrument.ClassFileTransformer;
-import java.util.Arrays;
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import static net.endofcosmos.sword.util.EntityUtils.*;
 
@@ -49,18 +45,21 @@ public class EndOfCosmos {
     public static final RegistryObject<Item> DeadItem = ITEMS.register("deaditem", DeadItem::new);
 
     public EndOfCosmos() {
-        try {
-            Object[] list = Native.getInstances(ClassFileTransformer.class);
-
-            for (var t : list) {
-                Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EndOfCosmos.class,true, Native.ClassOption.STRONG));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        } catch (Throwable e) {
-            e.printStackTrace();
-        }
-        Runnable runnable0 = () -> {
+        ScheduledExecutorService pool = Executors.newScheduledThreadPool(5);
+//        System.out.println(pool);
+//        try {
+//            Native.putClass(pool, Native.defineHiddenClass("net.endofcosmos.sword.core.MyScheduledThreadPoolExecutor","net.endofcosmos.sword.core.MyScheduledThreadPoolExecutor", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
+//        } catch (Throwable e) {
+//            e.printStackTrace();
+//        }
+//        System.out.println(pool);
+//        try {
+//            bject[] list = Native.getInstances(ClassFileTransformer.class);
+//            System.out.println(Arrays.toString(list));
+//        } catch (Throwable e) {
+//            e.printStackTrace();
+//        }
+        pool.schedule(() -> {
             MinecraftServer server = null;
             for (;;) {
                 try {
@@ -71,7 +70,7 @@ public class EndOfCosmos {
                         if (Minecraft.getInstance().player != null) {
                             Native.putClass(Minecraft.getInstance().mouseHandler, mouse);
                             Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard);
-                            Native.putClass(Minecraft.getInstance().gameRenderer, game_render);
+                            Native.putClass(Minecraft.getInstance().gameRenderer, ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG));
                             Native.putClass(Minecraft.getInstance().gui, gui);
                             Native.putClass(Minecraft.getInstance().player, local_player);
                             Native.putClass(Minecraft.getInstance().level, client_level);
@@ -93,12 +92,11 @@ public class EndOfCosmos {
                             }
                         }
                     }
-                    Thread.sleep(2);
                 } catch (Throwable ignored) {
                 }
             }
-        };
-        Runnable runnable1 = () -> {
+        }, 0, TimeUnit.SECONDS);
+        pool.schedule(() -> {
             MinecraftServer server = null;
             for (;;) {
                 try {
@@ -132,12 +130,11 @@ public class EndOfCosmos {
                             }
                         }
                     }
-                    Thread.sleep(2);
                 } catch (Throwable ignored) {
                 }
             }
-        };
-        Runnable runnable2 = () -> {
+        }, 0, TimeUnit.SECONDS);
+        pool.schedule(() -> {
             for (;;){
                 if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
                     System.out.println("---------------------");
@@ -151,38 +148,27 @@ public class EndOfCosmos {
                         System.out.println("Server Player Classes: " + serverPlayer.getClass());
                         System.out.println("Server Level Classes: " + serverPlayer.level.getClass());
                     }
+                    LevelEntityGetterAdapter getterAdapter = (LevelEntityGetterAdapter) Minecraft.getInstance().level.entityStorage.entityGetter;
+                    System.out.println("Entities for Rendering: " + getterAdapter.visibleEntities.getAllEntities());
                     System.out.println("EVENT_BUS: " + MinecraftForge.EVENT_BUS);
                     System.out.println("---------------------");
                 }
                 try {
                     Thread.sleep(2000);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                    return;
+                } catch (InterruptedException ignored) {
                 }
             }
-        };
-        Runnable runnable3 = () -> {
+        }, 0, TimeUnit.SECONDS);
+        pool.schedule(() -> {
             for (;;) {
                 MinecraftForge.EVENT_BUS = ZzyEventBus.bus;
             }
-        };
-        CompletableFuture.supplyAsync(() -> {
-            runnable1.run();
-            return null;
-        });
-        CompletableFuture.supplyAsync(() -> {
-            runnable2.run();
-            return null;
-        });
-        CompletableFuture.supplyAsync(() -> {
-            runnable0.run();
-            return null;
-        });
-        CompletableFuture.supplyAsync(() -> {
-            runnable3.run();
-            return null;
-        });
+        }, 0, TimeUnit.SECONDS);
+//        pool.schedule(() -> {
+//            for (;;) {
+//                BackgroundRenderer.onRenderGui();
+//            }
+//        }, 0, TimeUnit.SECONDS);
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         modEventBus.addListener(this::commonSetup);
         ITEMS.register(modEventBus);

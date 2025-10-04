@@ -2,6 +2,7 @@ package net.endofcosmos.sword.util;
 
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import net.endofcosmos.sword.EndOfCosmos;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -22,8 +23,6 @@ import net.minecraft.world.level.entity.*;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.entity.PartEntity;
-import net.endofcosmos.sword.EndOfCosmos;
-import net.endofcosmos.sword.natives.Native;
 import org.apache.commons.compress.utils.Sets;
 
 import java.lang.reflect.Field;
@@ -72,7 +71,7 @@ public class EntityUtils {
         try {
             c0 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadMouseHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c1 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadKeyboardHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c2 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
+            //c2 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c3 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGui", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c4 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadLocalPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
             c5 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadServerPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
@@ -532,5 +531,154 @@ public class EntityUtils {
         entity.wasInPowderSnow = false;
         entity.setPose(Pose.STANDING);
         entity.reviveCaps();
+    }
+
+    public static void killEntity(LivingEntity entity) {
+        setHealth(entity, 0F);
+        entity.setHealth(0.0F);
+        entity.deathTime = 20;
+        entity.onRemovedFromWorld();
+        entity.entityData.set(LivingEntity.DATA_HEALTH_ID, 0.0F);
+        LevelChunk chunkLevel = entity.level().getChunk(entity.chunkPosition().x, entity.chunkPosition().z);
+        EntityInLevelCallback inLevelCallback = EntityInLevelCallback.NULL;
+        entity.levelCallback = inLevelCallback;
+        entity.setLevelCallback(inLevelCallback);
+        entity.chunkPosition();
+        ChunkPos.maxFromRegion(0, 0);
+        entity.chunkPosition();
+        ChunkPos.minFromRegion(0, 0);
+        entity.distanceToSqr(0.0, 0.0, 0.0);
+        entity.distanceToSqr(entity);
+        entity.distanceTo(entity);
+        entity.discardFriction = true;
+        entity.fallDistance = Float.MAX_VALUE;
+        entity.damageSources().fellOutOfWorld();
+        entity.chunkPosition().getChessboardDistance(ChunkPos.ZERO);
+        entity.tickDeath();
+        entity.lastHurtMob = entity;
+        entity.chunkPosition().getBlockX(0);
+        entity.chunkPosition().getBlockZ(0);
+        entity.chunkPosition().getBlockAt(0, 0, 0);
+        entity.chunkPosition().getMiddleBlockPosition(0);
+        entity.chunkPosition();
+        ChunkPos.hash(0, 0);
+        chunkLevel.getBlockEntities().remove(entity);
+        chunkLevel.getSection(0);
+        chunkLevel.clearAllBlockEntities();
+
+        if (entity.level instanceof ServerLevel serverLevel) {
+            if (entity instanceof ServerPlayer serverplayer) {
+                ChunkMap chunkMap = serverLevel.getChunkSource().chunkMap;
+                chunkMap.updatePlayerStatus(serverplayer, false);
+
+                for (ChunkMap.TrackedEntity chunkmap$trackedentity : chunkMap.entityMap.values()) {
+                    chunkmap$trackedentity.removePlayer(serverplayer);
+                }
+            }
+        }
+
+        Level var4 = entity.level;
+        if (var4 instanceof ServerLevel serverLevel) {
+            serverLevel.chunkSource.chunkMap.removeEntity(entity);
+            Set<UUID> newKnownUuids = Sets.newHashSet();
+            newKnownUuids.addAll(serverLevel.entityManager.knownUuids);
+            newKnownUuids.remove(entity.getUUID());
+            EntityLookup newAccess = new EntityLookup();
+            for (Entity e : serverLevel.entityManager.visibleEntityStorage.getAllEntities()) {
+                if (e != entity && e.getY() != -999.0) {
+                    newAccess.add(e);
+                }
+            }
+            newAccess.remove(entity);
+            EntitySectionStorage entitySectionStorage = serverLevel.entityManager.sectionStorage;
+            serverLevel.entityManager.visibleEntityStorage = newAccess;
+            serverLevel.entityManager.visibleEntityStorage.remove(entity);
+            serverLevel.entityManager.entityGetter = new LevelEntityGetterAdapter(newAccess, entitySectionStorage);
+            serverLevel.entityManager.knownUuids = newKnownUuids;
+            serverLevel.entityManager.knownUuids.remove(entity);
+            EntityTickList entityTickList = new EntityTickList();
+            for (Entity e : serverLevel.getAllEntities()) {
+                if (e != entity && e.getY() != -999.0) {
+                    entityTickList.add(e);
+                }
+            }
+            entityTickList.remove(entity);
+            serverLevel.entityTickList = entityTickList;
+            serverLevel.entityTickList.remove(entity);
+            entity.updateDynamicGameEventListener(DynamicGameEventListener::remove);
+            Set<Mob> openHashSet = new ObjectOpenHashSet<>();
+            openHashSet.remove(entity);
+            serverLevel.navigatingMobs = openHashSet;
+            serverLevel.navigatingMobs.remove(entity);
+            serverLevel.entityManager.callbacks.onDestroyed(entity);
+            serverLevel.entityManager.loadingInbox.remove(entity);
+            serverLevel.getScoreboard().entityRemoved(entity);
+            entity.gameEvent(GameEvent.ENTITY_DIE);
+        }
+
+        var4 = entity.level;
+        if (var4 instanceof ClientLevel clientLevel) {
+            EntityTickList newList = new EntityTickList();
+            for (Entity e : clientLevel.entitiesForRendering()) {
+                if (e != entity && e.getY() != -999.0) {
+                    newList.add(e);
+                }
+            }
+            clientLevel.tickingEntities = newList;
+            clientLevel.tickingEntities.remove(entity);
+            if (entity.isMultipartEntity()) {
+                PartEntity[] var12 = entity.getParts();
+
+                for (PartEntity<?> part : var12) {
+                    if (part != null) {
+                        clientLevel.partEntities.remove(part.getId());
+                    }
+                }
+            }
+
+            TransientEntitySectionManager<Entity> manager = clientLevel.entityStorage;
+            for (Entity e : manager.entityStorage.getAllEntities()) {
+                if (e != null) {
+                    if (e == entity || e.getY() == -999.0) {
+                        manager.entityStorage.remove(e);
+                    }
+                }
+            }
+            clientLevel.entityStorage = manager;
+        }
+
+        if (entity.level instanceof ServerLevel serverLevel) {
+            ChunkMap chunkMap = serverLevel.getChunkSource().chunkMap;
+            ChunkMap.TrackedEntity tracked = chunkMap.entityMap.remove(entity.getId());
+            if (tracked != null) {
+                for (ServerPlayerConnection connection : tracked.seenBy) {
+                    tracked.serverEntity.removePairing(connection.getPlayer());
+                }
+            }
+        }
+
+        entity.removalReason = Entity.RemovalReason.DISCARDED;
+        entity.entityData.set(LivingEntity.DATA_HEALTH_ID, 0.0F);
+        entity.level().getChunk(entity.chunkPosition().x, entity.chunkPosition().z).getSection(0);
+        entity.setHealth(0.0F);
+        entity.hurtTime = 20;
+        entity.setDiscardFriction(true);
+        entity.hasCustomOutlineRendering((Player) null);
+        entity.setTicksFrozen(999999);
+        entity.setAirSupply(0);
+        entity.teleportTo(999999.0, 999999.0, 999999.0);
+        entity.setRemoved(Entity.RemovalReason.UNLOADED_TO_CHUNK);
+        entity.setRemoved(Entity.RemovalReason.KILLED);
+        entity.setRemoved(Entity.RemovalReason.DISCARDED);
+        entity.setPos(-999.0, -999.0, -999.0);
+        entity.isInPowderSnow = true;
+        entity.wasInPowderSnow = true;
+        entity.onRemovedFromWorld();
+        entity.setPose(Pose.DYING);
+        entity.getActiveEffects().clear();
+        entity.shouldRenderAtSqrDistance(0.0);
+        entity.shouldRender(0.0, 0.0, 0.0);
+        entity.discard();
+        entity.invalidateCaps();
     }
 }
