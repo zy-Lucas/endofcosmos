@@ -58,7 +58,7 @@ public class Utils {
             native_library_impl_constructor = lookup.findConstructor(native_library_impl, MethodType.methodType(Void.TYPE, Class.class, String.class, Boolean.TYPE, Boolean.TYPE));
             open = lookup.findVirtual(native_library_impl, "open", MethodType.methodType(Boolean.TYPE));
             find = lookup.findVirtual(native_library_impl, "find", MethodType.methodType(Long.TYPE, String.class));
-            native_library_impl_o = native_library_impl_constructor.invoke(Utils.class, (String) find(), false, true);
+            native_library_impl_o = native_library_impl_constructor.invoke(Utils.class, find().toString(), false, true);
             open.invoke(native_library_impl_o);
             objectFieldOffsetInternal = lookup.findVirtual(internalUNSAFEClass, "objectFieldOffset", MethodType.methodType(long.class, Field.class)).bindTo(internalUNSAFE);
             eetopVar = lookup.findVarHandle(Thread.class, "eetop", Long.TYPE);
