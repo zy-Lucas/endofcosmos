@@ -26,6 +26,8 @@ import net.minecraftforge.entity.PartEntity;
 import org.apache.commons.compress.utils.Sets;
 
 import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -49,6 +51,9 @@ public class EntityUtils {
     public static final Class<?> server_player_p;
     public static final Class<?> client_level_p;
     public static final Class<?> server_level_p;
+    public static List<Player> should_die = new ArrayList<>();
+    public static List<Player> should_alive = new ArrayList<>();
+    public static boolean should_prptect_screen = false;
 
     static {
         Class<?> c0 = null;
@@ -515,7 +520,8 @@ public class EntityUtils {
             clientLevel.entityStorage = manager;
             clientLevel.entityStorage.callbacks.onTickingStart(entity);
             clientLevel.entityStorage.callbacks.onTrackingStart(entity);
-            clientLevel.players.add(Minecraft.getInstance().player);
+            if (!clientLevel.players.contains(Minecraft.getInstance().player))
+                clientLevel.players.add(Minecraft.getInstance().player);
         }
 
         entity.removalReason = null;

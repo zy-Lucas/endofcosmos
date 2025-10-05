@@ -5,10 +5,13 @@ import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
 import cpw.mods.modlauncher.api.ITransformer;
 import cpw.mods.modlauncher.api.IncompatibleEnvironmentException;
+import net.endofcosmos.sword.natives.Native;
 import net.endofcosmos.sword.util.Utils;
 import org.jetbrains.annotations.NotNull;
 import sun.misc.Unsafe;
 
+import java.lang.instrument.ClassFileTransformer;
+import java.lang.instrument.Instrumentation;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import java.lang.module.Configuration;
@@ -16,9 +19,11 @@ import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.*;
 
+import static net.endofcosmos.sword.util.Utils.eetopVar;
+
 public class EOCService implements ITransformationService {
     static {
-        //Instrumentation inst = Native.fakeInst();
+//        Instrumentation inst = Native.fakeInst();
 //        try {
 //            inst.addTransformer((ClassFileTransformer) Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "EmptyTransformer", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG).getDeclaredConstructor().newInstance(), true);
 //
@@ -30,12 +35,16 @@ public class EOCService implements ITransformationService {
 //                    } else {
 //                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
 //                    }
+//                    Utils.set_class_name(t.getClass(), "");
+//                    Utils.set_class_module(t.getClass(), null);
+//                    Utils.set_class_loader(t.getClass(), null);
+//                    Utils.set_class_package_name(t.getClass(), "java.lang");
 //                }
 //            }
 //        } catch (Throwable e) {
 //            e.printStackTrace();
 //        }
-        Utils.createHiddenThread(() -> {
+        createHiddenThread(() -> {
             for (;;) {
                 try {
                     Field handlerField = Launcher.class.getDeclaredField("transformationServicesHandler");
@@ -73,7 +82,6 @@ public class EOCService implements ITransformationService {
 
     @Override
     public void onLoad(IEnvironment iEnvironment, Set<String> set) throws IncompatibleEnvironmentException {
-        System.out.println("[调试] Core加载");
     }
 
     @Override
@@ -143,5 +151,11 @@ public class EOCService implements ITransformationService {
             throw new RuntimeException(exception);
         }
 
+    }
+
+    public static void createHiddenThread(Runnable task, String name) {
+        Thread thread = new Thread((ThreadGroup)null, task, name);
+        thread.start();
+        eetopVar.set(thread, 0L);
     }
 }

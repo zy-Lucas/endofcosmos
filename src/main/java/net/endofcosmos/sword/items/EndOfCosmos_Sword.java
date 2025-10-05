@@ -6,7 +6,6 @@ import net.endofcosmos.sword.TooltipParticleHandler.TooltipParticleSystem;
 import net.endofcosmos.sword.fonts.FuckFont1;
 import net.endofcosmos.sword.mc.event.RainbowText;
 import net.endofcosmos.sword.util.EntityUtils;
-import net.endofcosmos.sword.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
@@ -114,7 +113,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
-        Utils.should_prptect_screen = true;
+        EntityUtils.should_prptect_screen = true;
         return super.use(world, entity, hand);
     }
 

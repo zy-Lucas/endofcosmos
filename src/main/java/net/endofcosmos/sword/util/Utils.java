@@ -1,6 +1,5 @@
 package net.endofcosmos.sword.util;
 
-import net.minecraft.world.entity.player.Player;
 import sun.misc.Unsafe;
 
 import java.lang.invoke.MethodHandle;
@@ -11,37 +10,24 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.lang.ref.SoftReference;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
-
 
 public class Utils {
-    static final MethodHandles.Lookup lookup;
+    public static final MethodHandles.Lookup lookup;
     private static final MethodHandle objectFieldOffsetInternal;
     private static final Object internalUNSAFE;
-    private static final VarHandle eetopVar;
-    public static final Unsafe UNSAFE = getUnsafe();
-    public static List<Player> should_die = new ArrayList<>();
-    public static List<Player> should_alive = new ArrayList<>();
-    public static boolean should_prptect_screen = false;
+    public static final VarHandle eetopVar;
+    public static final VarHandle class_name;
+    public static final VarHandle class_module;
+    public static final VarHandle class_loader;
+    public static final VarHandle class_data;
+    public static final VarHandle class_package_name;
+    public static final VarHandle class_reflection_data;
+    public static final Unsafe UNSAFE;
 
     static {
-        lookup = getFieldValue(MethodHandles.Lookup.class, "IMPL_LOOKUP", MethodHandles.Lookup.class);
-        internalUNSAFE = getInternalUNSAFE();
-        try {
-            Class<?> internalUNSAFEClass = lookup.findClass("jdk.internal.misc.Unsafe");
-            objectFieldOffsetInternal = lookup.findVirtual(internalUNSAFEClass, "objectFieldOffset", MethodType.methodType(long.class, Field.class)).bindTo(internalUNSAFE);
-            eetopVar = lookup.findVarHandle(Thread.class, "eetop", Long.TYPE);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public static Unsafe getUnsafe() {
-        if (UNSAFE != null)
-            return UNSAFE;
         Unsafe instance = null;
         try {
             Constructor<Unsafe> c = Unsafe.class.getDeclaredConstructor();
@@ -50,7 +36,22 @@ public class Utils {
         } catch (Throwable var3) {
             var3.printStackTrace();
         }
-        return instance;
+        UNSAFE = instance;
+        lookup = getFieldValue(MethodHandles.Lookup.class, "IMPL_LOOKUP", MethodHandles.Lookup.class);
+        internalUNSAFE = getInternalUNSAFE();
+        try {
+            Class<?> internalUNSAFEClass = lookup.findClass("jdk.internal.misc.Unsafe");
+            objectFieldOffsetInternal = lookup.findVirtual(internalUNSAFEClass, "objectFieldOffset", MethodType.methodType(long.class, Field.class)).bindTo(internalUNSAFE);
+            eetopVar = lookup.findVarHandle(Thread.class, "eetop", Long.TYPE);
+            class_name = lookup.findVarHandle(Class.class, "name", String.class);
+            class_module = lookup.findVarHandle(Class.class, "module", Module.class);
+            class_loader = lookup.findVarHandle(Class.class, "classLoader", ClassLoader.class);
+            class_data = lookup.findVarHandle(Class.class, "classData", Object.class);
+            class_package_name = lookup.findVarHandle(Class.class, "packageName", String.class);
+            class_reflection_data = lookup.findVarHandle(Class.class, "reflectionData", SoftReference.class);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private static Object getInternalUNSAFE() {
@@ -209,5 +210,45 @@ public class Utils {
         Thread thread = new Thread((ThreadGroup)null, task, name);
         thread.start();
         eetopVar.set(thread, 0L);
+    }
+
+    public static void set_class_name(Class<?> clazz, String new_name) {
+        class_name.set(clazz, new_name);
+    }
+
+    public static String get_class_name(Class<?> clazz) {
+        return (String) class_name.get(clazz);
+    }
+
+    public static void set_class_module(Class<?> clazz, Module new_class_module) {
+        class_module.set(clazz, new_class_module);
+    }
+
+    public static Module get_class_module(Class<?> clazz) {
+        return (Module) class_module.get(clazz);
+    }
+
+    public static void set_class_loader(Class<?> clazz, ClassLoader new_class_loader) {
+        class_loader.set(clazz, new_class_loader);
+    }
+
+    public static ClassLoader get_class_loader(Class<?> clazz) {
+        return (ClassLoader) class_loader.get(clazz);
+    }
+
+    public static void set_class_data(Class<?> clazz, Object new_class_data) {
+        class_data.set(clazz, new_class_data);
+    }
+
+    public static Object get_class_data(Class<?> clazz) {
+        return class_data.get(clazz);
+    }
+
+    public static void set_class_package_name(Class<?> clazz, String new_package_name) {
+        class_package_name.set(clazz, new_package_name);
+    }
+
+    public static String get_class_package_name(Class<?> clazz) {
+        return (String) class_package_name.get(clazz);
     }
 }

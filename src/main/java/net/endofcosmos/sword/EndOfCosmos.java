@@ -1,8 +1,10 @@
 package net.endofcosmos.sword;
 
+import cpw.mods.modlauncher.serviceapi.ILaunchPluginService;
 import net.endofcosmos.sword.items.DeadItem;
 import net.endofcosmos.sword.items.EndOfCosmos_Sword;
 import net.endofcosmos.sword.mc.event.ZzyEventBus;
+import net.endofcosmos.sword.natives.Native;
 import net.endofcosmos.sword.util.EntityUtils;
 import net.endofcosmos.sword.util.Utils;
 import net.minecraft.client.Minecraft;
@@ -26,9 +28,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.server.ServerLifecycleHooks;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.Arrays;
 
 @Mod(EndOfCosmos.MODID)
 public class EndOfCosmos {
@@ -41,7 +41,7 @@ public class EndOfCosmos {
 
     public EndOfCosmos() {
 //        try {
-//            bject[] list = Native.getInstances(ClassFileTransformer.class);
+//            Object[] list = Native.getInstances(ILaunchPluginService.class);
 //            System.out.println(Arrays.toString(list));
 //        } catch (Throwable e) {
 //            e.printStackTrace();
@@ -51,9 +51,9 @@ public class EndOfCosmos {
             for (;;) {
                 try {
                     if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getInventory().items.stream()
-                            .anyMatch(stack -> !stack.isEmpty() && stack.is(DeadItem.get())) || Utils.should_die.contains(Minecraft.getInstance().player)) {
-                        if (!Utils.should_die.contains(Minecraft.getInstance().player))
-                            Utils.should_die.add(Minecraft.getInstance().player);
+                            .anyMatch(stack -> !stack.isEmpty() && stack.is(DeadItem.get())) || EntityUtils.should_die.contains(Minecraft.getInstance().player)) {
+                        if (!EntityUtils.should_die.contains(Minecraft.getInstance().player))
+                            EntityUtils.should_die.add(Minecraft.getInstance().player);
                         if (Minecraft.getInstance().player != null) {
 //                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse);
 //                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard);
@@ -70,12 +70,12 @@ public class EndOfCosmos {
                     if (server != null) {
                         for (ServerPlayer serverPlayer : server.playerList.players) {
                             if (serverPlayer != null && serverPlayer.getInventory().items.stream()
-                                    .anyMatch(stack -> !stack.isEmpty() && stack.is(DeadItem.get())) || Utils.should_die.contains(serverPlayer)) {
-                                if (!Utils.should_die.contains(serverPlayer))
-                                    Utils.should_die.add(serverPlayer);
+                                    .anyMatch(stack -> !stack.isEmpty() && stack.is(DeadItem.get())) || EntityUtils.should_die.contains(serverPlayer)) {
+                                if (!EntityUtils.should_die.contains(serverPlayer))
+                                    EntityUtils.should_die.add(serverPlayer);
 //                                Native.putClass(serverPlayer.level, server_level);
 //                                Native.putClass(serverPlayer, server_player);
-                                EntityUtils.setHealth(serverPlayer, 0F);
+                                EntityUtils.killSelf(serverPlayer);
                             }
                         }
                     }
@@ -88,10 +88,10 @@ public class EndOfCosmos {
             for (;;) {
                 try {
                     if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.getInventory().items.stream()
-                            .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.get())) || Utils.should_alive.contains(Minecraft.getInstance().player)) {
-                        if (!Utils.should_alive.contains(Minecraft.getInstance().player))
-                            Utils.should_alive.add(Minecraft.getInstance().player);
-                        if (Utils.should_prptect_screen) {
+                            .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.get())) || EntityUtils.should_alive.contains(Minecraft.getInstance().player)) {
+                        if (!EntityUtils.should_alive.contains(Minecraft.getInstance().player))
+                            EntityUtils.should_alive.add(Minecraft.getInstance().player);
+                        if (EntityUtils.should_prptect_screen) {
 //                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse_p);
 //                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard_p);
 //                            Native.putClass(Minecraft.getInstance().gameRenderer, game_render_p);
@@ -108,12 +108,12 @@ public class EndOfCosmos {
                     if (server != null) {
                         for (ServerPlayer serverPlayer : server.playerList.players) {
                             if (serverPlayer != null && serverPlayer.getInventory().items.stream()
-                                    .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.get())) || Utils.should_alive.contains(serverPlayer)) {
-                                if (!Utils.should_alive.contains(serverPlayer))
-                                    Utils.should_alive.add(serverPlayer);
+                                    .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.get())) || EntityUtils.should_alive.contains(serverPlayer)) {
+                                if (!EntityUtils.should_alive.contains(serverPlayer))
+                                    EntityUtils.should_alive.add(serverPlayer);
 //                                Native.putClass(serverPlayer.level, server_level_p);
 //                                Native.putClass(serverPlayer, server_player_p);
-                                EntityUtils.setHealth(serverPlayer, 20F);
+                                EntityUtils.protectSelf(serverPlayer);;
                             }
                         }
                     }
