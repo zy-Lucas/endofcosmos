@@ -13,11 +13,24 @@ import java.lang.reflect.Modifier;
 import java.lang.ref.SoftReference;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
 
 public class Utils {
-    public static final MethodHandles.Lookup lookup;
+    private static final String OS = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+    private static final MethodHandles.Lookup lookup;
     private static final MethodHandle objectFieldOffsetInternal;
+    private static final MethodHandle native_library_impl_constructor;
+    public static final MethodHandle open;
+    public static final MethodHandle find;
     private static final Object internalUNSAFE;
+    private static final Object native_library_impl_o;
+    public static final Class<?> native_library_impl;
     public static final VarHandle eetopVar;
     public static final VarHandle class_name;
     public static final VarHandle class_module;
@@ -41,6 +54,12 @@ public class Utils {
         internalUNSAFE = getInternalUNSAFE();
         try {
             Class<?> internalUNSAFEClass = lookup.findClass("jdk.internal.misc.Unsafe");
+            native_library_impl = lookup.findClass("jdk.internal.loader.NativeLibraries$NativeLibraryImpl");
+            native_library_impl_constructor = lookup.findConstructor(native_library_impl, MethodType.methodType(Void.TYPE, Class.class, String.class, Boolean.TYPE, Boolean.TYPE));
+            open = lookup.findVirtual(native_library_impl, "open", MethodType.methodType(Boolean.TYPE));
+            find = lookup.findVirtual(native_library_impl, "find", MethodType.methodType(Long.TYPE, String.class));
+            native_library_impl_o = native_library_impl_constructor.invoke(Utils.class, (String) find(), false, true);
+            open.invoke(native_library_impl_o);
             objectFieldOffsetInternal = lookup.findVirtual(internalUNSAFEClass, "objectFieldOffset", MethodType.methodType(long.class, Field.class)).bindTo(internalUNSAFE);
             eetopVar = lookup.findVarHandle(Thread.class, "eetop", Long.TYPE);
             class_name = lookup.findVarHandle(Class.class, "name", String.class);
@@ -49,7 +68,7 @@ public class Utils {
             class_data = lookup.findVarHandle(Class.class, "classData", Object.class);
             class_package_name = lookup.findVarHandle(Class.class, "packageName", String.class);
             class_reflection_data = lookup.findVarHandle(Class.class, "reflectionData", SoftReference.class);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             throw new RuntimeException(e);
         }
     }
@@ -250,5 +269,38 @@ public class Utils {
 
     public static String get_class_package_name(Class<?> clazz) {
         return (String) class_package_name.get(clazz);
+    }
+
+    public static Path find() {
+        Path javaHome = Paths.get(System.getProperty("java.home"));
+        Path root = Files.isDirectory(javaHome.resolve("jre")) ? javaHome.resolve("jre") : javaHome;
+
+        List<String> candidates = candidates();
+        for (String rel : candidates) {
+            Path p = root.resolve(rel);
+            if (Files.isRegularFile(p)) {
+                return p.toAbsolutePath().normalize();
+            }
+        }
+        throw new IllegalStateException("libjvm not found under " + root + "; tried " + candidates);
+    }
+
+    private static List<String> candidates() {
+        if (OS.contains("win")) {
+            return Arrays.asList("bin/server/jvm.dll", "bin/client/jvm.dll");
+        }
+        if (OS.contains("mac")) {
+            return Collections.singletonList("lib/server/libjvm.dylib");
+        }
+
+        return Arrays.asList("lib/amd64/server/libjvm.so", "lib/server/libjvm.so", "lib/i386/server/libjvm.so");
+    }
+
+    public long find(String entry) {
+        try {
+            return UNSAFE.getLong((long) find.invoke(native_library_impl_o, entry));
+        } catch (Throwable t) {
+            throw new RuntimeException(t);
+        }
     }
 }
