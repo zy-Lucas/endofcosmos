@@ -24,15 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.io.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.code.NMethod;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
 
 /** ScopeDescs contain the information that makes source-level
     debugging of nmethods possible; each scopeDesc describes a method

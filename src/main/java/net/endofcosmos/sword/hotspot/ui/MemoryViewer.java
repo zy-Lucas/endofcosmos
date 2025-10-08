@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.awt.event.*;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+
 import javax.swing.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.ui.GraphicsUtilities;
-import net.endofcosmos.sword.hotspot.ui.MemoryPanel;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /** Wraps a MemoryPanel with a field allowing the user to type in an
     address. */

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFHeader;
-
 /** Top-level interface modeling the information stored in either a
     Portable Executable or object file. */
 

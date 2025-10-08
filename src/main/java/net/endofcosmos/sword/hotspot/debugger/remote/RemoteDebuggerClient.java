@@ -24,19 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote;
 
-import java.rmi.*;
-import java.util.*;
-import java.lang.reflect.*;
-
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteAddress;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebugger;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteOopHandle;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteThreadFactory;
-import net.endofcosmos.sword.hotspot.debugger.remote.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.ppc64.*;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.debugger.remote.amd64.RemoteAMD64ThreadFactory;
+import net.endofcosmos.sword.hotspot.debugger.remote.ppc64.RemotePPC64ThreadFactory;
+import net.endofcosmos.sword.hotspot.debugger.remote.x86.RemoteX86ThreadFactory;
+
+import java.lang.reflect.Constructor;
+import java.rmi.RemoteException;
+import java.util.List;
+import java.util.Map;
 
 /** An implementation of Debugger which wraps a
     RemoteDebugger, providing remote debugging via RMI.

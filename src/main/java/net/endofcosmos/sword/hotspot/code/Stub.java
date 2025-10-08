@@ -24,11 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.io.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.runtime.VMObject;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.io.PrintStream;
 
 /** A port of the VM's Stub mechanism. Note that the separation of
     Stub and StubInterface (done in the VM to save space) is not

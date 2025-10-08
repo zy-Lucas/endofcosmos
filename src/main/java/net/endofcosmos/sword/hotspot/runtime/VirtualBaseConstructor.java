@@ -24,15 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
-import net.endofcosmos.sword.hotspot.runtime.InstanceConstructor;
-import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
-import net.endofcosmos.sword.hotspot.types.*;
 import net.endofcosmos.sword.hotspot.HotSpotTypeDataBase;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
 /** This provides a factory to create instances where the base virtual
  * type is know and the expected subclasses are within a particular

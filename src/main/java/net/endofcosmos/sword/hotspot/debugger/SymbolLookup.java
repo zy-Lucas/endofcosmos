@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.debugger.OopHandle;
-
 public interface SymbolLookup {
   /** Looks up the given symbol in the context of the given object.
 

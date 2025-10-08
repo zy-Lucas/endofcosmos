@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstOffsetMap32" subsection in Visual C++ 5.0 debug
     information. This table provides a mapping from logical to
     physical offsets. This mapping is applied between the logical to

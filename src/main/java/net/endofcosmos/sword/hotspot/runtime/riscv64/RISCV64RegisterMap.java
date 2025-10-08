@@ -26,8 +26,10 @@
 
 package net.endofcosmos.sword.hotspot.runtime.riscv64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
+import net.endofcosmos.sword.hotspot.runtime.VMReg;
 
 public class RISCV64RegisterMap extends RegisterMap {
 

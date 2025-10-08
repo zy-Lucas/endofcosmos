@@ -24,11 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeLoadStore;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeStream;
-import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class BytecodeStore extends BytecodeLoadStore {
   BytecodeStore(Method method, int bci) {

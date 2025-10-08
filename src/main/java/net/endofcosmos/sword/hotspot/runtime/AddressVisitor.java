@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** A generic interface for visiting addresses. Used by the frame/oop
     map iteration mechanisms. */

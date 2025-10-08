@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.compiler;
 
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.compiler.ImmutableOopMap;
-import net.endofcosmos.sword.hotspot.compiler.OopMapValue;
+import net.endofcosmos.sword.hotspot.code.CompressedReadStream;
 
 public class OopMapStream {
   private CompressedReadStream stream;

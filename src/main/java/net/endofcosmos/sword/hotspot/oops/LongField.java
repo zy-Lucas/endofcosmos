@@ -24,12 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.Field;
-import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
-import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
-import net.endofcosmos.sword.hotspot.oops.NamedFieldIdentifier;
-import net.endofcosmos.sword.hotspot.oops.Oop;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 
 // The class for a long field simply provides access to the value.

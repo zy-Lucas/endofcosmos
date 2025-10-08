@@ -24,16 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.code.CompressedReadStream;
-import net.endofcosmos.sword.hotspot.code.NMethod;
-import net.endofcosmos.sword.hotspot.code.ObjectValue;
-import net.endofcosmos.sword.hotspot.code.ScopeValue;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.util.Iterator;
+import java.util.List;
 
 public class DebugInfoReadStream extends CompressedReadStream {
   private net.endofcosmos.sword.hotspot.code.NMethod code;

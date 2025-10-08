@@ -24,19 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.io.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.runtime.VMReg;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.code.VMRegImpl;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 /** <P> A companion structure used for stack traversal. The
     RegisterMap contains misc. information needed in order to do

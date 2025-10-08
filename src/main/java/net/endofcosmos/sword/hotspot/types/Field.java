@@ -25,9 +25,6 @@
 package net.endofcosmos.sword.hotspot.types;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.CIntegerType;
-import net.endofcosmos.sword.hotspot.types.Type;
-import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 
 /** <P> This is the basic interface which describes a field in a C/C++
     data structure or a Java object. </P>

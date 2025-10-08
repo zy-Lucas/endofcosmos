@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.util.*;
-import javax.swing.*;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.ui.SAEditorPane;
+import javax.swing.*;
+import java.awt.*;
+import java.util.Enumeration;
+import java.util.Properties;
 
 /** Shows values of Java System properties. */
 

@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Models a C or C++ type. Symbols have an associated Type. */
 

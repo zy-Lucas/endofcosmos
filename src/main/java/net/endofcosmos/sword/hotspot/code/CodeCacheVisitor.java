@@ -24,14 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.code.CodeBlob;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 public interface CodeCacheVisitor {
 

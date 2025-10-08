@@ -24,10 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
-import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebuggerLocal;
-import net.endofcosmos.sword.hotspot.debugger.linux.LinuxThreadContextFactory;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
 
 class LinuxThread implements ThreadProxy {
     private LinuxDebugger debugger;

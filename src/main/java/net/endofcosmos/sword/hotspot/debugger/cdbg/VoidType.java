@@ -24,7 +24,5 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 public interface VoidType extends net.endofcosmos.sword.hotspot.debugger.cdbg.Type {
 }

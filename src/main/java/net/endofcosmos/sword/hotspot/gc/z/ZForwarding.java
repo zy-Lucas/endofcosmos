@@ -25,19 +25,15 @@
 
 package net.endofcosmos.sword.hotspot.gc.z;
 
-import java.util.Iterator;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.gc.z.ZAttachedArrayForForwarding;
-import net.endofcosmos.sword.hotspot.gc.z.ZForwardingEntry;
-import net.endofcosmos.sword.hotspot.gc.z.ZHash;
-import net.endofcosmos.sword.hotspot.gc.z.ZVirtualMemory;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
 import net.endofcosmos.sword.hotspot.types.CIntegerField;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+
+import java.util.Iterator;
 
 public class ZForwarding extends VMObject {
     private static Type type;

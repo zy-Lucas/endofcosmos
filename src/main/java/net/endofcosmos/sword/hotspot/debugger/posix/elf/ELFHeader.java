@@ -24,13 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.posix.elf;
 
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFHashTable;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFSectionHeader;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFStringTable;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFSymbol;
-
-import java.io.FileInputStream;
-
 /**
  * This is a Java class that represents a ELF file header.
  *

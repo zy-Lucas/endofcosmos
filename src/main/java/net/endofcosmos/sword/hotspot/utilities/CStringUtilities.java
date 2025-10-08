@@ -24,11 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import java.nio.charset.Charset;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.List;
 
 /** A utility class encapsulating useful operations on C strings
     represented as Addresses */

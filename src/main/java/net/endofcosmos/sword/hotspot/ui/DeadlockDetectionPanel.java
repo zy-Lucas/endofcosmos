@@ -24,10 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.io.*;
+import net.endofcosmos.sword.hotspot.runtime.DeadlockDetector;
+
 import javax.swing.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import java.awt.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 /** A JPanel to show information about Java-level deadlocks. */
 

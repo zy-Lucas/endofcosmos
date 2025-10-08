@@ -24,14 +24,19 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.awt.event.*;
-import java.util.*;
-import javax.swing.*;
-import javax.swing.event.*;
-import javax.swing.table.*;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+import net.endofcosmos.sword.hotspot.debugger.ProcessInfo;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import javax.swing.*;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.JTableHeader;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class ProcessListPanel extends JPanel {
   private Debugger           dbg;

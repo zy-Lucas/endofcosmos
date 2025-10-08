@@ -24,10 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.BasicField;
-import net.endofcosmos.sword.hotspot.types.basic.BasicTypeDataBase;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
+import net.endofcosmos.sword.hotspot.types.JBooleanField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 
 /** A specialization of Field which represents a field containing a
     Java boolean value (in either a C/C++ data structure or a Java

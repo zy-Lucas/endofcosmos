@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.BaseClass;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
 
 public class BasicBaseClass implements BaseClass {
   private int     accessControl;

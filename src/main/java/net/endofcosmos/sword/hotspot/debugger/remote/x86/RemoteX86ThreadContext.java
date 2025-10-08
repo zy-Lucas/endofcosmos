@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
 
 public class RemoteX86ThreadContext extends X86ThreadContext {
   private RemoteDebuggerClient debugger;

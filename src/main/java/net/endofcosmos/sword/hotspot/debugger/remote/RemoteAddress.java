@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.debugger.remote;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteOopHandle;
 
 class RemoteAddress implements Address {
   protected RemoteDebuggerClient debugger;

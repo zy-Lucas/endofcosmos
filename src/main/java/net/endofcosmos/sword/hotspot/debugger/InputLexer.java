@@ -24,7 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import java.io.*;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 
 /** InputLexer is the lexer through which the current set of debuggers
     see the debug server. It provides the ability to read all of the

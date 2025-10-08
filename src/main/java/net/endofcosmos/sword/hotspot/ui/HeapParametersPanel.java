@@ -24,12 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.io.*;
-import javax.swing.*;
+import net.endofcosmos.sword.hotspot.memory.Universe;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import javax.swing.*;
+import java.awt.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 /** Provides information about heap. FIXME: add back in information
     about card marking table (was present before GC interface). */

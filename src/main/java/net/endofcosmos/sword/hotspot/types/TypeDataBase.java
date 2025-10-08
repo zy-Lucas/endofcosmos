@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.types;
 
-import java.util.Iterator;
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.types.Type;
+
+import java.util.Iterator;
 
 public interface TypeDataBase {
   /** Equivalent to lookupType(cTypeName, true) */

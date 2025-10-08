@@ -24,26 +24,27 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.runtime.win32_x86.Win32X86JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.win32_amd64.Win32AMD64JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.win32_aarch64.Win32AARCH64JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.linux_x86.LinuxX86JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.linux_amd64.LinuxAMD64JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.linux_aarch64.LinuxAARCH64JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.linux_riscv64.LinuxRISCV64JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.linux_ppc64.LinuxPPC64JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.bsd_x86.BsdX86JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.runtime.bsd_amd64.BsdAMD64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.runtime.bsd_aarch64.BsdAARCH64JavaThreadPDAccess;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.runtime.bsd_amd64.BsdAMD64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.bsd_x86.BsdX86JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.linux_aarch64.LinuxAARCH64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.linux_amd64.LinuxAMD64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.linux_ppc64.LinuxPPC64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.linux_riscv64.LinuxRISCV64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.linux_x86.LinuxX86JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.win32_aarch64.Win32AARCH64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.win32_amd64.Win32AMD64JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.runtime.win32_x86.Win32X86JavaThreadPDAccess;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.CIntegerField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.util.ArrayList;
+import java.util.List;
 
 class ThreadsList extends VMObject {
     private static AddressField  threadsField;

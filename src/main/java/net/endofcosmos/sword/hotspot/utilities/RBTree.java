@@ -51,9 +51,6 @@ package net.endofcosmos.sword.hotspot.utilities;
 
 */
 
-import net.endofcosmos.sword.hotspot.utilities.RBColor;
-import net.endofcosmos.sword.hotspot.utilities.RBNode;
-
 import java.io.PrintStream;
 import java.util.Comparator;
 import java.util.Random;

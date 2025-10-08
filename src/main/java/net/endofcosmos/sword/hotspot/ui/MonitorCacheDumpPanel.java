@@ -24,15 +24,17 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.io.*;
-import javax.swing.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.oops.ObjectHeap;
+import net.endofcosmos.sword.hotspot.oops.Oop;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
+
+import javax.swing.*;
+import java.awt.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.Iterator;
 
 /** Provides information about monitor cache. */
 

@@ -25,9 +25,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.aarch64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.aarch64.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.aarch64.AARCH64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
 
 public class RemoteAARCH64ThreadContext extends AARCH64ThreadContext {
   private RemoteDebuggerClient debugger;

@@ -24,12 +24,18 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+import net.endofcosmos.sword.hotspot.debugger.MachineDescription;
+import net.endofcosmos.sword.hotspot.debugger.NoSuchSymbolException;
+import net.endofcosmos.sword.hotspot.types.CIntegerType;
+import net.endofcosmos.sword.hotspot.types.Field;
+import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.basic.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.CStringUtilities;
+
+import java.io.*;
+import java.util.Iterator;
 
 /** <P> This is the cross-platform TypeDataBase used by the Oop
     hierarchy. The decision was made to make this cross-platform by

@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.BasicTypeSize;
+import net.endofcosmos.sword.hotspot.oops.Symbol;
 
 /** <P> SignatureIterators iterate over a Java signature (or parts of it).
     (Syntax according to: "The Java Virtual Machine Specification" by

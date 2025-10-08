@@ -24,33 +24,38 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import java.io.*;
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.CommandProcessor;
-import net.endofcosmos.sword.hotspot.HotSpotAgent;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.compiler.*;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.code.DebugInformationRecorder;
+import net.endofcosmos.sword.hotspot.compiler.ImmutableOopMapSet;
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.epsilon.*;
-import net.endofcosmos.sword.hotspot.gc.parallel.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.gc.shenandoah.*;
-import net.endofcosmos.sword.hotspot.gc.g1.*;
-import net.endofcosmos.sword.hotspot.gc.z.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.gc.epsilon.EpsilonHeap;
+import net.endofcosmos.sword.hotspot.gc.g1.G1CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.g1.HeapRegion;
+import net.endofcosmos.sword.hotspot.gc.parallel.ParallelScavengeHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.GenCollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeap;
+import net.endofcosmos.sword.hotspot.gc.z.ZCollectedHeap;
+import net.endofcosmos.sword.hotspot.interpreter.InterpreterCodelet;
 import net.endofcosmos.sword.hotspot.oops.*;
 import net.endofcosmos.sword.hotspot.runtime.*;
 import net.endofcosmos.sword.hotspot.ui.*;
-import net.endofcosmos.sword.hotspot.ui.tree.*;
-import net.endofcosmos.sword.hotspot.ui.classbrowser.*;
+import net.endofcosmos.sword.hotspot.ui.classbrowser.ClassBrowserPanel;
+import net.endofcosmos.sword.hotspot.ui.classbrowser.CodeViewerPanel;
+import net.endofcosmos.sword.hotspot.ui.classbrowser.HTMLGenerator;
+import net.endofcosmos.sword.hotspot.ui.tree.OopTreeNodeAdapter;
+import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
 import net.endofcosmos.sword.hotspot.utilities.*;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.PrintStream;
+import java.util.*;
 
 /** The top-level HotSpot Debugger. FIXME: make this an embeddable
     component! (Among other things, figure out what to do with the

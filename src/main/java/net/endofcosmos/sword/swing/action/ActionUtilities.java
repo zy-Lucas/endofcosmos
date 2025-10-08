@@ -25,7 +25,7 @@
 
 package net.endofcosmos.sword.swing.action;
 
-import javax.swing.ImageIcon;
+import javax.swing.*;
 
 class ActionUtilities
 {

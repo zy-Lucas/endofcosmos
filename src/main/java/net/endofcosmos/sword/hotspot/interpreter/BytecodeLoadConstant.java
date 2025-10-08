@@ -24,12 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.Bytecode;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeStream;
-import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.runtime.BasicType;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.ConstantTag;
 
 public class BytecodeLoadConstant extends net.endofcosmos.sword.hotspot.interpreter.Bytecode {
   BytecodeLoadConstant(Method method, int bci) {

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.FieldIdentifier;
-
 /** Named fields in compound types */
 
 public interface NamedFieldIdentifier extends net.endofcosmos.sword.hotspot.debugger.cdbg.FieldIdentifier {

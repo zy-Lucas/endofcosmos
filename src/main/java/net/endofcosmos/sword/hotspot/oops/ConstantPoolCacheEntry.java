@@ -24,16 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.ConstantPoolCache;
-import net.endofcosmos.sword.hotspot.oops.IntField;
-import net.endofcosmos.sword.hotspot.oops.Metadata;
-import net.endofcosmos.sword.hotspot.oops.MetadataVisitor;
-import net.endofcosmos.sword.hotspot.oops.NamedFieldIdentifier;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
 

@@ -24,10 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.*;
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
-import net.endofcosmos.sword.hotspot.tools.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.HeapGXLWriter;
+import net.endofcosmos.sword.hotspot.utilities.HeapGraphWriter;
+import net.endofcosmos.sword.hotspot.utilities.HeapHprofBinWriter;
+
+import java.io.IOException;
 
 public class JMap extends Tool {
     public JMap(int m) {

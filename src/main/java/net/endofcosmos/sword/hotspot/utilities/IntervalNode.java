@@ -26,9 +26,6 @@ package net.endofcosmos.sword.hotspot.utilities;
 
 /** Derived from the example in Section 15.3 of CLR. */
 
-import net.endofcosmos.sword.hotspot.utilities.Interval;
-import net.endofcosmos.sword.hotspot.utilities.RBNode;
-
 import java.util.Comparator;
 
 public class IntervalNode extends net.endofcosmos.sword.hotspot.utilities.RBNode {

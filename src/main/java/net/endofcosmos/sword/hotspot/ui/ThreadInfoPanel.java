@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.io.*;
-import javax.swing.*;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
 
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import javax.swing.*;
+import java.awt.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 /** Provides implementation level info about a Java Thread */
 

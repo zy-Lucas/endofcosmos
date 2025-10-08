@@ -24,10 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.BasicField;
-import net.endofcosmos.sword.hotspot.types.basic.BasicTypeDataBase;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
+import net.endofcosmos.sword.hotspot.types.OopField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 
 /** A specialization of BasicField which represents a field containing
     an oop value and which adds typechecked getValue() routines

@@ -24,17 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.io.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.BasicType;
-import net.endofcosmos.sword.hotspot.runtime.Frame;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.VFrame;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.io.PrintStream;
+import java.util.List;
 
 public abstract class JavaVFrame extends net.endofcosmos.sword.hotspot.runtime.VFrame {
 

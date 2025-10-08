@@ -24,10 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.runtime.BasicType;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.Bits;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
 

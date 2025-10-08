@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.utilities.PlatformInfo;
+import net.endofcosmos.sword.hotspot.debugger.MachineDescription;
 
 /** Encapsulates some byte-swapping operations defined in the VM */
 

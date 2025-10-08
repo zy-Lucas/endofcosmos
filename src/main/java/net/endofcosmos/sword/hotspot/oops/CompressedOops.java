@@ -24,15 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
-
-import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.AddressField;
 import net.endofcosmos.sword.hotspot.types.CIntegerField;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.utilities.Observable;
+import net.endofcosmos.sword.hotspot.utilities.Observer;
 
 public class CompressedOops {
   private static AddressField baseField;

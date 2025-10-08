@@ -23,9 +23,12 @@
  */
 package net.endofcosmos.sword.hotspot.debugger.posix;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.utilities.memo.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.BlockSym;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugInfoDataBase;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LineNumberInfo;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
 
 /** Provides a simple wrapper around the ELF library which handles
     relocation. */

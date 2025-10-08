@@ -24,13 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
 import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.BasicAddressFieldWrapper;
-import net.endofcosmos.sword.hotspot.types.basic.BasicNarrowOopField;
-import net.endofcosmos.sword.hotspot.types.basic.BasicTypeDataBase;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.ConstIterator;
+
+import java.util.*;
 
 /** <P> This is a basic implementation of the Type interface which
     should be complete enough to be portable across platforms. The

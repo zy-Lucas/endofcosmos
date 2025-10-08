@@ -24,21 +24,22 @@
 
 package net.endofcosmos.sword.hotspot.ui.classbrowser;
 
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-import javax.swing.event.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.ui.*;
-import net.endofcosmos.sword.hotspot.ui.action.*;
-import net.endofcosmos.sword.hotspot.ui.classbrowser.HTMLGenerator;
-import net.endofcosmos.sword.hotspot.utilities.*;
-
-import net.endofcosmos.sword.swing.ui.StatusBar;
-import net.endofcosmos.sword.swing.ui.CommonToolBar;
-
+import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
+import net.endofcosmos.sword.hotspot.ui.SAEditorPane;
+import net.endofcosmos.sword.hotspot.ui.action.FindClassesAction;
+import net.endofcosmos.sword.hotspot.ui.action.HSDBActionManager;
+import net.endofcosmos.sword.hotspot.utilities.SystemDictionaryHelper;
 import net.endofcosmos.sword.swing.action.ActionManager;
 import net.endofcosmos.sword.swing.action.DelegateAction;
+import net.endofcosmos.sword.swing.ui.CommonToolBar;
+import net.endofcosmos.sword.swing.ui.StatusBar;
+
+import javax.swing.*;
+import javax.swing.event.HyperlinkEvent;
+import javax.swing.event.HyperlinkListener;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class ClassBrowserPanel extends JPanel implements ActionListener {
    private StatusBar           statusBar;

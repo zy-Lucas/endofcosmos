@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import java.lang.reflect.*;
+import java.lang.reflect.Method;
 
 public class HelloWorld {
   private static String helloWorldString = "Hello, world!";

@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.BasicType;
-import net.endofcosmos.sword.hotspot.types.basic.BasicTypeDataBase;
+import net.endofcosmos.sword.hotspot.types.CIntegerType;
 
 /** <P> This specialization of BasicType implements the CIntegerType
     interface and describes all C integer types. */

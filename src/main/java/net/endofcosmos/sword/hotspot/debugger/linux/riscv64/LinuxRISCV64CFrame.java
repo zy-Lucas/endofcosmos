@@ -26,11 +26,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux.riscv64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.riscv64.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCFrame;
+import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
+import net.endofcosmos.sword.hotspot.debugger.riscv64.RISCV64ThreadContext;
 
 public final class LinuxRISCV64CFrame extends BasicCFrame {
    private static final int C_FRAME_LINK_OFFSET        = -2;

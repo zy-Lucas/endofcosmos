@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Describes line number information for a given range of program
     counters. */

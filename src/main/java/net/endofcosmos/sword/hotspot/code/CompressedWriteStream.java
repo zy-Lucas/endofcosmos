@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import net.endofcosmos.sword.hotspot.code.CompressedStream;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Currently only used for oop map parsing (getBuffer() method) */
 

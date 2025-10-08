@@ -25,14 +25,16 @@
 
 package net.endofcosmos.sword.swing.ui;
 
-import net.endofcosmos.sword.swing.action.*;
-import net.endofcosmos.sword.swing.ui.CommonUI;
+import net.endofcosmos.sword.swing.action.ApplyAction;
+import net.endofcosmos.sword.swing.action.CancelAction;
+import net.endofcosmos.sword.swing.action.DelegateAction;
+import net.endofcosmos.sword.swing.action.OkAction;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Vector;
-import javax.swing.*;
 
 // Referenced classes of package net.endofcosmos.sword.swing.ui:
 //            CommonUI

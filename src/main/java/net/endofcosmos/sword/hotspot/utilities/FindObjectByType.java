@@ -24,9 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.util.*;
+import net.endofcosmos.sword.hotspot.oops.HeapVisitor;
+import net.endofcosmos.sword.hotspot.oops.Klass;
+import net.endofcosmos.sword.hotspot.oops.Oop;
 
-import net.endofcosmos.sword.hotspot.oops.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class FindObjectByType implements HeapVisitor {
   private Klass type;

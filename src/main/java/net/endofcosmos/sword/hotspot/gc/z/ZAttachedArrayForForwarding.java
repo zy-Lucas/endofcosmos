@@ -26,9 +26,6 @@
 package net.endofcosmos.sword.hotspot.gc.z;
 
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.gc.z.ZForwarding;
-import net.endofcosmos.sword.hotspot.gc.z.ZForwardingEntry;
-import net.endofcosmos.sword.hotspot.gc.z.ZUtils;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;

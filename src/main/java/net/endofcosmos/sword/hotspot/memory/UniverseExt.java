@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.memory;
 
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.runtime.VirtualConstructor;
 
 public class UniverseExt {
     public static void initialize(VirtualConstructor heapConstructor) { }

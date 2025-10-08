@@ -24,13 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.BasicType;
-import net.endofcosmos.sword.hotspot.runtime.StackValue;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.types.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class StackValueCollection {
   private List<net.endofcosmos.sword.hotspot.runtime.StackValue> list;

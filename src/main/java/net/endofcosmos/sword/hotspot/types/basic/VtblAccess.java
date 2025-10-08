@@ -24,8 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.types.Type;
 
 /** This interface is designed to allow a platform-specific
     implementation of the TypeDataBase.isOfType() method, while

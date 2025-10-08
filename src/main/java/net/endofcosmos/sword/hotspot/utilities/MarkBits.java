@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.BitMapInterface;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
+import net.endofcosmos.sword.hotspot.memory.MemRegion;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
 /** Helper class which covers the reserved area of the heap with an
     (object-external) set of mark bits, used for GC-like scans through

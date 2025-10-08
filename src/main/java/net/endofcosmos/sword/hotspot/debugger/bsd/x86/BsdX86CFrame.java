@@ -24,11 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.bsd.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCFrame;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
 
 final public class BsdX86CFrame extends BasicCFrame {
    // package/class internals only

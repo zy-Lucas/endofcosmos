@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
 
 public class LinuxX86ThreadContext extends X86ThreadContext {
   private LinuxDebugger debugger;

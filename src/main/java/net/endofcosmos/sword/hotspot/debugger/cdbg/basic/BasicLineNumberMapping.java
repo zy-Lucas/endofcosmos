@@ -24,11 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicLineNumberInfo;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LineNumberVisitor;
 import net.endofcosmos.sword.hotspot.utilities.AddressOps;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 public class BasicLineNumberMapping {
   private List<net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicLineNumberInfo> infoList;

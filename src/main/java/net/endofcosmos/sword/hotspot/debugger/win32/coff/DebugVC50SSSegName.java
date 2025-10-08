@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstSegName" subsection in Visual C++ 5.0 debug
     information. This subsection contains all of the logical segment
     and class names. The table is an array of zero-terminated strings.

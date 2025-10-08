@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.LazyBlockSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.LazyType;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Sym;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
 
 /** Provides notification about failed resolutions in the debug info
     database without causing the entire resolve operation to fail */

@@ -24,28 +24,17 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
-import java.io.*;
-import java.net.*;
-import java.util.*;
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.aarch64.*;
-import net.endofcosmos.sword.hotspot.debugger.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.DLL;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgAddress;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgCDebugger;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgOopHandle;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgThreadFactory;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.aarch64.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicDebugEvent;
-import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.utilities.memo.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
+import net.endofcosmos.sword.hotspot.debugger.windbg.aarch64.WindbgAARCH64ThreadFactory;
+import net.endofcosmos.sword.hotspot.debugger.windbg.amd64.WindbgAMD64ThreadFactory;
+import net.endofcosmos.sword.hotspot.debugger.windbg.x86.WindbgX86ThreadFactory;
+import net.endofcosmos.sword.hotspot.utilities.PlatformInfo;
+
+import java.io.File;
+import java.util.*;
 
 /** <P> An implementation of the JVMDebugger interface which talks to
     windbg and symbol table management is done in Java. </P>

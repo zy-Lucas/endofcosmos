@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
+import java.io.IOException;
 
 /**
  * Interface implemented by all heap graph writers.

@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -24,10 +25,9 @@ import net.minecraft.world.level.gameevent.DynamicGameEventListener;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.entity.PartEntity;
 import org.apache.commons.compress.utils.Sets;
+import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -51,8 +51,6 @@ public class EntityUtils {
     public static final Class<?> server_player_p;
     public static final Class<?> client_level_p;
     public static final Class<?> server_level_p;
-    public static List<Player> should_die = new ArrayList<>();
-    public static List<Player> should_alive = new ArrayList<>();
     public static boolean should_prptect_screen = false;
 
     static {
@@ -287,6 +285,13 @@ public class EntityUtils {
         return value instanceof Number ? ((Number) value).floatValue() : 0f;
     }
 
+    public static boolean isBlocking(@NotNull Player target) {
+        return target.getUseItem().getItem() == EndOfCosmos.EndOfCosmos.get().getDefaultInstance().getItem() && target.isUsingItem() && target.getUseItem().getItem().getUseAnimation(target.getUseItem()) == getUseAnim();
+    }
+
+    public static UseAnim getUseAnim() {
+        return UseAnim.valueOf(EndOfCosmos.MODID + ":BLOCK");
+    }
 
     public static void killSelf(Player entity) {
 
@@ -456,48 +461,45 @@ public class EntityUtils {
         entity.discardFriction = false;
         entity.fallDistance = 0;
 
-        if (entity.level instanceof ServerLevel serverLevel) {
-            if (entity instanceof ServerPlayer serverplayer) {
-                ChunkMap chunkMap = serverLevel.getChunkSource().chunkMap;
-                chunkMap.updatePlayerStatus(serverplayer, true);
-
-                for (ChunkMap.TrackedEntity chunkmap$trackedentity : chunkMap.entityMap.values()) {
-                    chunkmap$trackedentity.updatePlayer(serverplayer);
-                }
-            }
-        }
+//        if (entity.level instanceof ServerLevel serverLevel) {
+//            if (entity instanceof ServerPlayer serverplayer) {
+//                ChunkMap chunkMap = serverLevel.getChunkSource().chunkMap;
+//                chunkMap.updatePlayerStatus(serverplayer, true);
+//
+//                for (ChunkMap.TrackedEntity chunkmap$trackedentity : chunkMap.entityMap.values()) {
+//                    chunkmap$trackedentity.updatePlayer(serverplayer);
+//                }
+//            }
+//        }
 
         Level var4 = entity.level;
         if (var4 instanceof ServerLevel serverLevel) {
             if (!serverLevel.chunkSource.chunkMap.entityMap.containsKey(entity.getId())) {
                 serverLevel.chunkSource.chunkMap.addEntity(entity);
             }
-            Set<UUID> newKnownUuids = Sets.newHashSet();
-            newKnownUuids.addAll(serverLevel.entityManager.knownUuids);
-            newKnownUuids.add(entity.getUUID());
             EntityLookup newAccess = new EntityLookup();
             for (Entity e : serverLevel.entityManager.visibleEntityStorage.getAllEntities()) {
                 newAccess.add(e);
             }
-            newAccess.add(entity);
+            if (!newAccess.byId.containsKey(entity.id)) {
+                newAccess.byId.put(entity.id, entity);
+            }
+            if (!newAccess.byUuid.containsKey(entity.uuid)) {
+                newAccess.byUuid.put(entity.uuid, entity);
+            }
             EntitySectionStorage entitySectionStorage = serverLevel.entityManager.sectionStorage;
             serverLevel.entityManager.visibleEntityStorage = newAccess;
-            serverLevel.entityManager.visibleEntityStorage.add(entity);
-            serverLevel.entityManager.entityGetter = new LevelEntityGetterAdapter(newAccess, entitySectionStorage);
-            serverLevel.entityManager.knownUuids = newKnownUuids;
-            serverLevel.entityManager.knownUuids.add(entity.getUUID());
-            EntityTickList entityTickList = new EntityTickList();
-            for (Entity e : serverLevel.getAllEntities()) {
-                entityTickList.add(e);
+            if (!serverLevel.entityManager.visibleEntityStorage.byId.containsKey(entity.id)) {
+                serverLevel.entityManager.visibleEntityStorage.byId.put(entity.id, entity);
             }
-            entityTickList.add(entity);
-            serverLevel.entityTickList = entityTickList;
-            serverLevel.entityTickList.add(entity);
-            serverLevel.entityManager.callbacks.onTickingStart(entity);
-            serverLevel.entityManager.visibleEntityStorage.add(entity);
-            serverLevel.entityManager.callbacks.onTrackingStart(entity);
-            if (entity instanceof ServerPlayer serverPlayer)
-                serverLevel.players.add(serverPlayer);
+            if (!serverLevel.entityManager.visibleEntityStorage.byUuid.containsKey(entity.uuid)) {
+                serverLevel.entityManager.visibleEntityStorage.byUuid.put(entity.uuid, entity);
+            }
+            serverLevel.entityManager.entityGetter = new LevelEntityGetterAdapter(newAccess, entitySectionStorage);
+            serverLevel.entityManager.knownUuids.add(entity.getUUID());
+            if (!serverLevel.entityTickList.contains(entity)) {
+                serverLevel.entityTickList.add(entity);
+            }
             entity.updateDynamicGameEventListener(DynamicGameEventListener::add);
             entity.gameEvent(GameEvent.STEP);
         }
@@ -510,7 +512,9 @@ public class EntityUtils {
             }
             newList.add(entity);
             clientLevel.tickingEntities = newList;
-            clientLevel.tickingEntities.add(entity);
+            if (!clientLevel.tickingEntities.contains(entity)) {
+                clientLevel.tickingEntities.add(entity);
+            }
 
             TransientEntitySectionManager<Entity> manager = clientLevel.entityStorage;
             if (!manager.entityStorage.byUuid.containsKey(entity.uuid))

@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.debugger.proc;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
-import net.endofcosmos.sword.hotspot.debugger.proc.ProcOopHandle;
 
 class ProcAddress implements Address {
   protected ProcDebugger debugger;

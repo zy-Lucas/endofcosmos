@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import net.endofcosmos.sword.hotspot.code.CompressedStream;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 public class CompressedReadStream extends net.endofcosmos.sword.hotspot.code.CompressedStream {
   /** Equivalent to CompressedReadStream(buffer, 0) */

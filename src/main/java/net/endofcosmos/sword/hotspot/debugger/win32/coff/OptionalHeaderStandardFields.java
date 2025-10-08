@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFException;
-
 /** Models the information stored in the standard fields portion of
     the optional header of a Portable Executable file. (Some of the
     descriptions are taken directly from Microsoft's documentation and

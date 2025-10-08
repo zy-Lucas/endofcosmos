@@ -24,12 +24,19 @@
 
 package net.endofcosmos.sword.hotspot.tools.jcore;
 
-import java.io.*;
-import java.util.*;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.jcore.ByteCodeRewriter;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.runtime.ClassConstants;
+import net.endofcosmos.sword.hotspot.utilities.KlassArray;
+import net.endofcosmos.sword.hotspot.utilities.MethodArray;
+import net.endofcosmos.sword.hotspot.utilities.U1Array;
+import net.endofcosmos.sword.hotspot.utilities.U2Array;
+
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ClassWriter implements /* imports */ ClassConstants
 {

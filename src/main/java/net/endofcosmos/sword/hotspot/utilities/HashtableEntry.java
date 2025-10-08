@@ -24,12 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.oops.ObjectHeap;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.BasicHashtableEntry;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 
 public class HashtableEntry extends BasicHashtableEntry {
   static {

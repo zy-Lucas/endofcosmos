@@ -24,11 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.lang.reflect.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.ConstructionException;
-import net.endofcosmos.sword.hotspot.runtime.VMObject;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 
 /** <P> This class implements a factory mechanism for the objects
     created to wrap Addresses. It requires that the class passed in

@@ -27,8 +27,6 @@ package net.endofcosmos.sword.hotspot.tools;
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
 import net.endofcosmos.sword.hotspot.runtime.Arguments;
 import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.tools.SysPropsDumper;
-import net.endofcosmos.sword.hotspot.tools.Tool;
 
 public class JInfo extends net.endofcosmos.sword.hotspot.tools.Tool {
     public JInfo() {

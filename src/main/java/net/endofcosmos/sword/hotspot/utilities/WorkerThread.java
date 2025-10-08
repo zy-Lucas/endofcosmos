@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.utilities.MessageQueue;
-import net.endofcosmos.sword.hotspot.utilities.MessageQueueBackend;
-
 /** This class abstracts the notion of a worker thread which is fed
     tasks in the form of Runnables. */
 

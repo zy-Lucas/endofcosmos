@@ -24,10 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.posix.elf;
 
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFHashTable;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFStringTable;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFSymbol;
-
 public interface ELFSectionHeader {
     /** Undefined section header index. */
     public static final int NDX_UNDEFINED = 0;

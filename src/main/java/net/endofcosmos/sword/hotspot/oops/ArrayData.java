@@ -24,15 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.DataLayout;
-import net.endofcosmos.sword.hotspot.oops.ProfileData;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
-
 // ArrayData
 //
 // A ArrayData is a base class for accessing profiling data which does

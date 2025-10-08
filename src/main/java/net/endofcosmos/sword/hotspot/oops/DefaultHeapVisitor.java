@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.HeapVisitor;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-
 /** A DefaultHeapVisitor implements basic no-op HeapVisitor
     functionality. */
 

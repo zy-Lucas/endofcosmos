@@ -24,14 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote;
 
-import java.io.*;
-import java.rmi.*;
-import java.rmi.server.*;
-import java.util.*;
-
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebugger;
-import net.endofcosmos.sword.hotspot.tools.*;
+import net.endofcosmos.sword.hotspot.tools.PMap;
+import net.endofcosmos.sword.hotspot.tools.PStack;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+import java.util.Map;
 
 /** The implementation of the RemoteDebugger interface. This
     delegates to a local debugger */

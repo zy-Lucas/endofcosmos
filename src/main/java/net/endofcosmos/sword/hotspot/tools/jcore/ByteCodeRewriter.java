@@ -24,16 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.tools.jcore;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
+import net.endofcosmos.sword.hotspot.oops.ConstantPool;
+import net.endofcosmos.sword.hotspot.oops.ConstantPoolCache;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.runtime.Bytes;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+
 import java.security.AccessController;
 import java.security.PrivilegedAction;
-import java.security.AccessControlContext;
-import java.security.PrivilegedExceptionAction;
-import java.security.PrivilegedActionException;
 
 public class ByteCodeRewriter
 {

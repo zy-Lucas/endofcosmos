@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** This is a base class for all VM runtime objects which wrap
     Addresses. The rationale is that without this in place, every

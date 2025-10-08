@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 public interface Field {
   /** See {@link net.endofcosmos.sword.hotspot.debugger.cdbg.AccessControl} */

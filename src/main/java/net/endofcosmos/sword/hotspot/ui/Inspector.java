@@ -24,20 +24,27 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.awt.event.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.oops.NamedFieldIdentifier;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.oops.UnknownOopException;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.types.PointerType;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.ui.tree.CTypeTreeNodeAdapter;
+import net.endofcosmos.sword.hotspot.ui.tree.OopTreeNodeAdapter;
+import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeModel;
+import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
+import net.endofcosmos.sword.hotspot.utilities.*;
+
 import javax.swing.*;
 import javax.swing.tree.TreePath;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.ui.HistoryComboBox;
-import net.endofcosmos.sword.hotspot.ui.SAListener;
-import net.endofcosmos.sword.hotspot.ui.SAPanel;
-import net.endofcosmos.sword.hotspot.ui.tree.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.Iterator;
 
 /** This class implements tree-browsing functionality of a particular
     SimpleTreeNode, and is only designed to be used in a debugging

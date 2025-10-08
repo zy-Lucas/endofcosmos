@@ -24,12 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicIntType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
 import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class BasicBitType extends BasicIntType implements BitType {

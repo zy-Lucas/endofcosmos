@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SubsectionDirectory;
-
 /** Models debug information in Visual C++ 5.0 format. */
 
 public interface DebugVC50 {

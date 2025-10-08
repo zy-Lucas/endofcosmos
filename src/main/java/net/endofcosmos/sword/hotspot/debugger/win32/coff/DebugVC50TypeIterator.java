@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SymbolIterator;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50WrongNumericTypeException;
-
 import java.util.NoSuchElementException;
 
 /** <p> Provides iteration-style access to the types in the

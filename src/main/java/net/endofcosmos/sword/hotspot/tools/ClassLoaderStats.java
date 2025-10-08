@@ -24,16 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.classfile.*;
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.classfile.ClassLoaderDataGraph;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.utilities.*;
+
+import java.io.PrintStream;
+import java.util.*;
 
 /**
   A command line tool to print class loader statistics.

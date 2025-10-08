@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SSSymbolBase;
-
 /** Models the "sstGlobalPub" subsection in Visual C++ 5.0 debug
     information, which contains globally compacted symbols from the
     sstPublics. This class provides access to the symbols via

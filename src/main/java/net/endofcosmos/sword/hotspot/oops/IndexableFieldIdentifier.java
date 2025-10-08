@@ -24,10 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.*;
-import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
-import net.endofcosmos.sword.hotspot.types.*;
-import java.io.*;
+import java.io.PrintStream;
 
 // An IndexableFieldIdentifier describes a field in an Oop accessed by an index
 

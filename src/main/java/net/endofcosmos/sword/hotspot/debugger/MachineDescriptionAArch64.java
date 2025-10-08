@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.MachineDescription;
-import net.endofcosmos.sword.hotspot.debugger.MachineDescriptionTwosComplement;
-
 public class MachineDescriptionAArch64 extends MachineDescriptionTwosComplement implements net.endofcosmos.sword.hotspot.debugger.MachineDescription {
   public long getAddressSize() {
     return 8;

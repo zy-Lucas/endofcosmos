@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import java.io.*;
+import java.io.IOException;
 
 /** An abstraction which represents a seekable data source.
     RandomAccessFile can be trivially mapped to this; in addition, we

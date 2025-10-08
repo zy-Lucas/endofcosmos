@@ -24,20 +24,19 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.io.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.code.CompiledMethod;
-import net.endofcosmos.sword.hotspot.code.DebugInformationRecorder;
-import net.endofcosmos.sword.hotspot.code.PCDesc;
-import net.endofcosmos.sword.hotspot.code.ScopeDesc;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
 import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
+import java.util.HashMap;
+import java.util.Map;
 
 public class NMethod extends CompiledMethod {
   private static long          pcDescSize;

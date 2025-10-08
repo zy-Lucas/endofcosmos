@@ -24,10 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.ui.action;
 
-import javax.swing.Action;
-
 import net.endofcosmos.sword.swing.action.ActionManager;
 import net.endofcosmos.sword.swing.action.DelegateAction;
+
+import javax.swing.*;
 
 /**
  * Callback action for viewing java stack trace

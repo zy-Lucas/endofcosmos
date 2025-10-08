@@ -25,14 +25,16 @@
 
 package net.endofcosmos.sword.swing.ui;
 
+import javax.swing.*;
+import javax.swing.border.Border;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.PlainDocument;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyListener;
 import java.util.StringTokenizer;
 import java.util.Vector;
-import javax.swing.*;
-import javax.swing.border.Border;
-import javax.swing.text.*;
 
 public class CommonUI
 {

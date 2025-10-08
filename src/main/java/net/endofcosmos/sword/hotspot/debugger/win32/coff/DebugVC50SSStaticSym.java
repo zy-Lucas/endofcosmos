@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SSSymbolBase;
-
 /** Models the "sstStaticSym" subsection in Visual C++ 5.0 debug
     information. This subsection is structured exactly like the
     sstGlobalPub and sstGlobalSym subsections. It contains S_PROCREF

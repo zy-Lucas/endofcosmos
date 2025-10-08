@@ -24,20 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.ci;
 
-import java.io.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.ci.ciKlass;
-import net.endofcosmos.sword.hotspot.ci.ciMetadata;
-import net.endofcosmos.sword.hotspot.ci.ciMethod;
-import net.endofcosmos.sword.hotspot.ci.ciObjectFactory;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.*;
 import net.endofcosmos.sword.hotspot.types.Field;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 public class ciMethodData extends net.endofcosmos.sword.hotspot.ci.ciMetadata implements MethodDataInterface<net.endofcosmos.sword.hotspot.ci.ciKlass, net.endofcosmos.sword.hotspot.ci.ciMethod> {
   static {

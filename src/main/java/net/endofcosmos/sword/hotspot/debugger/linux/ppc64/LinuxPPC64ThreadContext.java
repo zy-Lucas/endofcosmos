@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux.ppc64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.ppc64.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
+import net.endofcosmos.sword.hotspot.debugger.ppc64.PPC64ThreadContext;
 
 public class LinuxPPC64ThreadContext extends PPC64ThreadContext {
   private LinuxDebugger debugger;

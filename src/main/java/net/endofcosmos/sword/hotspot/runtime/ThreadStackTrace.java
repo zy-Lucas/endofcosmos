@@ -24,10 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.JavaVFrame;
-
-import java.util.*;
+import java.util.ArrayList;
 
 public class ThreadStackTrace {
     private net.endofcosmos.sword.hotspot.runtime.JavaThread thread;

@@ -115,11 +115,7 @@ public class TooltipParticleSystem
     // 注册纹理
     private static void registerParticle(String name, int frames, int duration, int loops)
     {
-        if (name.startsWith("cosmic_")) {
-            PARTICLE_TEXTURES.put(name, new ParticleTextureInfo(ResourceLocation.fromNamespaceAndPath(MODID, "textures/misc/" + name + ".png"), frames, duration, loops));
-        } else {
-            PARTICLE_TEXTURES.put(name, new ParticleTextureInfo(ResourceLocation.fromNamespaceAndPath(MODID, "textures/item/misc/" + name + ".png"), frames, duration, loops));
-        }
+        PARTICLE_TEXTURES.put(name, new ParticleTextureInfo(ResourceLocation.fromNamespaceAndPath(MODID, "textures/item/misc/" + name + ".png"), frames, duration, loops));
     }
 
     public static void registerParticleTexture(String key, ResourceLocation texture)

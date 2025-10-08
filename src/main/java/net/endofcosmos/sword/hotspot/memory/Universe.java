@@ -24,14 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.memory;
 
-import java.io.PrintStream;
-
-import net.endofcosmos.sword.hotspot.memory.UniverseExt;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.gc.epsilon.EpsilonHeap;
 import net.endofcosmos.sword.hotspot.gc.g1.G1CollectedHeap;
 import net.endofcosmos.sword.hotspot.gc.parallel.ParallelScavengeHeap;
@@ -39,15 +32,17 @@ import net.endofcosmos.sword.hotspot.gc.serial.SerialHeap;
 import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
 import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeap;
 import net.endofcosmos.sword.hotspot.gc.z.ZCollectedHeap;
-import net.endofcosmos.sword.hotspot.oops.Oop;
 import net.endofcosmos.sword.hotspot.runtime.BasicType;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.runtime.VirtualConstructor;
 import net.endofcosmos.sword.hotspot.types.AddressField;
-import net.endofcosmos.sword.hotspot.types.CIntegerField;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.utilities.Observable;
+import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 
 public class Universe {

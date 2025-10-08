@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.io.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** FIXME: should be in ../prims dir if that directory existed; for
     now keep it in runtime dir */

@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ListIterator;
 
 public class BasicFunctionType extends net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType implements FunctionType {
   private Type returnType;

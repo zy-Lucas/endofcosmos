@@ -24,16 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.gc.z;
 
-import java.util.HashMap;
-
-import net.endofcosmos.sword.hotspot.gc.z.ZCollectedHeap;
-import net.endofcosmos.sword.hotspot.gc.z.ZGlobals;
-import net.endofcosmos.sword.hotspot.gc.z.ZPage;
-import net.endofcosmos.sword.hotspot.gc.z.ZPageTable;
-import net.endofcosmos.sword.hotspot.gc.z.ZUtils;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.utilities.BitMap;
 import net.endofcosmos.sword.hotspot.utilities.BitMapInterface;
+
+import java.util.HashMap;
 
 /** Discontiguous bitmap for ZGC. */
 public class ZExternalBitMap implements BitMapInterface {

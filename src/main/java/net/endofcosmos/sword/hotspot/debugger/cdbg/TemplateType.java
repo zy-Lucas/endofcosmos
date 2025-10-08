@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
-import java.util.*;
+import java.util.List;
 
 public interface TemplateType extends net.endofcosmos.sword.hotspot.debugger.cdbg.Type {
   public int  getNumTemplateArguments();

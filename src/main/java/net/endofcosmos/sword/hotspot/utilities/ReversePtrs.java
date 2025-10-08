@@ -24,9 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.LivenessPathElement;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /** ReversePtrs hashtable. */
 

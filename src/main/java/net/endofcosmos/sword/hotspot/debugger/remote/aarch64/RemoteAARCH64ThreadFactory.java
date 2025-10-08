@@ -25,9 +25,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.aarch64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.aarch64.RemoteAARCH64Thread;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteThreadFactory;
 
 public class RemoteAARCH64ThreadFactory implements RemoteThreadFactory {
   private RemoteDebuggerClient debugger;

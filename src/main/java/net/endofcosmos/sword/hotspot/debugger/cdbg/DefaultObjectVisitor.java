@@ -24,10 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.FieldIdentifier;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.ObjectVisitor;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Implementation of the ObjectVisitor interface with all methods
     empty */

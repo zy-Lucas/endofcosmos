@@ -24,17 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.MachineDescription;
+import net.endofcosmos.sword.hotspot.memory.FileMapInfo;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
-import net.endofcosmos.sword.hotspot.memory.FileMapInfo;
-import net.endofcosmos.sword.hotspot.types.basic.VtblAccess;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
 /** <P> This is a basic implementation of the TypeDataBase interface.
     It allows an external type database builder to add types to be

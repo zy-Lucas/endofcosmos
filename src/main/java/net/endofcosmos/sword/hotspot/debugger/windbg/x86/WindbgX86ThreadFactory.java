@@ -24,9 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.x86.WindbgX86Thread;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
+import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgThreadFactory;
 
 public class WindbgX86ThreadFactory implements WindbgThreadFactory {
   private WindbgDebugger debugger;

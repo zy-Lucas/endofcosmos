@@ -26,12 +26,6 @@ package net.endofcosmos.sword.hotspot.utilities;
 
 /** Derived from the example in Section 15.3 of CLR. */
 
-import net.endofcosmos.sword.hotspot.utilities.Interval;
-import net.endofcosmos.sword.hotspot.utilities.IntervalNode;
-import net.endofcosmos.sword.hotspot.utilities.RBColor;
-import net.endofcosmos.sword.hotspot.utilities.RBNode;
-import net.endofcosmos.sword.hotspot.utilities.RBTree;
-
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Comparator;

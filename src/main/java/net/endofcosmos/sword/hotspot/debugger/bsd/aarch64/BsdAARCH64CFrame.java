@@ -26,11 +26,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.bsd.aarch64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.aarch64.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.aarch64.AARCH64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCFrame;
 
 final public class BsdAARCH64CFrame extends BasicCFrame {
    public BsdAARCH64CFrame(BsdDebugger dbg, Address fp, Address pc) {

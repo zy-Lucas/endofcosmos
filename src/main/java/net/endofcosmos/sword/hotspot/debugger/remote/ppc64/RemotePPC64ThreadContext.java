@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.ppc64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.ppc64.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ppc64.PPC64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
 
 public class RemotePPC64ThreadContext extends PPC64ThreadContext {
   private RemoteDebuggerClient debugger;

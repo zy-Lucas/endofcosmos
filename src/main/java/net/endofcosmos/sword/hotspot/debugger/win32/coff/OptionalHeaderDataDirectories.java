@@ -26,11 +26,6 @@ package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
 // FIXME: NOT FINISHED
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFException;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DataDirectory;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugDirectory;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.ExportDirectoryTable;
-
 /** Models the information stored in the data directories portion of
     the optional header of a Portable Executable file. FIXME: the
     DataDirectory objects are less than useful; need to bring up more

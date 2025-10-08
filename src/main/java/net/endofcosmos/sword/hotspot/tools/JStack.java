@@ -25,9 +25,6 @@
 package net.endofcosmos.sword.hotspot.tools;
 
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
-import net.endofcosmos.sword.hotspot.tools.PStack;
-import net.endofcosmos.sword.hotspot.tools.StackTrace;
-import net.endofcosmos.sword.hotspot.tools.Tool;
 
 public class JStack extends net.endofcosmos.sword.hotspot.tools.Tool {
     public JStack(boolean mixedMode, boolean concurrentLocks) {

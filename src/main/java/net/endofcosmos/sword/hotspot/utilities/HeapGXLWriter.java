@@ -24,12 +24,17 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import java.util.*;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.AbstractHeapGraphWriter;
-import net.endofcosmos.sword.hotspot.utilities.KlassArray;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
 
 /**
  * <p>This class writes Java heap in Graph eXchange Language (GXL)

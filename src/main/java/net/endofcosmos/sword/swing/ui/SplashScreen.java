@@ -25,8 +25,8 @@
 
 package net.endofcosmos.sword.swing.ui;
 
+import javax.swing.*;
 import java.awt.*;
-import javax.swing.ImageIcon;
 
 public class SplashScreen extends Window
 {

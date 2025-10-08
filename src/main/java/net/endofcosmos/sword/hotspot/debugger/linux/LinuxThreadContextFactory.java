@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux;
 
-import java.lang.reflect.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
-import net.endofcosmos.sword.hotspot.debugger.linux.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.ppc64.*;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.linux.amd64.LinuxAMD64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.linux.ppc64.LinuxPPC64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.linux.x86.LinuxX86ThreadContext;
+
+import java.lang.reflect.Constructor;
 
 class LinuxThreadContextFactory {
    static ThreadContext createThreadContext(net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger dbg) {

@@ -25,15 +25,12 @@
 package net.endofcosmos.sword.hotspot.utilities;
 
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.oops.Metadata;
 import net.endofcosmos.sword.hotspot.oops.Klass;
+import net.endofcosmos.sword.hotspot.oops.Metadata;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 import net.endofcosmos.sword.hotspot.types.WrongTypeException;
-import net.endofcosmos.sword.hotspot.utilities.GenericArray;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
 
 public class KlassArray extends GenericArray {
   static {

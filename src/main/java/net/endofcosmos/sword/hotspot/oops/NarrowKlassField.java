@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.Metadata;
-import net.endofcosmos.sword.hotspot.oops.MetadataField;
-import net.endofcosmos.sword.hotspot.oops.MutationException;
-import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 public class NarrowKlassField extends net.endofcosmos.sword.hotspot.oops.MetadataField {
 

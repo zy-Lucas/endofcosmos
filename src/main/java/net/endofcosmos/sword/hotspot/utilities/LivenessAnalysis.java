@@ -24,17 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+
 import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.LivenessPath;
-import net.endofcosmos.sword.hotspot.utilities.LivenessPathElement;
-import net.endofcosmos.sword.hotspot.utilities.LivenessPathList;
-import net.endofcosmos.sword.hotspot.utilities.ReversePtrs;
 
 /** Finds all paths from roots to the specified set of objects. NOTE:
     currently only a subset of the roots known to the VM is exposed to

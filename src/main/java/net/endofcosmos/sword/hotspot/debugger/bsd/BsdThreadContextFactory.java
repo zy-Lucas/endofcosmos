@@ -24,11 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.bsd;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger;
-import net.endofcosmos.sword.hotspot.debugger.bsd.aarch64.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.x86.*;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.bsd.aarch64.BsdAARCH64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.bsd.amd64.BsdAMD64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.bsd.x86.BsdX86ThreadContext;
 
 class BsdThreadContextFactory {
    static ThreadContext createThreadContext(net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger dbg) {

@@ -24,14 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.AddressDataSource;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgCDebugInfoBuilder;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
+import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
 import net.endofcosmos.sword.hotspot.utilities.Assert;
-import net.endofcosmos.sword.hotspot.utilities.memo.*;
+import net.endofcosmos.sword.hotspot.utilities.memo.MemoizedObject;
 
 /** Provides a simple wrapper around the COFF library which handles
     relocation. A DLL can represent either a DLL or an EXE file. */

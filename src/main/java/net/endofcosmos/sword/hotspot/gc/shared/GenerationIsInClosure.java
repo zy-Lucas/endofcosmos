@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.gc.shared;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.shared.Space;
-import net.endofcosmos.sword.hotspot.gc.shared.SpaceClosure;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Should only be used once */
 

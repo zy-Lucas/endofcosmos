@@ -24,12 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.runtime.Frame;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
-import net.endofcosmos.sword.hotspot.runtime.VFrame;
-
-import java.io.*;
+import java.io.PrintStream;
 
 public class ExternalVFrame extends net.endofcosmos.sword.hotspot.runtime.VFrame {
   private boolean mayBeImprecise;

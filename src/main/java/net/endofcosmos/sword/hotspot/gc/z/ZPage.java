@@ -24,16 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.gc.z;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsProvider;
-import net.endofcosmos.sword.hotspot.gc.z.ZAddress;
-import net.endofcosmos.sword.hotspot.gc.z.ZGlobals;
-import net.endofcosmos.sword.hotspot.gc.z.ZUtils;
-import net.endofcosmos.sword.hotspot.gc.z.ZVirtualMemory;
 import net.endofcosmos.sword.hotspot.memory.MemRegion;
 import net.endofcosmos.sword.hotspot.oops.Oop;
 import net.endofcosmos.sword.hotspot.oops.UnknownOopException;
@@ -44,6 +37,8 @@ import net.endofcosmos.sword.hotspot.types.AddressField;
 import net.endofcosmos.sword.hotspot.types.CIntegerField;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+
+import java.util.List;
 
 public class ZPage extends VMObject implements LiveRegionsProvider {
     private static CIntegerField typeField;

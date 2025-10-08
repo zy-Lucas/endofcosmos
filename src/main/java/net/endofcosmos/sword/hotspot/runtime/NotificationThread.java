@@ -26,7 +26,6 @@ package net.endofcosmos.sword.hotspot.runtime;
 
 
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
 
 public class NotificationThread extends net.endofcosmos.sword.hotspot.runtime.JavaThread {
     public NotificationThread(Address addr) {

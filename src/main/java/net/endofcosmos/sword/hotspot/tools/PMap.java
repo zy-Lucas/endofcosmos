@@ -24,14 +24,17 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
+import net.endofcosmos.sword.hotspot.HotSpotAgent;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
 import net.endofcosmos.sword.hotspot.utilities.PlatformInfo;
+
+import java.io.PrintStream;
+import java.util.Iterator;
+import java.util.List;
 
 public class PMap extends Tool {
 

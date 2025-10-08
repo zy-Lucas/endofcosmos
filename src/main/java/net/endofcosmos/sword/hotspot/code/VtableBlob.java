@@ -25,7 +25,6 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import net.endofcosmos.sword.hotspot.code.BufferBlob;
 import net.endofcosmos.sword.hotspot.debugger.Address;
 
 public class VtableBlob extends net.endofcosmos.sword.hotspot.code.BufferBlob {

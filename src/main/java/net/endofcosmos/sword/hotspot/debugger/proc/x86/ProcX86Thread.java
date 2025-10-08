@@ -24,11 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.x86.ProcX86ThreadContext;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class ProcX86Thread implements ThreadProxy {
   private ProcDebugger debugger;

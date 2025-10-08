@@ -24,17 +24,24 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
+import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.GenCollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.Generation;
+import net.endofcosmos.sword.hotspot.interpreter.InterpreterCodelet;
 import net.endofcosmos.sword.hotspot.oops.Metadata;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.runtime.JNIHandleBlock;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.ThreadLocalAllocBuffer;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.Type;
-import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 /** This class attempts to describe possible locations of pointers in
     the VM. */

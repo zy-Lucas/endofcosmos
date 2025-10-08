@@ -24,12 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.oops.Field;
-import net.endofcosmos.sword.hotspot.oops.Metadata;
-import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
-import net.endofcosmos.sword.hotspot.debugger.*;
 
 public class MetadataField extends net.endofcosmos.sword.hotspot.oops.Field {
 

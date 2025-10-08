@@ -24,11 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.runtime.ppc64;
 
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.runtime.JavaCallWrapper;
 
 public class PPC64JavaCallWrapper extends JavaCallWrapper {
 

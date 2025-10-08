@@ -24,12 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicIndexableFieldIdentifier;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
 
 public class BasicArrayType extends net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType implements ArrayType {
   private Type elementType;

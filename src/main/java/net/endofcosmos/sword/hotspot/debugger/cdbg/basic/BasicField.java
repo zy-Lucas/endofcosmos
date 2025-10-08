@@ -24,10 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.AccessControl;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Field;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.GlobalSym;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
 
 public class BasicField implements Field {
   private String  name;

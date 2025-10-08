@@ -24,18 +24,26 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
-import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.HotSpotAgent;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.code.CodeCache;
+import net.endofcosmos.sword.hotspot.code.CompiledMethod;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.interpreter.Interpreter;
+import net.endofcosmos.sword.hotspot.interpreter.InterpreterCodelet;
+import net.endofcosmos.sword.hotspot.oops.Method;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
 import net.endofcosmos.sword.hotspot.utilities.PlatformInfo;
+
+import java.io.PrintStream;
+import java.util.*;
 
 public class PStack extends net.endofcosmos.sword.hotspot.tools.Tool {
     // in non-verbose mode, Method*s are not printed in java frames

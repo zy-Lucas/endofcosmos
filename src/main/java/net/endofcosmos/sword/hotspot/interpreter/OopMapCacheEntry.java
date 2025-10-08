@@ -24,11 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.MaskFillerForNative;
-import net.endofcosmos.sword.hotspot.interpreter.OffsetClosure;
-import net.endofcosmos.sword.hotspot.interpreter.OopMapForCacheEntry;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.CellTypeState;
+import net.endofcosmos.sword.hotspot.oops.CellTypeStateList;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.BitMap;
 
 public class OopMapCacheEntry {
   // Iteration

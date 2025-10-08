@@ -24,11 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.ppc64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.ppc64.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.ppc64.RemotePPC64ThreadContext;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ppc64.PPC64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteThread;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class RemotePPC64Thread extends RemoteThread  {
   public RemotePPC64Thread(RemoteDebuggerClient debugger, Address addr) {

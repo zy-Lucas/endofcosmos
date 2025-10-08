@@ -24,14 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.DataLayout;
-import net.endofcosmos.sword.hotspot.oops.MethodData;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 public abstract class ProfileData {
   // This is a pointer to a section of profiling data.

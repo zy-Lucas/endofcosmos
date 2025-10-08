@@ -24,8 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.runtime.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
+import net.endofcosmos.sword.hotspot.runtime.VMReg;
 
 public class X86RegisterMap extends RegisterMap {
 

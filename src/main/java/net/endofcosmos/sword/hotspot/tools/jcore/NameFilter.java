@@ -24,10 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.tools.jcore;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.tools.jcore.ClassFilter;
+import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
 
-import java.util.regex.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class NameFilter implements ClassFilter
 {

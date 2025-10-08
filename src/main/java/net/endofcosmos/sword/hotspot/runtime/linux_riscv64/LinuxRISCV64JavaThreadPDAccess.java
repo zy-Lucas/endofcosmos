@@ -26,16 +26,22 @@
 
 package net.endofcosmos.sword.hotspot.runtime.linux_riscv64;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.riscv64.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.riscv64.RISCV64ThreadContext;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.riscv64.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.runtime.riscv64.RISCV64CurrentFrameGuess;
+import net.endofcosmos.sword.hotspot.runtime.riscv64.RISCV64Frame;
+import net.endofcosmos.sword.hotspot.runtime.riscv64.RISCV64RegisterMap;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.CIntegerField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 public class LinuxRISCV64JavaThreadPDAccess implements JavaThreadPDAccess {
   private static AddressField  lastJavaFPField;

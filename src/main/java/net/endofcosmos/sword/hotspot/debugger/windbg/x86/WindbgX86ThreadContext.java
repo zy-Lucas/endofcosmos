@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
 
 class WindbgX86ThreadContext extends X86ThreadContext {
   private WindbgDebugger debugger;

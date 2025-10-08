@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SegDesc;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstSegMap" subsection in Visual C++ 5.0 debug
     information. This subsection contains the mapping between the
     logical segment indices used in the symbol table and the physical

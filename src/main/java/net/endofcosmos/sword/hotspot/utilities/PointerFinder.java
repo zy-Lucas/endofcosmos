@@ -24,17 +24,21 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.code.CodeCache;
+import net.endofcosmos.sword.hotspot.code.NMethod;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.GenCollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.Generation;
+import net.endofcosmos.sword.hotspot.gc.shared.OopStorage;
+import net.endofcosmos.sword.hotspot.interpreter.Interpreter;
+import net.endofcosmos.sword.hotspot.memory.FileMapInfo;
 import net.endofcosmos.sword.hotspot.oops.Metadata;
 import net.endofcosmos.sword.hotspot.runtime.*;
 import net.endofcosmos.sword.hotspot.types.WrongTypeException;
-import net.endofcosmos.sword.hotspot.utilities.Assert;
-import net.endofcosmos.sword.hotspot.utilities.PointerLocation;
 
 /** This class, only intended for use in the debugging system,
     provides the functionality of find() in the VM. */

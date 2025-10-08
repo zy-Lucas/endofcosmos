@@ -24,14 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.BitData;
-import net.endofcosmos.sword.hotspot.oops.DataLayout;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
 
 // CounterData
 //

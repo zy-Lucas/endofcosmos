@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.runtime.NativeSignatureIterator;
+import net.endofcosmos.sword.hotspot.utilities.BitMap;
 
 /** Helper class for computing oop maps for native methods */
 

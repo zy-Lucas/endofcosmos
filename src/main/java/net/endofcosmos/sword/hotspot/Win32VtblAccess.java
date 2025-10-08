@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.*;
+import net.endofcosmos.sword.hotspot.debugger.SymbolLookup;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.basic.BasicVtblAccess;
 
 /** This class implements the compiler-specific access to the vtbl for
     a given C++ type. As it happens, on Win32 (at least for Visual C++

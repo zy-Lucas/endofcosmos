@@ -24,7 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
 
 /** Basic implementation of the CFrame interface providing some of the

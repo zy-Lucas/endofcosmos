@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.BlockSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 /** A FunctionSym is an extension of a BlockSym which contains
     additional information such as the type (signature) of the
     function. */

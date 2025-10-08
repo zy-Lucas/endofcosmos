@@ -24,12 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import java.io.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.ui.tree.FieldTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
+import net.endofcosmos.sword.hotspot.oops.MetadataField;
+import net.endofcosmos.sword.hotspot.oops.OopField;
 
 /** Simple wrapper for displaying bad addresses in the Inspector */
 

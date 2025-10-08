@@ -24,11 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import net.endofcosmos.sword.hotspot.ui.Editor;
-import net.endofcosmos.sword.hotspot.ui.EditorCommands;
-
-import javax.swing.JComponent;
-
 /** An EditorFactory is the basis of pluggable editor components. One
     can configure the debugger with a new EditorFactory, which
     completely replaces how the debugger displays source code. */

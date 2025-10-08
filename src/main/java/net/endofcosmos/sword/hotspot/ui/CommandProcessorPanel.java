@@ -24,18 +24,22 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.io.*;
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-import javax.swing.event.*;
-import javax.swing.text.*;
-
 import net.endofcosmos.sword.hotspot.CommandProcessor;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.ui.EditableAtEndDocument;
-import net.endofcosmos.sword.hotspot.ui.GraphicsUtilities;
-import net.endofcosmos.sword.hotspot.utilities.*;
+
+import javax.swing.*;
+import javax.swing.event.CaretEvent;
+import javax.swing.event.CaretListener;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Document;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 /** A JPanel subclass containing a scrollable text area displaying the
     debugger's console, if it has one. This should not be created for

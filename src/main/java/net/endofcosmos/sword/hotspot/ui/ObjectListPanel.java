@@ -24,21 +24,25 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.io.*;
-import java.util.*;
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-import javax.swing.table.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.ui.SAListener;
-import net.endofcosmos.sword.hotspot.ui.SAPanel;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.oops.Array;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.ui.table.SortHeaderCellRenderer;
+import net.endofcosmos.sword.hotspot.ui.table.SortHeaderMouseAdapter;
+import net.endofcosmos.sword.hotspot.ui.table.SortableTableModel;
+import net.endofcosmos.sword.hotspot.ui.table.TableModelComparator;
+import net.endofcosmos.sword.hotspot.ui.tree.OopTreeNodeAdapter;
 import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.ui.table.*;
-import net.endofcosmos.sword.hotspot.ui.tree.*;
+
+import javax.swing.*;
+import javax.swing.table.JTableHeader;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.Iterator;
 
 /** Lists objects along with their types */
 

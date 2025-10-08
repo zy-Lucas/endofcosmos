@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.IntType;
-
 /** Describes enumerated types. Enumerations are like ints except that
     they have a set of named values. */
 

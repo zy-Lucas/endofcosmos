@@ -24,7 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
 
 /** An interface used only internally by the WindbgDebugger to be able to
     create platform-specific Thread objects */

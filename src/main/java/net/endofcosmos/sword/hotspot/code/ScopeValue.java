@@ -24,10 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.io.*;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
 
 /** <P> Classes used for serializing debugging information. These
     abstractions are introducted to provide symmetric read and write

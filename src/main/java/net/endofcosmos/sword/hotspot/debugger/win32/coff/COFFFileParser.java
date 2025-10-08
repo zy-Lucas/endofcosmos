@@ -24,26 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import java.io.*;
-import java.nio.*;
-import java.nio.channels.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.AuxBfEfRecord;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.AuxFileRecord;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFException;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFFile;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFHeader;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFSymbol;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DataDirectory;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugTypes;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.SectionHeader;
-import net.endofcosmos.sword.hotspot.utilities.memo.*;
-import net.endofcosmos.sword.hotspot.utilities.Assert;
 import net.endofcosmos.sword.hotspot.debugger.DataSource;
 import net.endofcosmos.sword.hotspot.debugger.MappedByteBufferDataSource;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.memo.MemoizedObject;
+
+import java.io.*;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.*;
 
 /** Top-level factory which parses COFF files, including object files,
     Portable Executables and DLLs. Returns {@link

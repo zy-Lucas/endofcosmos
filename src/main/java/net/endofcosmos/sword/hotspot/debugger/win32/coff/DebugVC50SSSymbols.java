@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstSymbols" subsection in Visual C++ 5.0 debug
     information. Public symbols from these subsections are moved to
     the sstGlobalSym subsection during packing, and remaining symbols

@@ -24,11 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.BlockSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.ObjectVisitor;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
 
 /** Models a "C" programming language frame on the stack -- really
     just an arbitrary frame with hooks to access C and C++ debug

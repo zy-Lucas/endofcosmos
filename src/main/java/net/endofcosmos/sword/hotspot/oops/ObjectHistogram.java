@@ -24,12 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.HeapVisitor;
-import net.endofcosmos.sword.hotspot.oops.Klass;
-import net.endofcosmos.sword.hotspot.oops.ObjectHistogramElement;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-
-import java.io.*;
+import java.io.PrintStream;
 import java.util.*;
 
 public class ObjectHistogram implements net.endofcosmos.sword.hotspot.oops.HeapVisitor {

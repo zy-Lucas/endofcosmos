@@ -25,7 +25,10 @@
 package net.endofcosmos.sword.hotspot.types.basic;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.types.CIntegerType;
+import net.endofcosmos.sword.hotspot.types.Field;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 
 /** This is an adapter class which allows delegation of operation to
     another BasicCField; see, for example, BasicCharCFieldWrapper. */

@@ -24,7 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.datatransfer.*;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.Transferable;
+import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
 
 /** String transferable for drag-and-drop.

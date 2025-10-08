@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 public class CodeCacheSweeperThread extends net.endofcosmos.sword.hotspot.runtime.JavaThread {
   public CodeCacheSweeperThread(Address addr) {

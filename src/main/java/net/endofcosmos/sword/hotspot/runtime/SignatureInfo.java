@@ -24,10 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.BasicType;
-import net.endofcosmos.sword.hotspot.runtime.BasicTypeSize;
-import net.endofcosmos.sword.hotspot.runtime.SignatureIterator;
+import net.endofcosmos.sword.hotspot.oops.Symbol;
 
 public abstract class SignatureInfo extends SignatureIterator {
   protected boolean hasIterated; // need this because iterate cannot be called in constructor (set is virtual!)

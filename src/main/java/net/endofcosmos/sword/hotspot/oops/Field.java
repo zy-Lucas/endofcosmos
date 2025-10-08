@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
 
 // Super class for all fields in an object
 public class Field {

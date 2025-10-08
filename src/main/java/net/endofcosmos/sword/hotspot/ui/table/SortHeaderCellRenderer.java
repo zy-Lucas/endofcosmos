@@ -24,12 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.ui.table;
 
-import net.endofcosmos.sword.hotspot.ui.table.SortableTableModel;
-
-import java.awt.Component;
-
 import javax.swing.*;
-import javax.swing.table.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
+import java.awt.*;
 
 /**
  * A cell renderer for the JTableHeader which understands the sorted

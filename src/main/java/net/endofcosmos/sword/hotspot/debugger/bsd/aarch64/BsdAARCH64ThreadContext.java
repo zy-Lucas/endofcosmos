@@ -25,9 +25,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.bsd.aarch64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.aarch64.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.aarch64.AARCH64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger;
 
 public class BsdAARCH64ThreadContext extends AARCH64ThreadContext {
   private BsdDebugger debugger;

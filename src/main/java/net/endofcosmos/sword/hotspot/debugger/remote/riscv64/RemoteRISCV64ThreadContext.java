@@ -26,9 +26,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.riscv64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.riscv64.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.debugger.riscv64.RISCV64ThreadContext;
 
 public class RemoteRISCV64ThreadContext extends RISCV64ThreadContext {
   private RemoteDebuggerClient debugger;

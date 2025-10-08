@@ -24,10 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.LivenessPathElement;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+
+import java.io.PrintStream;
+import java.util.Stack;
 
 /** Describes a path from an object back to the root which is keeping
     it alive. Elements of the path are (object, field) pairs, where

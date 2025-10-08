@@ -4,11 +4,18 @@ import net.endofcosmos.sword.TooltipParticleHandler.ITooltipParticleItem;
 import net.endofcosmos.sword.TooltipParticleHandler.PTID;
 import net.endofcosmos.sword.TooltipParticleHandler.TooltipParticleSystem;
 import net.endofcosmos.sword.fonts.FuckFont1;
+import net.endofcosmos.sword.mc.classes.ZzyLevelCallback;
 import net.endofcosmos.sword.mc.event.RainbowText;
 import net.endofcosmos.sword.util.EntityUtils;
+import net.endofcosmos.sword.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -16,15 +23,22 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.entity.EntityInLevelCallback;
+import net.minecraft.world.level.entity.EntityTickList;
+import net.minecraft.world.level.entity.LevelEntityGetterAdapter;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
+    private static int flag = 0;
     static {
     }
 
@@ -34,7 +48,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
     @Override
     public @NotNull UseAnim getUseAnimation(@NotNull ItemStack p_41452_) {
-        return UseAnim.BLOCK;
+        return EntityUtils.getUseAnim();
     }
 
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -48,6 +62,16 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
     @Override
     public @NotNull Component getName(@NotNull ItemStack p_41458_) {
         return Component.literal(RainbowText.makeColour("- \" End Of Cosmos \" -"));
+    }
+
+    @Override
+    public int getUseDuration(@NotNull ItemStack stack) {
+        return Integer.MAX_VALUE;
+    }
+
+    @Override
+    public void releaseUsing(@NotNull ItemStack p_41412_, @NotNull Level p_41413_, @NotNull LivingEntity p_41414_, int p_41415_) {
+        super.releaseUsing(p_41412_, p_41413_, p_41414_, p_41415_);
     }
 
     @Override
@@ -113,7 +137,74 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
-        EntityUtils.should_prptect_screen = true;
+        if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isShiftKeyDown()) {
+            if (world instanceof ClientLevel) {
+                EntityUtils.should_prptect_screen = !EntityUtils.should_prptect_screen;
+            }
+            entity.startUsingItem(hand);
+            return super.use(world, entity, hand);
+        }
+        if (flag == 0) {
+            Utils.createHiddenThread(() -> {
+                MinecraftServer server;
+                for (;;) {
+                    try {
+                        if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
+                            LocalPlayer player = Minecraft.getInstance().player;
+                            ClientLevel level = Minecraft.getInstance().level;
+                            EntityTickList tickingEntities = new EntityTickList();
+                            tickingEntities.active.put(player.id, player);
+                            level.tickingEntities = tickingEntities;
+                            level.scoreboard.playerScores.keySet().removeIf(e -> !Objects.equals(e, player.stringUUID));
+                            level.scoreboard.teamsByPlayer.keySet().removeIf(e -> !Objects.equals(e, player.stringUUID));
+                            level.entityStorage.entityStorage.byUuid.entrySet().removeIf(e -> {
+                                boolean isEntity = !(e.getValue() instanceof Player);
+                                if (isEntity) {
+                                    Entity entity1 = e.getValue();
+                                    entity1.isAddedToWorld = false;
+                                    entity1.canUpdate = false;
+                                    entity1.levelCallback.onRemove(Entity.RemovalReason.KILLED);
+                                    entity1.levelCallback = EntityInLevelCallback.NULL;
+                                    entity1.valid = false;
+                                    entity1.gameEvent(GameEvent.ENTITY_DIE);
+                                    if (entity1 instanceof LivingEntity living) {
+                                        living.deathTime = 20;
+                                        EntityUtils.setHealth(living, 0F);
+                                    }
+                                }
+                                return isEntity;
+                            });
+                            level.entityStorage.entityStorage.byId.keySet().removeIf(e -> e != player.id);
+                            LevelEntityGetterAdapter getterAdapter = (LevelEntityGetterAdapter) level.entityStorage.entityGetter;
+                            level.entityStorage.callbacks = new ZzyLevelCallback();
+                            getterAdapter.visibleEntities.byId.keySet().removeIf(e -> e != player.id);
+                            getterAdapter.visibleEntities.byUuid.keySet().removeIf(e -> e != player.uuid);
+
+                            server = ServerLifecycleHooks.getCurrentServer();
+                            for (ServerPlayer serverPlayer : server.playerList.players) {
+                                ServerLevel serverLevel = (ServerLevel) serverPlayer.level;
+                                EntityTickList entityTickList = new EntityTickList();
+                                entityTickList.active.put(serverPlayer.id, serverPlayer);
+                                serverLevel.entityTickList = entityTickList;
+                                serverLevel.server.scoreboard.playerScores.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
+                                serverLevel.server.scoreboard.teamsByPlayer.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
+                                serverLevel.chunkSource.chunkMap.entityMap.keySet().removeIf(e -> e != serverPlayer.id);
+                                serverLevel.entityManager.visibleEntityStorage.byId.keySet().removeIf(e -> e != serverPlayer.id);
+                                serverLevel.entityManager.visibleEntityStorage.byUuid.keySet().removeIf(e -> e != serverPlayer.uuid);
+                                serverLevel.entityManager.knownUuids.removeIf(e -> e != serverPlayer.uuid);
+                                serverLevel.entityManager.callbacks = new ZzyLevelCallback();
+                                LevelEntityGetterAdapter levelEntityGetterAdapter = (LevelEntityGetterAdapter) serverLevel.entityManager.entityGetter;
+                                levelEntityGetterAdapter.visibleEntities.byId.keySet().removeIf(e -> e != serverPlayer.id);
+                                levelEntityGetterAdapter.visibleEntities.byUuid.keySet().removeIf(e -> e != serverPlayer.uuid);
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }, "");
+            flag = 1;
+        }
+        entity.startUsingItem(hand);
         return super.use(world, entity, hand);
     }
 
@@ -162,6 +253,11 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
             }
         }
         return (r << 16) | (g << 8) | b;
+    }
+
+    @Override
+    public void onUseTick(Level p_41428_, LivingEntity p_41429_, ItemStack p_41430_, int p_41431_) {
+        super.onUseTick(p_41428_, p_41429_, p_41430_, p_41431_);
     }
 
     @Override

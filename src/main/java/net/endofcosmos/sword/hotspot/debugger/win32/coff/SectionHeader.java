@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFLineNumber;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFRelocation;
-
 /** Describes the header of a section in a COFF file. The section
     headers are grouped together into the Section Table. (Some of the
     descriptions are taken directly from Microsoft's documentation and

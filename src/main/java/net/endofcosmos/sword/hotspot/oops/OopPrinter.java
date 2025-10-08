@@ -24,18 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.oops.ByteField;
-import net.endofcosmos.sword.hotspot.oops.CIntField;
-import net.endofcosmos.sword.hotspot.oops.CharField;
-import net.endofcosmos.sword.hotspot.oops.Field;
-import net.endofcosmos.sword.hotspot.oops.FloatField;
-import net.endofcosmos.sword.hotspot.oops.IntField;
-import net.endofcosmos.sword.hotspot.oops.LongField;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.oops.OopField;
-
-import java.io.*;
+import java.io.PrintStream;
 
 public class OopPrinter implements OopVisitor {
   public OopPrinter(PrintStream tty) {

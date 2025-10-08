@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.debugger.Debugger;
-
 /** An extension of the Debugger interface which can be configured
     with Java type sizes to allow the sizes of primitive Java types to
     be read from the remote JVM. */

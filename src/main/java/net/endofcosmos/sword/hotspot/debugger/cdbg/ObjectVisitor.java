@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.FieldIdentifier;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Provides uniform visitation to primitive and compound objects.
     Typically one will have an Address of an "object" (in the

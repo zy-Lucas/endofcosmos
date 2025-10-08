@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.ui.tree.FieldTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
+import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
 
 /** Encapsulates a float value in a tree handled by SimpleTreeModel */
 

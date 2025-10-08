@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.asm;
 
-import net.endofcosmos.sword.hotspot.utilities.Assert;
-
 /*
  * Operand is used as RTL argument. An Operand is either
  * a Number or a Register or an Address.

@@ -25,10 +25,7 @@
 
 package net.endofcosmos.sword.swing.action;
 
-import net.endofcosmos.sword.swing.action.ActionManager;
-import net.endofcosmos.sword.swing.action.DelegateAction;
-
-import javax.swing.KeyStroke;
+import javax.swing.*;
 
 // Referenced classes of package net.endofcosmos.sword.swing.action:
 //            DelegateAction, ActionManager

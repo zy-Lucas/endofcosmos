@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import net.endofcosmos.sword.hotspot.code.DebugInfoReadStream;
-import net.endofcosmos.sword.hotspot.code.Location;
-import net.endofcosmos.sword.hotspot.code.ScopeValue;
-
-import java.io.*;
+import java.io.PrintStream;
 
 /** A Location value describes a value in a given location; i.e. the
     corresponding logical entity (e.g., a method temporary) lives in

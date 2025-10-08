@@ -24,38 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import java.util.*;
-import java.lang.reflect.Constructor;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.interpreter.Bytecode;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeANewArray;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeBipush;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeCheckCast;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeGetField;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeGetStatic;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeGoto;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeGotoW;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeIf;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeIinc;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeInstanceOf;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeInvoke;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeJsr;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeJsrW;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeLoad;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeNew;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeNewArray;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodePutField;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodePutStatic;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeRet;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeSipush;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeStore;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeStream;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeTableswitch;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeVisitor;
-import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.lang.reflect.Constructor;
+import java.util.HashMap;
+import java.util.Map;
 
 public class BytecodeDisassembler {
    private Method method;

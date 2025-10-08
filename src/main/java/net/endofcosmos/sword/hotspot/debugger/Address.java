@@ -24,11 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.NotInHeapException;
-import net.endofcosmos.sword.hotspot.debugger.OopHandle;
-import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
-import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
-
 /** <P> This is the bottom-most interface which abstracts address
     access for both debugging and introspection. In the situation of
     debugging a target VM, these routines can throw the specified

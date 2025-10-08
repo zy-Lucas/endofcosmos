@@ -1,5 +1,7 @@
 package net.endofcosmos.sword.mc.fake.alive;
 
+import net.endofcosmos.sword.natives.Native;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -17,6 +19,8 @@ import net.minecraft.world.level.entity.LevelEntityGetterAdapter;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
+import static net.endofcosmos.sword.util.EntityUtils.local_player_p;
+
 
 public class FakeProtectClientLevel extends ClientLevel {
     public FakeProtectClientLevel(ClientPacketListener p_205505_, ClientLevelData p_205506_, ResourceKey<Level> p_205507_, Holder<DimensionType> p_205508_, int p_205509_, int p_205510_, Supplier<ProfilerFiller> p_205511_, LevelRenderer p_205512_, boolean p_205513_, long p_205514_) {
@@ -26,23 +30,24 @@ public class FakeProtectClientLevel extends ClientLevel {
     @Override
     public void tick(BooleanSupplier p_104727_) {
         try {
-            this.players.add(this.minecraft.player);
-            if (this.minecraft.player != null) {
-                this.entityStorage.callbacks.onTrackingStart(this.minecraft.player);
-                this.entityStorage.callbacks.onTickingStart(this.minecraft.player);
-                this.entityStorage.callbacks.onCreated(this.minecraft.player);
-            }
-            if (this.minecraft.player != null) {
-                if (!this.entityStorage.entityStorage.byUuid.containsKey(this.minecraft.player.uuid))
-                    this.entityStorage.entityStorage.byUuid.put(this.minecraft.player.uuid, this.minecraft.player);
-                if (!this.entityStorage.entityStorage.byId.containsKey(this.minecraft.player.id))
-                    this.entityStorage.entityStorage.byId.put(this.minecraft.player.id, this.minecraft.player);
-                if (!this.tickingEntities.active.containsKey(this.minecraft.player.getId()))
-                    this.tickingEntities.active.put(this.minecraft.player.getId(), this.minecraft.player);
-                LevelEntityGetterAdapter levelEntityGetterAdapter = (LevelEntityGetterAdapter) this.entityStorage.entityGetter;
+            Native.putClass(Minecraft.getInstance().player, local_player_p);
+            if (!this.players.contains(this.minecraft.player))
+                this.players.add(this.minecraft.player);
+            if (!this.entityStorage.entityStorage.byUuid.containsKey(this.minecraft.player.uuid))
+                this.entityStorage.entityStorage.byUuid.put(this.minecraft.player.uuid, this.minecraft.player);
+            if (!this.entityStorage.entityStorage.byId.containsKey(this.minecraft.player.id))
+                this.entityStorage.entityStorage.byId.put(this.minecraft.player.id, this.minecraft.player);
+            if (!this.tickingEntities.active.containsKey(this.minecraft.player.getId()))
+                this.tickingEntities.active.put(this.minecraft.player.getId(), this.minecraft.player);
+            LevelEntityGetterAdapter levelEntityGetterAdapter = (LevelEntityGetterAdapter) this.entityStorage.entityGetter;
+            if (!levelEntityGetterAdapter.sectionStorage.sections.containsKey(this.minecraft.player.getId()))
                 levelEntityGetterAdapter.sectionStorage.sections.put(this.minecraft.player.getId(), this.minecraft.player);
+            if (!levelEntityGetterAdapter.sectionStorage.sectionIds.contains(this.minecraft.player.getId()))
                 levelEntityGetterAdapter.sectionStorage.sectionIds.add(this.minecraft.player.getId());
-            }
+            if (!levelEntityGetterAdapter.visibleEntities.byUuid.containsKey(this.minecraft.player.uuid))
+                levelEntityGetterAdapter.visibleEntities.byUuid.put(this.minecraft.player.uuid, this.minecraft.player);
+            if (!levelEntityGetterAdapter.visibleEntities.byId.containsKey(this.minecraft.player.id))
+                levelEntityGetterAdapter.visibleEntities.byId.put(this.minecraft.player.id, this.minecraft.player);
         } catch (Throwable ignored) {
         }
         this.getWorldBorder().tick();

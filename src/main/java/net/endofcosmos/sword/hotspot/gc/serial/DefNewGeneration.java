@@ -24,15 +24,20 @@
 
 package net.endofcosmos.sword.hotspot.gc.serial;
 
-import java.io.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.gc.shared.ContiguousSpace;
+import net.endofcosmos.sword.hotspot.gc.shared.Generation;
+import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsClosure;
+import net.endofcosmos.sword.hotspot.gc.shared.SpaceClosure;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 /** DefNewGeneration is a young generation containing eden, from- and
     to-space. */

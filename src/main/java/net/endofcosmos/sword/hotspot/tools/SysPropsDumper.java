@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.PrintStream;
-import java.util.*;
-
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+
+import java.io.PrintStream;
+import java.util.Enumeration;
+import java.util.Properties;
 
 public class SysPropsDumper extends net.endofcosmos.sword.hotspot.tools.Tool {
 

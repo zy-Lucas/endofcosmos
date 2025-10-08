@@ -24,8 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.DebugEvent;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
 
 /** <P> A highly experimental interface for process control and debug
     events. May not be sufficiently portable; for this reason it has

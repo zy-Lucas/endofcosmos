@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.compiler;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Adaptation of the oop visitation mechanism to Java. */
 

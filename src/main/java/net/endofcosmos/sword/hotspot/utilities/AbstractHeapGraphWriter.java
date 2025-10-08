@@ -24,13 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.gc.shared.OopStorage;
-import net.endofcosmos.sword.hotspot.memory.*;
 import net.endofcosmos.sword.hotspot.oops.*;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.HeapGraphWriter;
+
+import java.io.IOException;
 
 /**
  * This is abstract base class for heap graph writers. This class does

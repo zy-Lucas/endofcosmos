@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.debugger.bsd;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger;
-import net.endofcosmos.sword.hotspot.debugger.bsd.BsdOopHandle;
 
 class BsdAddress implements Address {
     protected BsdDebugger debugger;

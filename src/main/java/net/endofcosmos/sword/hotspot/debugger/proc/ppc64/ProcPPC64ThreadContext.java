@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc.ppc64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.ppc64.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ppc64.PPC64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
 
 public class ProcPPC64ThreadContext extends PPC64ThreadContext {
   private ProcDebugger debugger;

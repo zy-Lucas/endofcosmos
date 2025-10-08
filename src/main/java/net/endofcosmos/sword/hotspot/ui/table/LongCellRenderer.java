@@ -24,10 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.ui.table;
 
-import java.awt.Component;
-
 import javax.swing.*;
-import javax.swing.table.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import java.awt.*;
 
 /**
  * A renderer for long values.

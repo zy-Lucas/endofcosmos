@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.Address;
-
 /** <P> This is a tag interface (similar to Cloneable) which indicates
     that the contained address is "special" and is updated under the
     hood by the VM. The purpose is to support implementation of

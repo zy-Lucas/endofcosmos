@@ -24,10 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.oops.ObjectHeap;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
 import java.io.PrintStream;
 

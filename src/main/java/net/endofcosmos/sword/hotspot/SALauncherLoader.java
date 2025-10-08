@@ -24,10 +24,13 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import java.io.*;
-import java.net.*;
-import java.util.*;
-import java.security.*;
+import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.security.CodeSource;
+import java.security.PermissionCollection;
 
 /**
  * SA uses native debugger back-end library - libsaproc.so on Unix platforms.

@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
-import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
-
 /** <P> This interface abstracts raw access to operating system-level
     threads. In a debugging environment these methods map to, for
     example, thread_db calls on Solaris (see /usr/include/thread_db.h)

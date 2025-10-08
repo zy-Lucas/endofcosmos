@@ -24,11 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+
+import java.util.List;
 
 public interface Debugger extends SymbolLookup, ThreadAccess {
   /** Indicates whether this underlying debugger can provide a list of

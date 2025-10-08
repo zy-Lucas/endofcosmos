@@ -24,20 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.BasicObjectLock;
-import net.endofcosmos.sword.hotspot.runtime.Frame;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.JavaVFrame;
-import net.endofcosmos.sword.hotspot.runtime.MonitorInfo;
-import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
-import net.endofcosmos.sword.hotspot.runtime.StackValue;
-import net.endofcosmos.sword.hotspot.runtime.StackValueCollection;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.interpreter.OopMapCacheEntry;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class InterpretedVFrame extends net.endofcosmos.sword.hotspot.runtime.JavaVFrame {
   /** JVM state */

@@ -24,11 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.x86.RemoteX86ThreadContext;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteThread;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class RemoteX86Thread extends RemoteThread  {
   public RemoteX86Thread(RemoteDebuggerClient debugger, Address addr) {

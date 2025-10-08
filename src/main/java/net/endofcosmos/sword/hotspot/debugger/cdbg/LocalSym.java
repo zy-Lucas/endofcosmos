@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Sym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 /** Models a local variable in a scope. The meaning of the frame
     offset is platform-dependent, and is typically added to the base
     of frame pointer. */

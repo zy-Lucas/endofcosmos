@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.SignatureInfo;
+import net.endofcosmos.sword.hotspot.oops.Symbol;
 
 /** Specialized SignatureIterator: Used to compute the result type. */
 

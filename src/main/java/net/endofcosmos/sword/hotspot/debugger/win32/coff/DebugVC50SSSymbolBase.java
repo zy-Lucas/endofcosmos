@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SymbolIterator;
-
 /** Base interface for subsections containing symbols: sstGlobalSym,
     sstGlobalPub, sstStaticSym. */
 

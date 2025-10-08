@@ -24,23 +24,23 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.io.*;
-import java.net.*;
-import java.util.*;
-import java.util.regex.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.c1.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.c1.Runtime1;
+import net.endofcosmos.sword.hotspot.classfile.ClassLoaderDataGraph;
+import net.endofcosmos.sword.hotspot.code.CodeCache;
+import net.endofcosmos.sword.hotspot.code.VMRegImpl;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.interpreter.Interpreter;
+import net.endofcosmos.sword.hotspot.memory.FileMapInfo;
+import net.endofcosmos.sword.hotspot.memory.SystemDictionary;
+import net.endofcosmos.sword.hotspot.memory.Universe;
 import net.endofcosmos.sword.hotspot.oops.*;
 import net.endofcosmos.sword.hotspot.types.*;
 import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.classfile.*;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.net.URL;
+import java.util.*;
 
 /** <P> This class encapsulates the global state of the VM; the
     universe, object heap, interpreter, etc. It is a Singleton and

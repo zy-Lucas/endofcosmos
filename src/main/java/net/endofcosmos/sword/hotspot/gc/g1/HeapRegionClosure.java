@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.gc.g1;
 
-import net.endofcosmos.sword.hotspot.gc.g1.HeapRegion;
-
 public interface HeapRegionClosure {
     public void doHeapRegion(net.endofcosmos.sword.hotspot.gc.g1.HeapRegion hr);
 }

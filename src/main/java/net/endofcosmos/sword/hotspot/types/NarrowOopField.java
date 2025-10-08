@@ -24,9 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.types;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.OopField;
-import net.endofcosmos.sword.hotspot.types.WrongTypeException;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
 
 /** A specialization of Field which represents a field containing an
     narrow oop value and which adds typechecked getValue() routines returning

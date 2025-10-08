@@ -24,11 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.BlockSym;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LocalSym;
 
 public class LazyBlockSym extends net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicSym implements BlockSym {
   private Object key;

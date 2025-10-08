@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.BaseClass;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Field;
-
 /** Models all compound types, i.e., those containing fields: classes,
     structs, and unions. The boolean type accessors indicate how the
     type is really defined in the debug information. */

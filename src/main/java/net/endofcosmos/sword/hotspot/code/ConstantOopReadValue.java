@@ -24,11 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.io.*;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 
-import net.endofcosmos.sword.hotspot.code.DebugInfoReadStream;
-import net.endofcosmos.sword.hotspot.code.ScopeValue;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import java.io.PrintStream;
 
 /** A ConstantOopReadValue is created by the VM when reading debug
     information */

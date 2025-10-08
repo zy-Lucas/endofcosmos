@@ -24,10 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
 import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.utilities.Bits;
 
 public class Bytecode {
   Method method;

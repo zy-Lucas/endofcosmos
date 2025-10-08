@@ -29,27 +29,26 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsClosure;
+import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsProvider;
+import net.endofcosmos.sword.hotspot.memory.MemRegion;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.ThreadLocalAllocBuffer;
+import net.endofcosmos.sword.hotspot.runtime.Threads;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
+import net.endofcosmos.sword.hotspot.utilities.AddressOps;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.gc.epsilon.*;
-import net.endofcosmos.sword.hotspot.gc.g1.*;
-import net.endofcosmos.sword.hotspot.gc.shenandoah.*;
-import net.endofcosmos.sword.hotspot.gc.parallel.*;
-import net.endofcosmos.sword.hotspot.gc.z.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.oops.Instance;
-import net.endofcosmos.sword.hotspot.oops.Klass;
-import net.endofcosmos.sword.hotspot.oops.Metadata;
-import net.endofcosmos.sword.hotspot.oops.Method;
-import net.endofcosmos.sword.hotspot.oops.ObjArray;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.oops.TypeArray;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 public class ObjectHeap {
 

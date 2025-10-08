@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SrcModFileDesc;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstSrcModule" subsection in Visual C++ 5.0 debug
     information. This subsection contains line number to address
     mappings. (Some of the descriptions are taken directly from

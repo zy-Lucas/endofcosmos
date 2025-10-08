@@ -24,17 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
 import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.oops.CellTypeState;
-import net.endofcosmos.sword.hotspot.oops.CellTypeStateList;
-import net.endofcosmos.sword.hotspot.oops.ConstantPool;
-import net.endofcosmos.sword.hotspot.oops.ExceptionTableElement;
-import net.endofcosmos.sword.hotspot.oops.Method;
-import net.endofcosmos.sword.hotspot.oops.Symbol;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.runtime.BasicType;
+import net.endofcosmos.sword.hotspot.runtime.SignatureIterator;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.BitMap;
+
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Minimal port of the VM's oop map generator for interpreted frames */
 

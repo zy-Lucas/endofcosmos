@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.gc.shared;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.shared.Generation;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Class CardGeneration is a generation that is covered by a card
     table, and uses a card-size block-offset array to implement

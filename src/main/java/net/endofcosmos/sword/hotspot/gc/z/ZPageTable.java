@@ -24,18 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.gc.z;
 
-import java.util.Iterator;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.gc.z.ZAddress;
-import net.endofcosmos.sword.hotspot.gc.z.ZGranuleMapForPageTable;
-import net.endofcosmos.sword.hotspot.gc.z.ZPage;
-import net.endofcosmos.sword.hotspot.gc.z.ZPageTableEntry;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+
+import java.util.Iterator;
 
 public class ZPageTable extends VMObject {
     private static long mapFieldOffset;

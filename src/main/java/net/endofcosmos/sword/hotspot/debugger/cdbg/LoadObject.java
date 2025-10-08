@@ -24,11 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.BlockSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LineNumberInfo;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
 
 /** A LoadObject models a DSO/DLL/EXE; that is, an entity relocated by
     the run-time linker. */

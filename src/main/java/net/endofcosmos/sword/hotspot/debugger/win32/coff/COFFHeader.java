@@ -24,11 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFException;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFSymbol;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.OptionalHeader;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.SectionHeader;
-
 /** Models the information stored in the COFF header of either a
     Portable Executable or object file. */
 

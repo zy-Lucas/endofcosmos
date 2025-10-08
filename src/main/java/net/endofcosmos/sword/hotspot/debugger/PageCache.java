@@ -31,11 +31,7 @@ package net.endofcosmos.sword.hotspot.debugger;
     cache. It is generic enough to be sharable among debugger
     implementations. */
 
-import net.endofcosmos.sword.hotspot.debugger.LongHashMap;
-import net.endofcosmos.sword.hotspot.debugger.Page;
-import net.endofcosmos.sword.hotspot.debugger.PageFetcher;
-import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class PageCache {
   /** The pageSize must be a power of two and implicitly specifies the

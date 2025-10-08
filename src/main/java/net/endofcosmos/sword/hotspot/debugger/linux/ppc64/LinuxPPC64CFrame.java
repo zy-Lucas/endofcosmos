@@ -24,11 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux.ppc64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.ppc64.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCFrame;
+import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
 
 final public class LinuxPPC64CFrame extends BasicCFrame {
   // package/class internals only

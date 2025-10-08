@@ -24,11 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.BlockSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.FunctionSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.GlobalSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LocalSym;
-
 /** Provides a superinterface for all symbol types */
 
 public interface Sym {

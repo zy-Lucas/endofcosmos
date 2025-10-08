@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.utilities.AssertionFailure;
-
 public class Assert {
   public static boolean ASSERTS_ENABLED = true;
 

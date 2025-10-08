@@ -24,18 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.asm;
 
-import java.io.PrintStream;
-import java.nio.file.Path;
-import java.util.List;
-import java.util.Iterator;
-import java.util.Properties;
-
-import net.endofcosmos.sword.hotspot.asm.InstructionVisitor;
 import net.endofcosmos.sword.hotspot.code.CodeBlob;
 import net.endofcosmos.sword.hotspot.code.NMethod;
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
 import net.endofcosmos.sword.hotspot.runtime.VM;
+
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Properties;
 
 public class Disassembler {
    private static String options = "";

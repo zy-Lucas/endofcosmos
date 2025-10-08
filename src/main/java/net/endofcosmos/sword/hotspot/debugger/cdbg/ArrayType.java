@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 public interface ArrayType extends net.endofcosmos.sword.hotspot.debugger.cdbg.Type {
   public net.endofcosmos.sword.hotspot.debugger.cdbg.Type getElementType();
   public int  getLength();

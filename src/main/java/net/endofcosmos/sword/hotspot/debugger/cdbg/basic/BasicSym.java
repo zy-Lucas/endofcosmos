@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
 
 public abstract class BasicSym implements Sym {
   private String name;

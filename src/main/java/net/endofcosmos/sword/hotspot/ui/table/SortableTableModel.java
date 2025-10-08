@@ -24,13 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.ui.table;
 
-import net.endofcosmos.sword.hotspot.ui.table.TableModelComparator;
-
-import java.util.Collections;
-import java.util.List;
-
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.AbstractTableModel;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * A table model which stores its rows as a list. The elements

@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SymbolIterator;
-
 /** Models the "sstAlignSym" subsection in Visual C++ 5.0 debug
     information. This subsection apparently contains non-global
     symbols left over from packing into the sstGlobalSym

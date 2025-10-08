@@ -24,8 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
 import javax.swing.*;
+import java.awt.*;
 
 /** A panel containing a progress bar and a label */
 

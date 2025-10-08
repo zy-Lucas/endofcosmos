@@ -24,13 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import java.io.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
-import net.endofcosmos.sword.hotspot.code.DebugInfoReadStream;
-import net.endofcosmos.sword.hotspot.code.ScopeValue;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
 
 /** An ObjectValue describes an object eliminated by escape analysis. */
 

@@ -24,10 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.utilities.Assert;
-import net.endofcosmos.sword.hotspot.utilities.BitMapClosure;
-import net.endofcosmos.sword.hotspot.utilities.Bits;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Manages a bitmap of the specified bit size */
 public class BitMap {

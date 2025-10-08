@@ -24,7 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.util.regex.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Provides helper routines for parsing simple C++ expressions such
     as "(JavaThread *) 0xf00" and "Universe::_collectedHeap". */

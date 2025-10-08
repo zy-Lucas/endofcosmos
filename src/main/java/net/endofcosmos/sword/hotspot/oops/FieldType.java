@@ -24,11 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-
-import net.endofcosmos.sword.hotspot.oops.Symbol;
 import net.endofcosmos.sword.hotspot.runtime.BasicType;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class FieldType {
 

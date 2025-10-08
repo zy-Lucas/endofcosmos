@@ -24,14 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.awt.font.*;
-import java.awt.geom.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.utilities.AddressOps;
+import net.endofcosmos.sword.hotspot.utilities.Interval;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.ui.GraphicsUtilities;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.awt.*;
+import java.awt.geom.Rectangle2D;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.StringTokenizer;
 
 /** This can be extended, along with AnnotatedMemoryPanel, to be an
     arbitrarily complex mechanism, supporting user interaction,

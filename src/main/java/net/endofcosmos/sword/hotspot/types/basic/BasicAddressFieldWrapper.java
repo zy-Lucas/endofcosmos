@@ -24,9 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.BasicFieldWrapper;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.Field;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 
 /** A wrapper for a Field which adds getValue() methods returning
     Addresses. Must be a wrapper since the concrete type of the Field

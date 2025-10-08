@@ -26,13 +26,14 @@
 
 package net.endofcosmos.sword.hotspot.runtime.riscv64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.riscv64.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.riscv64.*;
-import net.endofcosmos.sword.hotspot.runtime.riscv64.RISCV64Frame;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.code.CodeCache;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.riscv64.RISCV64ThreadContext;
+import net.endofcosmos.sword.hotspot.runtime.Frame;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
 /** <P> Should be able to be used on all riscv64 platforms we support
     (Linux/riscv64) to implement JavaThread's "currentFrameGuess()"

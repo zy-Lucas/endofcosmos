@@ -24,7 +24,5 @@
 
 package net.endofcosmos.sword.hotspot.asm;
 
-import net.endofcosmos.sword.hotspot.asm.Operand;
-
 public abstract class ImmediateOrRegister extends net.endofcosmos.sword.hotspot.asm.Operand {
 }

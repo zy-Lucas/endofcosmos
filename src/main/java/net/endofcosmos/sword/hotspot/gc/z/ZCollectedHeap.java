@@ -24,24 +24,19 @@
 
 package net.endofcosmos.sword.hotspot.gc.z;
 
-import java.io.PrintStream;
-import java.util.Iterator;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
 import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeapName;
 import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsClosure;
-import net.endofcosmos.sword.hotspot.gc.z.*;
-import net.endofcosmos.sword.hotspot.gc.z.ZBarrier;
-import net.endofcosmos.sword.hotspot.gc.z.ZHeap;
-import net.endofcosmos.sword.hotspot.gc.z.ZOop;
-import net.endofcosmos.sword.hotspot.gc.z.ZPage;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 import net.endofcosmos.sword.hotspot.utilities.BitMapInterface;
+
+import java.io.PrintStream;
+import java.util.Iterator;
 
 // Mirror class for ZCollectedHeap.
 

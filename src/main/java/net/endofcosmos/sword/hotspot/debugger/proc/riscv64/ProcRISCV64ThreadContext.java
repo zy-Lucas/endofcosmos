@@ -26,9 +26,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc.riscv64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.riscv64.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
+import net.endofcosmos.sword.hotspot.debugger.riscv64.RISCV64ThreadContext;
 
 public class ProcRISCV64ThreadContext extends RISCV64ThreadContext {
     private ProcDebugger debugger;

@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.dummy;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.dummy.DummyAddress;
-import net.endofcosmos.sword.hotspot.debugger.dummy.DummyDebugger;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 
 /** For testing purposes */
 

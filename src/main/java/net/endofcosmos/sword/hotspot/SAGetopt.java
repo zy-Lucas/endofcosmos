@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import net.endofcosmos.sword.hotspot.SAGetoptException;
-
 import java.util.Arrays;
 import java.util.List;
 

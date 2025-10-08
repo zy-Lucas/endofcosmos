@@ -25,8 +25,8 @@
 
 package net.endofcosmos.sword.swing.action;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
-import javax.swing.AbstractAction;
 
 public class HelpMenu extends AbstractAction
 {

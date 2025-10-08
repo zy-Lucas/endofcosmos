@@ -24,14 +24,17 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
+import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
 import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.util.EmptyStackException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Stack;
 
 class WindbgCDebugInfoBuilder
   implements DebugVC50SubsectionTypes, DebugVC50TypeLeafIndices, DebugVC50TypeEnums, DebugVC50SymbolTypes, DebugVC50MemberAttributes, CVAttributes, AccessControl {

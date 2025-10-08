@@ -24,12 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
-
-import java.util.*;
-import javax.swing.*;
-import javax.swing.event.*;
-import javax.swing.tree.*;
+import javax.swing.event.TreeModelEvent;
+import javax.swing.event.TreeModelListener;
+import javax.swing.tree.TreeModel;
+import javax.swing.tree.TreePath;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 /** A very simple tree model which allows the root to be set, so we
     can reuse the same model for various types of data; the

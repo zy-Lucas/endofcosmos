@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 public interface IntType extends net.endofcosmos.sword.hotspot.debugger.cdbg.Type {
   /** Returns size in bytes of this type */
   public int getIntSize();

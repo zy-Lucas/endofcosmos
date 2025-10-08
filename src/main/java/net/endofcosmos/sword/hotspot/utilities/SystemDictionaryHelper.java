@@ -24,12 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.util.*;
+import net.endofcosmos.sword.hotspot.classfile.ClassLoaderDataGraph;
+import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
+import net.endofcosmos.sword.hotspot.oops.Klass;
+import net.endofcosmos.sword.hotspot.oops.Symbol;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
-import net.endofcosmos.sword.hotspot.classfile.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.Vector;
 
 public class SystemDictionaryHelper {
    static {

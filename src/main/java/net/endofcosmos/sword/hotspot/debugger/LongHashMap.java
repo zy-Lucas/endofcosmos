@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import java.util.*;
+import java.util.ConcurrentModificationException;
 
 /**
  * This is a copy of java.util.HashMap which uses longs as keys

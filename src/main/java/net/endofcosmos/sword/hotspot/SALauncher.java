@@ -24,23 +24,14 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Consumer;
-
-import net.endofcosmos.sword.hotspot.*;
-import net.endofcosmos.sword.hotspot.CLHSDB;
-import net.endofcosmos.sword.hotspot.HSDB;
-import net.endofcosmos.sword.hotspot.SAGetopt;
 import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
-import net.endofcosmos.sword.hotspot.tools.JStack;
-import net.endofcosmos.sword.hotspot.tools.JMap;
 import net.endofcosmos.sword.hotspot.tools.JInfo;
+import net.endofcosmos.sword.hotspot.tools.JMap;
 import net.endofcosmos.sword.hotspot.tools.JSnap;
+import net.endofcosmos.sword.hotspot.tools.JStack;
+
+import java.util.*;
+import java.util.function.Consumer;
 
 public class SALauncher {
 

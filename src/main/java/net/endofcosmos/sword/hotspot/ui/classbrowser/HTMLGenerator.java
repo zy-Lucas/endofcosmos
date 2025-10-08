@@ -24,18 +24,24 @@
 
 package net.endofcosmos.sword.hotspot.ui.classbrowser;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.asm.*;
+import net.endofcosmos.sword.hotspot.asm.Disassembler;
+import net.endofcosmos.sword.hotspot.asm.DummySymbolFinder;
+import net.endofcosmos.sword.hotspot.asm.InstructionVisitor;
+import net.endofcosmos.sword.hotspot.asm.SymbolFinder;
 import net.endofcosmos.sword.hotspot.code.*;
 import net.endofcosmos.sword.hotspot.compiler.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.interpreter.*;
 import net.endofcosmos.sword.hotspot.oops.*;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.jcore.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.tools.jcore.ClassWriter;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 import net.endofcosmos.sword.hotspot.utilities.*;
+
+import java.io.*;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class HTMLGenerator implements /* imports */ ClassConstants {
     static class Formatter {

@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFFile;
-
 public class DumpExports {
   private static void usage() {
     System.err.println("usage: java DumpExports [.dll name]");

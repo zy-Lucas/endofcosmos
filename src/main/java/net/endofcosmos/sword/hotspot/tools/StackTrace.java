@@ -24,10 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.oops.Method;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
 
 /** Traverses and prints the stack traces for all Java threads in the
  * remote VM */

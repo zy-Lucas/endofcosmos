@@ -24,12 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.Field;
-import net.endofcosmos.sword.hotspot.oops.MutationException;
-import net.endofcosmos.sword.hotspot.oops.NamedFieldIdentifier;
-import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
-import net.endofcosmos.sword.hotspot.debugger.*;
 
 // The class for an C int field simply provides access to the value.
 public class CIntField extends net.endofcosmos.sword.hotspot.oops.Field {

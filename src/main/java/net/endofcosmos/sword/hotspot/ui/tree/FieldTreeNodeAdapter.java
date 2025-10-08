@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
+import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
 
 /** Abstract base class for all adapters for fields of oops */
 

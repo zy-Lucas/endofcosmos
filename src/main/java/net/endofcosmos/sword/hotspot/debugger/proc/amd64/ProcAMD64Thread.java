@@ -24,11 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc.amd64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.amd64.ProcAMD64ThreadContext;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.amd64.AMD64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class ProcAMD64Thread implements ThreadProxy {
     private ProcDebugger debugger;

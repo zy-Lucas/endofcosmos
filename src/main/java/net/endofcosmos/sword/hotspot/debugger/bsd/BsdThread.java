@@ -24,9 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.bsd;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger;
-import net.endofcosmos.sword.hotspot.debugger.bsd.BsdThreadContextFactory;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
 
 class BsdThread implements ThreadProxy {
     private BsdDebugger debugger;

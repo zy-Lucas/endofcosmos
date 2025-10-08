@@ -24,12 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.Bytecode;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeStream;
-import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
-import net.endofcosmos.sword.hotspot.interpreter.LookupswitchPair;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class BytecodeLookupswitch extends net.endofcosmos.sword.hotspot.interpreter.Bytecode {
   BytecodeLookupswitch(Method method, int bci) {

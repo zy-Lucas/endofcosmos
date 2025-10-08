@@ -24,10 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import net.endofcosmos.sword.hotspot.code.DebugInfoReadStream;
-import net.endofcosmos.sword.hotspot.code.ScopeValue;
-
-import java.io.*;
+import java.io.PrintStream;
 
 /** A ConstantDoubleValue describes a constant double; i.e., the
     corresponding logical entity is either a source constant or its

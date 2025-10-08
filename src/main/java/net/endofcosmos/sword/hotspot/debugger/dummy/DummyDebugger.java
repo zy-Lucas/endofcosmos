@@ -24,11 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.debugger.dummy;
 
-import java.util.*;
 import net.endofcosmos.sword.hotspot.debugger.*;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
-import net.endofcosmos.sword.hotspot.debugger.dummy.DummyAddress;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.PlatformInfo;
+
+import java.util.List;
 
 /** For testing purposes */
 

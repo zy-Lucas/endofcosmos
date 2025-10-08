@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
-
-import java.io.*;
+import java.io.PrintStream;
 
 // A NamedFieldIdentifier describes a field in an Oop with a name
 public class NamedFieldIdentifier extends net.endofcosmos.sword.hotspot.oops.FieldIdentifier {

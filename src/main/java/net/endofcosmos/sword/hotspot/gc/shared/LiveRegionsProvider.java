@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.gc.shared;
 
-import java.util.List;
-
 import net.endofcosmos.sword.hotspot.memory.MemRegion;
+
+import java.util.List;
 
 public interface LiveRegionsProvider {
   public List<MemRegion> getLiveRegions();

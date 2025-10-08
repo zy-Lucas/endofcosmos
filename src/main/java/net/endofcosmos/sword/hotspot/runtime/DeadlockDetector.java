@@ -24,16 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.ObjectMonitor;
-import net.endofcosmos.sword.hotspot.runtime.Threads;
-import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.memory.SystemDictionary;
+import net.endofcosmos.sword.hotspot.oops.Klass;
+import net.endofcosmos.sword.hotspot.oops.ObjectHeap;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.oops.OopUtilities;
 
-import java.io.*;
-import java.util.*;
+import java.io.PrintStream;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map.Entry;
 
 /** Prints information about Java-level deadlocks in supplied 'tty'. */

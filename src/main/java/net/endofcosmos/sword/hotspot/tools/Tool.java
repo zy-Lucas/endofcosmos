@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.PrintStream;
-
 import net.endofcosmos.sword.hotspot.HotSpotAgent;
 import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
 import net.endofcosmos.sword.hotspot.runtime.VM;
+
+import java.io.PrintStream;
 
 // generic command line or GUI tool.
 // override run & code main as shown below.

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
-
 /** Common routines for data conversion */
 
 public class DebuggerUtilities {

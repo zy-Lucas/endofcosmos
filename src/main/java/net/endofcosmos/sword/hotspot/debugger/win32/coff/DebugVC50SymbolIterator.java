@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SymbolEnums;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SymbolTypes;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50WrongNumericTypeException;
-
-import java.util.*;
+import java.util.NoSuchElementException;
 
 /** Provides iteration-style access to the symbols in the sstGlobalSym
     (and possibly other) subsections of the VC++ 5.0 debug

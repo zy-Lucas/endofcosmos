@@ -24,14 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.debugger.Debugger;
-import net.endofcosmos.sword.hotspot.debugger.Page;
-import net.endofcosmos.sword.hotspot.debugger.PageCache;
-import net.endofcosmos.sword.hotspot.debugger.PageFetcher;
-import net.endofcosmos.sword.hotspot.debugger.ReadResult;
-
 /** <P> DebuggerBase is a recommended base class for debugger
     implementations. It can use a PageCache to cache data from the
     target process. Note that this class would not be suitable if the

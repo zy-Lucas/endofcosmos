@@ -24,10 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.Bytecode;
-import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.oops.ConstantPool;
+import net.endofcosmos.sword.hotspot.oops.ConstantPoolCache;
+import net.endofcosmos.sword.hotspot.oops.Method;
 
 // any bytecode with constant pool index
 

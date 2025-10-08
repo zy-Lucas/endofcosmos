@@ -24,19 +24,18 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
 import net.endofcosmos.sword.hotspot.oops.Oop;
 import net.endofcosmos.sword.hotspot.oops.UnknownOopException;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.ui.tree.*;
-import net.endofcosmos.sword.hotspot.ui.tree.CharTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.LongTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.OopTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
 import net.endofcosmos.sword.hotspot.utilities.CStringUtilities;
+
+import java.util.ArrayList;
+import java.util.Iterator;
 
 /** Encapsulates an arbitrary type value in a tree handled by SimpleTreeModel */
 

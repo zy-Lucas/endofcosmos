@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.asm;
 
-import net.endofcosmos.sword.hotspot.asm.ImmediateOrRegister;
-
 /** <P> Register is an abstraction over machine registers. </P>
 
     <P> FIXME: should align constants with underlying VM code </P> */

@@ -27,9 +27,6 @@ package net.endofcosmos.sword.hotspot.oops;
 // An OopVisitor can be used to inspect all fields within an object.
 // Fields include vm fields, java fields, indexable fields.
 
-import net.endofcosmos.sword.hotspot.oops.FieldVisitor;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-
 public interface OopVisitor extends FieldVisitor {
   // Called before visiting an object
   public void prologue();

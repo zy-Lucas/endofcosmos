@@ -24,7 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
+import net.endofcosmos.sword.hotspot.oops.Oop;
 
 /** Describes an element in a {@link
     net.endofcosmos.sword.hotspot.utilities.LivenessPath}. It indicates that the

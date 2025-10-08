@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.Bytecode;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
 
 public abstract class BytecodeJmp extends net.endofcosmos.sword.hotspot.interpreter.Bytecode {
   BytecodeJmp(Method method, int bci) {

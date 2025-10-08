@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SegInfo;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "module" subsection in Visual C++ 5.0 debug
     information. (Some of the descriptions are taken directly from
     Microsoft's documentation and are copyrighted by Microsoft.) */

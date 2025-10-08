@@ -27,19 +27,6 @@ package net.endofcosmos.sword.hotspot.oops;
 // An OopVisitor can be used to inspect all fields within an object.
 // Fields include vm fields, java fields, indexable fields.
 
-import net.endofcosmos.sword.hotspot.oops.BooleanField;
-import net.endofcosmos.sword.hotspot.oops.ByteField;
-import net.endofcosmos.sword.hotspot.oops.CIntField;
-import net.endofcosmos.sword.hotspot.oops.CharField;
-import net.endofcosmos.sword.hotspot.oops.DoubleField;
-import net.endofcosmos.sword.hotspot.oops.FloatField;
-import net.endofcosmos.sword.hotspot.oops.IntField;
-import net.endofcosmos.sword.hotspot.oops.LongField;
-import net.endofcosmos.sword.hotspot.oops.MetadataField;
-import net.endofcosmos.sword.hotspot.oops.NarrowOopField;
-import net.endofcosmos.sword.hotspot.oops.OopField;
-import net.endofcosmos.sword.hotspot.oops.ShortField;
-
 public interface FieldVisitor {
   // Callback methods for each field type in an object
   public void doMetadata(MetadataField field, boolean isVMField);

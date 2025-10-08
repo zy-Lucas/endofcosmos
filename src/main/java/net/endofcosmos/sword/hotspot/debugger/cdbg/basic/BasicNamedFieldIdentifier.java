@@ -24,7 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Field;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.NamedFieldIdentifier;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
 
 public class BasicNamedFieldIdentifier implements NamedFieldIdentifier {
   private Field field;

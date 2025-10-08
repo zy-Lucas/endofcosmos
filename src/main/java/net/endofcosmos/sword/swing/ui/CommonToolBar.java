@@ -27,13 +27,9 @@ package net.endofcosmos.sword.swing.ui;
 
 import net.endofcosmos.sword.swing.action.ActionManager;
 import net.endofcosmos.sword.swing.action.StateChangeAction;
-import net.endofcosmos.sword.swing.ui.CommonUI;
-import net.endofcosmos.sword.swing.ui.StatusBar;
-import net.endofcosmos.sword.swing.ui.ToggleActionPropertyChangeListener;
 
-import java.awt.Dimension;
-import java.awt.Insets;
 import javax.swing.*;
+import java.awt.*;
 
 // Referenced classes of package net.endofcosmos.sword.swing.ui:
 //            ToggleActionPropertyChangeListener, StatusBar, CommonUI

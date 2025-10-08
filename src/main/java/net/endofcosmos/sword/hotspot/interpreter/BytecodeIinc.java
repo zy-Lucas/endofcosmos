@@ -24,11 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeStream;
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeWideable;
-import net.endofcosmos.sword.hotspot.interpreter.Bytecodes;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class BytecodeIinc extends BytecodeWideable {
   BytecodeIinc(Method method, int bci) {

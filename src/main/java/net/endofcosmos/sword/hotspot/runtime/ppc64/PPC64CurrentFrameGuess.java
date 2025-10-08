@@ -24,13 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.runtime.ppc64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.ppc64.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.ppc64.*;
-import net.endofcosmos.sword.hotspot.runtime.ppc64.PPC64Frame;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ppc64.PPC64ThreadContext;
+import net.endofcosmos.sword.hotspot.runtime.Frame;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
 /** <P> Should be able to be used on all ppc64 platforms we support
     (Linux/ppc64) to implement JavaThread's "currentFrameGuess()"

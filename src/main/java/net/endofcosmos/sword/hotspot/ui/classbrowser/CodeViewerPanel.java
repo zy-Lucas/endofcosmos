@@ -24,17 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.ui.classbrowser;
 
-import java.awt.*;
-import java.awt.event.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.ui.HistoryComboBox;
+import net.endofcosmos.sword.hotspot.ui.SAEditorPane;
+
 import javax.swing.*;
-import javax.swing.event.*;
-import javax.swing.text.*;
-import net.endofcosmos.sword.hotspot.ui.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.ui.classbrowser.HTMLGenerator;
+import javax.swing.event.HyperlinkEvent;
+import javax.swing.event.HyperlinkListener;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class CodeViewerPanel extends JPanel {
     protected SAEditorPane   contentEditor;

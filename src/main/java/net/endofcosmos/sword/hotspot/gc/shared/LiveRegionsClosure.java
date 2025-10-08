@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.gc.shared;
 
-import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsProvider;
-
 public interface LiveRegionsClosure {
   public void doLiveRegions(LiveRegionsProvider lrp);
 }

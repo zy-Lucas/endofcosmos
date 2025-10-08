@@ -24,10 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.OptionalHeaderDataDirectories;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.OptionalHeaderStandardFields;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.OptionalHeaderWindowsSpecificFields;
-
 /** Models the information stored in the optional header of a Portable
     Executable file. */
 

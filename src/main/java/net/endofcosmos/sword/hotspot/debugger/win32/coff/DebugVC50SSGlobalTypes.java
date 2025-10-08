@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50TypeIterator;
-
 /** Models the "sstGlobalTypes" subsection in Visual C++ 5.0 debug
     information. This class provides access to the types via
     iterators; it does not instantiate objects to represent types

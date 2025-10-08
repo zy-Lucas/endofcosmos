@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.utilities.RBColor;
-
 /** This class implements a node in a red-black tree. It provides
     accessors for the left and right children as well as the color of
     the node. */

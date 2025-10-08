@@ -24,7 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.IndexableFieldIdentifier;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
 
 public class BasicIndexableFieldIdentifier implements IndexableFieldIdentifier {
   private Type type;

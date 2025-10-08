@@ -24,10 +24,7 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import net.endofcosmos.sword.hotspot.HotSpotAgent;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
 
 public class DebugServer {
   private void usage() {

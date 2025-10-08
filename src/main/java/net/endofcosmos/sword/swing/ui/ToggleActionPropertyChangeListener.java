@@ -25,9 +25,9 @@
 
 package net.endofcosmos.sword.swing.ui;
 
+import javax.swing.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import javax.swing.AbstractButton;
 
 public class ToggleActionPropertyChangeListener
     implements PropertyChangeListener

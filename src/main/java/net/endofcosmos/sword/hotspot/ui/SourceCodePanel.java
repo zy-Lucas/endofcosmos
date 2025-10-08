@@ -24,18 +24,17 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import net.endofcosmos.sword.hotspot.ui.Editor;
-import net.endofcosmos.sword.hotspot.ui.EditorCommands;
-import net.endofcosmos.sword.hotspot.ui.GraphicsUtilities;
-
+import javax.swing.*;
+import javax.swing.text.BadLocationException;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.geom.Rectangle2D;
-import java.io.*;
-import java.net.*;
-import java.util.*;
-import javax.swing.*;
-import javax.swing.text.BadLocationException;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.net.URL;
+import java.util.HashSet;
+import java.util.Set;
 
 /** Panel supporting loading of and scrolling through source code.
     Contains convenience routines for implementing the Editor

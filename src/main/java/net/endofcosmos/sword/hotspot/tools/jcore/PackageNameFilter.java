@@ -24,10 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.tools.jcore;
 
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.tools.jcore.ClassFilter;
+import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
 
-import java.util.*;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class PackageNameFilter implements net.endofcosmos.sword.hotspot.tools.jcore.ClassFilter
 {

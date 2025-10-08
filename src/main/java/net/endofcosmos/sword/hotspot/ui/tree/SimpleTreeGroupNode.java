@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Node to which others can be added; suitable for use as root node
     of graph */

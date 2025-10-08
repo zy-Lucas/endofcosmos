@@ -25,10 +25,9 @@
 
 package net.endofcosmos.sword.swing.action;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.AbstractAction;
-import javax.swing.Icon;
 
 public abstract class DelegateAction extends AbstractAction
 {

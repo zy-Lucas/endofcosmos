@@ -1,16 +1,17 @@
 package net.endofcosmos.sword.util;
 
+import net.endofcosmos.sword.natives.Native;
 import sun.misc.Unsafe;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.lang.invoke.VarHandle;
+import java.lang.ref.SoftReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-import java.lang.ref.SoftReference;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -71,6 +72,10 @@ public class Utils {
         } catch (Throwable e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public static MethodHandles.Lookup getLookup() {
+        return lookup;
     }
 
     private static Object getInternalUNSAFE() {
@@ -296,11 +301,15 @@ public class Utils {
         return Arrays.asList("lib/amd64/server/libjvm.so", "lib/server/libjvm.so", "lib/i386/server/libjvm.so");
     }
 
-    public long find(String entry) {
+    public static long find(String entry) {
         try {
-            return UNSAFE.getLong((long) find.invoke(native_library_impl_o, entry));
+            return (long) find.invoke(native_library_impl_o, entry);
         } catch (Throwable t) {
             throw new RuntimeException(t);
         }
+    }
+
+    public static long find0(String entry) {
+        return UNSAFE.getLong(Native.lookupInSelf(entry));
     }
 }

@@ -24,11 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.BasicType;
-import net.endofcosmos.sword.hotspot.types.basic.BasicTypeDataBase;
+import net.endofcosmos.sword.hotspot.types.PointerType;
+import net.endofcosmos.sword.hotspot.types.Type;
 
 /** This specialization of BasicType implements the PointerType
     interface and describes all C pointer types. */

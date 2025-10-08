@@ -24,11 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.ProcessControl;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+
+import java.util.List;
 
 /** Interface describing how to debug C and C++ programs. Being kept
     very minimal and incomplete for now; can be extended later. */

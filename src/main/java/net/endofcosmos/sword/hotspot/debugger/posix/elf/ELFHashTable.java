@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.posix.elf;
 
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFSymbol;
-
 public interface ELFHashTable {
     /**
      * Returns the ELFSymbol that has the specified name or null if no symbol

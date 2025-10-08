@@ -24,12 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import net.endofcosmos.sword.hotspot.ui.FrameWrapper;
-
-import java.awt.*;
-import java.awt.event.*;
 import javax.swing.*;
-import javax.swing.event.*;
+import javax.swing.event.InternalFrameAdapter;
+import javax.swing.event.InternalFrameEvent;
+import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class JInternalFrameWrapper implements net.endofcosmos.sword.hotspot.ui.FrameWrapper {
   private JInternalFrame frame;

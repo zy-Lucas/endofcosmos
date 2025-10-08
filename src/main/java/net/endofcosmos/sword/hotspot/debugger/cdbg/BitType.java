@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.IntType;
-
 public interface BitType extends IntType {
   /** Size in bits of this type */
   public int getSizeInBits();

@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.types;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.Field;
-import net.endofcosmos.sword.hotspot.types.WrongTypeException;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
 
 /** A specialization of Field which adds Address-typed accessor
     methods. Since we currently do not understand pointer types (and

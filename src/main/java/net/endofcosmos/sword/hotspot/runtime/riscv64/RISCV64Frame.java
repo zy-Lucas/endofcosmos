@@ -26,16 +26,16 @@
 
 package net.endofcosmos.sword.hotspot.runtime.riscv64;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.compiler.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.code.NMethod;
+import net.endofcosmos.sword.hotspot.compiler.ImmutableOopMapSet;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.oops.Metadata;
+import net.endofcosmos.sword.hotspot.oops.Method;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.riscv64.RISCV64JavaCallWrapper;
-import net.endofcosmos.sword.hotspot.runtime.riscv64.RISCV64RegisterMap;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.utilities.AddressOps;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
 

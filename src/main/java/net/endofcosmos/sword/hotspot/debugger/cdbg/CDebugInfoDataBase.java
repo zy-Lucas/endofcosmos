@@ -24,13 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.BlockSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.GlobalSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LineNumberInfo;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LineNumberVisitor;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.TypeVisitor;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
 
 /** Database for C and C++ debug information. This is being kept as
     minimal as possible for now. It is not complete; for example, it

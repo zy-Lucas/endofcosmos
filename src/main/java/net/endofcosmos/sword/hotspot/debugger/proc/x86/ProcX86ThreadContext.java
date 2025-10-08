@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
 
 public class ProcX86ThreadContext extends X86ThreadContext {
   private ProcDebugger debugger;

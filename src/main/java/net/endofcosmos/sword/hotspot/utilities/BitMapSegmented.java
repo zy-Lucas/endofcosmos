@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.utilities.BitMap;
-import net.endofcosmos.sword.hotspot.utilities.BitMapInterface;
-
 /** A BitMap implementing the BitMapInterface. */
 public class BitMapSegmented implements net.endofcosmos.sword.hotspot.utilities.BitMapInterface {
   private static final int SegmentSizeBits = 30;

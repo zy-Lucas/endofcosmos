@@ -24,11 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.FieldIdentifier;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ObjectVisitor;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.TypeVisitor;
 import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class LazyType extends BasicType {

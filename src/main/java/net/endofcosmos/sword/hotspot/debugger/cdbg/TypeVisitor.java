@@ -24,17 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.ArrayType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.BitType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.DoubleType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.EnumType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.FloatType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.IntType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.PointerType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.RefType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.VoidType;
-
 public interface TypeVisitor {
   public void doBitType(net.endofcosmos.sword.hotspot.debugger.cdbg.BitType t);
   public void doIntType(net.endofcosmos.sword.hotspot.debugger.cdbg.IntType t);

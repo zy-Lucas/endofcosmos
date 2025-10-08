@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.gc.z;
 
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.gc.z.ZAddress;
-import net.endofcosmos.sword.hotspot.gc.z.ZGlobals;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.types.AddressField;

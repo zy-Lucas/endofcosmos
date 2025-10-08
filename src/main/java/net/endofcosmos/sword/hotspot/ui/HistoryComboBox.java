@@ -25,9 +25,9 @@
 package net.endofcosmos.sword.hotspot.ui;
 
 
-import java.awt.event.*;
 import javax.swing.*;
-import javax.swing.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /** Provides an editable text field with history. */
 

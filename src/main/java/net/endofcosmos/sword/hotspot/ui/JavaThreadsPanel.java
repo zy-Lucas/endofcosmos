@@ -24,31 +24,34 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-
-import java.awt.event.*;
-
-import java.io.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.Threads;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.ui.action.*;
+import net.endofcosmos.sword.hotspot.utilities.Observable;
+import net.endofcosmos.sword.hotspot.utilities.Observer;
+import net.endofcosmos.sword.swing.action.ActionManager;
+import net.endofcosmos.sword.swing.action.DelegateAction;
+import net.endofcosmos.sword.swing.action.StateChangeAction;
+import net.endofcosmos.sword.swing.ui.CommonToolBar;
+import net.endofcosmos.sword.swing.ui.StatusBar;
 
 import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import javax.swing.table.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-
-import net.endofcosmos.sword.hotspot.ui.SAPanel;
-import net.endofcosmos.sword.hotspot.ui.ThreadInfoPanel;
-import net.endofcosmos.sword.hotspot.ui.action.*;
-
-import net.endofcosmos.sword.swing.ui.*;
-import net.endofcosmos.sword.swing.action.*;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
+import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableColumnModel;
+import javax.swing.table.TableColumn;
+import java.awt.*;
+import java.awt.event.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * This panel contains a JTable which displays the list of Java

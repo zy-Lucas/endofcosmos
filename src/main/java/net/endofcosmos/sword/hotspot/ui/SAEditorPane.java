@@ -24,13 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.io.*;
-import java.awt.event.*;
-import java.awt.im.InputContext;
-import java.awt.datatransfer.*;
 import javax.swing.*;
-import javax.swing.event.*;
-import javax.swing.text.*;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Document;
+import javax.swing.text.Element;
+import javax.swing.text.ElementIterator;
 
 /** A simple subclass of JEditorPane for displaying uneditable html
  */

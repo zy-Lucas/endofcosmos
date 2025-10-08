@@ -24,11 +24,17 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.event.*;
 import javax.swing.*;
-import javax.swing.event.*;
-import java.math.*;
-import java.util.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import java.awt.event.AdjustmentEvent;
+import java.awt.event.AdjustmentListener;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 /** A JScrollBar which uses BigIntegers as the representation for the
     minimum, maximum, unit increment, etc. Interaction with the

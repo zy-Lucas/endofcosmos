@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
+import java.io.PrintStream;
 
 // A FieldIdentifier describes a field in an Oop with a name
 public class FieldIdentifier {

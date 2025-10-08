@@ -24,24 +24,22 @@
 
 package net.endofcosmos.sword.hotspot.gc.shenandoah;
 
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.OopHandle;
-import net.endofcosmos.sword.hotspot.gc.shared.ContiguousSpace;
 import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsProvider;
-import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeap;
 import net.endofcosmos.sword.hotspot.memory.MemRegion;
 import net.endofcosmos.sword.hotspot.oops.Mark;
 import net.endofcosmos.sword.hotspot.oops.Oop;
 import net.endofcosmos.sword.hotspot.oops.UnknownOopException;
-import net.endofcosmos.sword.hotspot.types.*;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
-import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.types.*;
 import net.endofcosmos.sword.hotspot.utilities.AddressOps;
+import net.endofcosmos.sword.hotspot.utilities.Observable;
+import net.endofcosmos.sword.hotspot.utilities.Observer;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
 
 
 public class ShenandoahHeapRegion extends VMObject implements LiveRegionsProvider {

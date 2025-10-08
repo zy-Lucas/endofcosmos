@@ -25,11 +25,11 @@
 package net.endofcosmos.sword.hotspot.debugger.linux.amd64;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.amd64.DwarfParser;
+import net.endofcosmos.sword.hotspot.debugger.amd64.AMD64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCFrame;
+import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
 
 final public class LinuxAMD64CFrame extends BasicCFrame {
 

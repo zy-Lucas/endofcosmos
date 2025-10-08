@@ -16,6 +16,7 @@ public class Native {
     public static native void putClass(Object obj, Class<?> newClass);
 
     public static native Class<?> defineClass(ClassLoader loader, String name) throws Throwable;
+
     public static native Class<?> defineHiddenClass(String name, String new_name, ClassLoader loader, Class<?> lookupClass, boolean initialize, ClassOption... options) throws Throwable;
 
     public static native byte[] read(String name, ClassLoader loader) throws IOException;
@@ -30,6 +31,9 @@ public class Native {
 
     public static native Thread[] getAllThreads();
 
+    // This is only for macOS
+    public static native long lookupInSelf(String name);
+
     public enum ClassOption {
         NESTMATE, STRONG
     }
@@ -40,22 +44,21 @@ public class Native {
         if (os.contains("win")) {
             try {
                 loadDylibFromJar("/native/windows/agent0.dll");
-            } catch (Throwable throwable) {
-                //throwable.printStackTrace();
+            } catch (Throwable ignored) {
                 try {
                     loadDylibFromJar("/native/windows/agent.dll");
-                } catch (IOException e) {
+                } catch (Throwable throwable) {
                     throwable.printStackTrace();
                 }
             }
         } else if (os.contains("mac")) {
             try {
                 loadDylibFromJar("/native/bsd/libagent0.dylib");
-            } catch (Throwable throwable) {
+            } catch (Throwable ignored) {
                 //throwable.printStackTrace();
                 try {
                     loadDylibFromJar("/native/bsd/libagent.dylib");
-                } catch (IOException e) {
+                } catch (Throwable throwable) {
                     throwable.printStackTrace();
                 }
             }

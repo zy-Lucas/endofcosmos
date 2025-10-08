@@ -24,10 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import javax.swing.*;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
-import net.endofcosmos.sword.hotspot.runtime.*;
+import javax.swing.*;
+import java.awt.*;
 
 /** Shows VM version information */
 

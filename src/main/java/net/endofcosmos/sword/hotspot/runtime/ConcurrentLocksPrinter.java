@@ -24,12 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.memory.SystemDictionary;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.VM;
+
+import java.io.PrintStream;
+import java.util.*;
 
 public class ConcurrentLocksPrinter {
     private Map<net.endofcosmos.sword.hotspot.runtime.JavaThread, List<Oop>> locksMap = new HashMap<>();

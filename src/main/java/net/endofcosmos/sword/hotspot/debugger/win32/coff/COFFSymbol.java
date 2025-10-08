@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
-
 /** Describes a COFF symbol. (Some of the descriptions are taken
     directly from Microsoft's documentation and are copyrighted by
     Microsoft.) */

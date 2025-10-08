@@ -24,18 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.compiler;
 
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.compiler.ImmutableOopMap;
-import net.endofcosmos.sword.hotspot.compiler.ImmutableOopMapPair;
-import net.endofcosmos.sword.hotspot.compiler.OopMapStream;
-import net.endofcosmos.sword.hotspot.compiler.OopMapValue;
-import net.endofcosmos.sword.hotspot.compiler.OopMapVisitor;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.CIntegerField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
 

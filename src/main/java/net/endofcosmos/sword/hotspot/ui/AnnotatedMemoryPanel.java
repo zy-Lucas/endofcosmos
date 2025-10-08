@@ -24,22 +24,28 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.math.*;
-import java.awt.*;
-import java.awt.font.*;
-import java.awt.geom.*;
-import java.awt.event.*;
-import java.io.*;
-import javax.swing.*;
-import javax.swing.event.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+import net.endofcosmos.sword.hotspot.debugger.MachineDescriptionIntelX86;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
+import net.endofcosmos.sword.hotspot.debugger.dummy.DummyDebugger;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.Interval;
+import net.endofcosmos.sword.hotspot.utilities.IntervalNode;
+import net.endofcosmos.sword.hotspot.utilities.IntervalTree;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.dummy.*;
-import net.endofcosmos.sword.hotspot.ui.Annotation;
-import net.endofcosmos.sword.hotspot.ui.GraphicsUtilities;
-import net.endofcosmos.sword.hotspot.ui.HighPrecisionJScrollBar;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import javax.swing.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import java.awt.*;
+import java.awt.event.*;
+import java.awt.geom.Rectangle2D;
+import java.io.PrintStream;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.Stack;
 
 /** A subclass of JPanel which displays a hex dump of memory along
     with annotations describing the significance of various

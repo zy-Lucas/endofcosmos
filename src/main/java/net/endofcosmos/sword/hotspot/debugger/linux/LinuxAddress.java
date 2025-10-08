@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.debugger.linux;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
-import net.endofcosmos.sword.hotspot.debugger.linux.LinuxOopHandle;
 
 public class LinuxAddress implements Address {
     protected LinuxDebugger debugger;

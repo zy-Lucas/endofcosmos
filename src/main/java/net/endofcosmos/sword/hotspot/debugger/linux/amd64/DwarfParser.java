@@ -25,9 +25,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux.amd64;
 
-import java.lang.ref.Cleaner;
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+
+import java.lang.ref.Cleaner;
 
 public class DwarfParser {
   private final long p_dwarf_context; // native dwarf context handle

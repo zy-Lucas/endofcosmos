@@ -24,12 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.*;
-import java.util.*;
-import java.util.stream.*;
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
+import net.endofcosmos.sword.hotspot.runtime.PerfDataEntry;
+import net.endofcosmos.sword.hotspot.runtime.PerfDataPrologue;
+import net.endofcosmos.sword.hotspot.runtime.PerfMemory;
+
+import java.io.PrintStream;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 public class JSnap extends net.endofcosmos.sword.hotspot.tools.Tool {
 

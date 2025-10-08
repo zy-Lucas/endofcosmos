@@ -24,39 +24,21 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.classfile.ClassLoaderData;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.memory.Dictionary;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.oops.AccessFlags;
-import net.endofcosmos.sword.hotspot.oops.BooleanField;
-import net.endofcosmos.sword.hotspot.oops.ByteField;
-import net.endofcosmos.sword.hotspot.oops.CIntField;
-import net.endofcosmos.sword.hotspot.oops.CharField;
-import net.endofcosmos.sword.hotspot.oops.ConstantPool;
-import net.endofcosmos.sword.hotspot.oops.DoubleField;
-import net.endofcosmos.sword.hotspot.oops.FieldType;
-import net.endofcosmos.sword.hotspot.oops.FloatField;
-import net.endofcosmos.sword.hotspot.oops.Instance;
-import net.endofcosmos.sword.hotspot.oops.IntField;
-import net.endofcosmos.sword.hotspot.oops.Klass;
-import net.endofcosmos.sword.hotspot.oops.LongField;
-import net.endofcosmos.sword.hotspot.oops.Method;
-import net.endofcosmos.sword.hotspot.oops.ObjArray;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.oops.OopUtilities;
-import net.endofcosmos.sword.hotspot.oops.OopVisitor;
-import net.endofcosmos.sword.hotspot.oops.ShortField;
-import net.endofcosmos.sword.hotspot.oops.Symbol;
-import net.endofcosmos.sword.hotspot.oops.TypeArray;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.memory.SystemDictionary;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
+import net.endofcosmos.sword.hotspot.runtime.vmSymbols;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 // An InstanceKlass is the VM level representation of a Java class.
 

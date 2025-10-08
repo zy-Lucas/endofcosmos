@@ -24,16 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import java.util.*;
-import java.io.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.ui.tree.FieldTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.OopTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.RootTreeNodeAdapter;
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.oops.FieldIdentifier;
+import net.endofcosmos.sword.hotspot.oops.IndexableFieldIdentifier;
+import net.endofcosmos.sword.hotspot.oops.NamedFieldIdentifier;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.utilities.LivenessPathElement;
+
+import java.util.List;
 
 /** Who directly points to this node. */
 

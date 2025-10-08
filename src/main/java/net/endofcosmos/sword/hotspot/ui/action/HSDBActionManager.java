@@ -25,14 +25,6 @@
 package net.endofcosmos.sword.hotspot.ui.action;
 
 import net.endofcosmos.sword.swing.action.ActionManager;
-import net.endofcosmos.sword.hotspot.ui.action.*;
-import net.endofcosmos.sword.hotspot.ui.action.FindAction;
-import net.endofcosmos.sword.hotspot.ui.action.FindClassesAction;
-import net.endofcosmos.sword.hotspot.ui.action.FindCrashesAction;
-import net.endofcosmos.sword.hotspot.ui.action.InspectAction;
-import net.endofcosmos.sword.hotspot.ui.action.MemoryAction;
-import net.endofcosmos.sword.hotspot.ui.action.ShowAction;
-import net.endofcosmos.sword.hotspot.ui.action.ThreadInfoAction;
 
 /**
  * An application specific implementation of an ActionManager

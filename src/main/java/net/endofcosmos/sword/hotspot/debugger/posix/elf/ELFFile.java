@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.posix.elf;
 
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFHeader;
-
 public interface ELFFile {
     /** ELF magic number. */
     public static final byte ELF_MAGIC_NUMBER[] = { 0x7f, 'E', 'L', 'F' };

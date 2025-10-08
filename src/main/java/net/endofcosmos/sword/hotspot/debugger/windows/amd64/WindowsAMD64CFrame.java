@@ -24,11 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windows.amd64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.amd64.AMD64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCFrame;
+import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
 
 public class WindowsAMD64CFrame extends BasicCFrame {
   private Address rbp;

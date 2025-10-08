@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.Page;
-
 /** This interface specifies how a page is fetched by the PageCache. */
 
 public interface PageFetcher {

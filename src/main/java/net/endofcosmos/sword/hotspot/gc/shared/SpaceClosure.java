@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.gc.shared;
 
-import net.endofcosmos.sword.hotspot.gc.shared.Space;
-
 public interface SpaceClosure {
   public void doSpace(net.endofcosmos.sword.hotspot.gc.shared.Space s);
 }

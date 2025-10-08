@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.AuxSymbolRecord;
-
 /** Describes an Auxiliary .bf/.ef Record, which follows a .bf or .ef
     symbol. (Some of the descriptions are taken directly from
     Microsoft's documentation and are copyrighted by Microsoft.)  */

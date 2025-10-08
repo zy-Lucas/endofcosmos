@@ -24,9 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
-import java.io.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DataSource;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
+
+import java.io.IOException;
 
 public class AddressDataSource implements DataSource {
   public AddressDataSource(Address addr) {

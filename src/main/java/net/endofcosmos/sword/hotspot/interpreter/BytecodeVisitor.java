@@ -24,7 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.Bytecode;
 import net.endofcosmos.sword.hotspot.oops.Method;
 
 public interface BytecodeVisitor {

@@ -24,23 +24,18 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.io.*;
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
-import javax.swing.event.*;
-import javax.swing.text.*;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.code.CodeCacheVisitor;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.utilities.AddressOps;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.ui.HistoryComboBox;
-import net.endofcosmos.sword.hotspot.ui.ProgressBarPanel;
-import net.endofcosmos.sword.hotspot.ui.SAEditorPane;
-import net.endofcosmos.sword.hotspot.ui.SAPanel;
-import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.ui.classbrowser.*;
+import javax.swing.*;
+import javax.swing.event.HyperlinkEvent;
+import javax.swing.event.HyperlinkListener;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /** Finds a given (Address) value in the code cache. Only intended for use
     in a debugging system. */

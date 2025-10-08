@@ -24,13 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.PrintStream;
-
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.oops.Klass;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
-
 import net.endofcosmos.sword.hotspot.code.NMethod;
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.interpreter.OopMapCacheEntry;
@@ -42,6 +35,10 @@ import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.Observable;
+import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 // A Method represents a Java method
 

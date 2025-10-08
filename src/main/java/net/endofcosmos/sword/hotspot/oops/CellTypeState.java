@@ -24,8 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+import net.endofcosmos.sword.hotspot.utilities.Bits;
+
+import java.io.PrintStream;
 
 /** Auxiliary class for GenerateOopMap */
 public class CellTypeState {

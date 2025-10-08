@@ -24,14 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.MethodDataInterface;
-import net.endofcosmos.sword.hotspot.oops.ProfileData;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
 
 // Entries in a ProfileData object to record types: it can either be
 // none (no profile), unknown (conflicting profile data) or a klass if

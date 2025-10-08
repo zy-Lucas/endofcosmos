@@ -24,22 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.util.*;
 import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.BasicLock;
-import net.endofcosmos.sword.hotspot.runtime.Frame;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.runtime.JavaVFrame;
-import net.endofcosmos.sword.hotspot.runtime.MonitorInfo;
-import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
-import net.endofcosmos.sword.hotspot.runtime.StackValue;
-import net.endofcosmos.sword.hotspot.runtime.StackValueCollection;
-import net.endofcosmos.sword.hotspot.runtime.VFrame;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.runtime.VMReg;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** FIXME: missing many accessors; all we have right now is the method
     and BCI. NOTE that this has been modified from the VM's version to

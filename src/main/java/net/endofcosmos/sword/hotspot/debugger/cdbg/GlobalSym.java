@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Sym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Models either a global variable or a module-local variable. */
 

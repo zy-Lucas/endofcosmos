@@ -24,31 +24,30 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.util.*;
-
-import java.awt.*;
-import java.awt.event.*;
-
-import javax.swing.*;
-import javax.swing.table.*;
-
+import net.endofcosmos.sword.hotspot.oops.Klass;
 import net.endofcosmos.sword.hotspot.oops.ObjectHistogram;
 import net.endofcosmos.sword.hotspot.oops.ObjectHistogramElement;
-import net.endofcosmos.sword.hotspot.oops.Klass;
-
-import net.endofcosmos.sword.hotspot.ui.table.LongCellRenderer;
-import net.endofcosmos.sword.hotspot.ui.table.SortableTableModel;
-import net.endofcosmos.sword.hotspot.ui.table.SortHeaderCellRenderer;
-import net.endofcosmos.sword.hotspot.ui.table.SortHeaderMouseAdapter;
-import net.endofcosmos.sword.hotspot.ui.table.TableModelComparator;
-
-import net.endofcosmos.sword.hotspot.ui.action.*;
-
-import net.endofcosmos.sword.swing.ui.StatusBar;
-import net.endofcosmos.sword.swing.ui.CommonToolBar;
-
+import net.endofcosmos.sword.hotspot.ui.action.FindAction;
+import net.endofcosmos.sword.hotspot.ui.action.HSDBActionManager;
+import net.endofcosmos.sword.hotspot.ui.action.ShowAction;
+import net.endofcosmos.sword.hotspot.ui.table.*;
 import net.endofcosmos.sword.swing.action.ActionManager;
 import net.endofcosmos.sword.swing.action.DelegateAction;
+import net.endofcosmos.sword.swing.ui.CommonToolBar;
+import net.endofcosmos.sword.swing.ui.StatusBar;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableColumnModel;
+import javax.swing.table.JTableHeader;
+import javax.swing.table.TableColumn;
+import javax.swing.table.TableModel;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * Displays the results of an ObjectHistogram run in a JTable, with a

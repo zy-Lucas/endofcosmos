@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** Helper class with operations on addresses. Solves the problem of
     one or both of the arguments being null and needing to call

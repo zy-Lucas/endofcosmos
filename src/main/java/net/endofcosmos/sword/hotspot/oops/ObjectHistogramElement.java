@@ -24,16 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.ArrayKlass;
-import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
-import net.endofcosmos.sword.hotspot.oops.Klass;
-import net.endofcosmos.sword.hotspot.oops.ObjArrayKlass;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.oops.TypeArrayKlass;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 public class ObjectHistogramElement {
 

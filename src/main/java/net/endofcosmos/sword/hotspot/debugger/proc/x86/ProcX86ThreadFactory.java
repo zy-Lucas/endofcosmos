@@ -24,9 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.x86.ProcX86Thread;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcThreadFactory;
 
 public class ProcX86ThreadFactory implements ProcThreadFactory {
   private ProcDebugger debugger;

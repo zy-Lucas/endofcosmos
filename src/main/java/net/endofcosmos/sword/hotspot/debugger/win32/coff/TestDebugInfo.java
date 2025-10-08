@@ -24,12 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFFile;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFHeader;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugTypes;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50;
-
 public class TestDebugInfo implements DebugVC50SubsectionTypes, DebugVC50SymbolTypes, DebugVC50TypeLeafIndices {
   public static void main(String[] args) {
     if (args.length != 1) {

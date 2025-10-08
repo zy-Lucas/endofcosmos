@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeWithCPIndex;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.oops.Klass;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.oops.Symbol;
 
 public class BytecodeWithKlass extends BytecodeWithCPIndex {
   BytecodeWithKlass(Method method, int bci) {

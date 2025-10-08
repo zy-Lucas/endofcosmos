@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.utilities.LivenessPath;
-
-import java.util.*;
+import java.util.ArrayList;
 
 /** Simple container class for LivenessPaths */
 

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstTypes" subsection in Visual C++ 5.0 debug
     information. This is a temporary subsection used during linking
     and is a no-op in this package. */

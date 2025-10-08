@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote.amd64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.amd64.AMD64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
 
 public class RemoteAMD64ThreadContext extends AMD64ThreadContext {
   private RemoteDebuggerClient debugger;

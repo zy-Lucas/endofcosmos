@@ -24,19 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.debugger.posix.elf;
 
-import java.io.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFException;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFFile;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFHashTable;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFHeader;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFSectionHeader;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFStringTable;
-import net.endofcosmos.sword.hotspot.debugger.posix.elf.ELFSymbol;
-import net.endofcosmos.sword.hotspot.utilities.memo.*;
 import net.endofcosmos.sword.hotspot.debugger.DataSource;
 import net.endofcosmos.sword.hotspot.debugger.RandomAccessFileDataSource;
+import net.endofcosmos.sword.hotspot.utilities.memo.MemoizedObject;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.Arrays;
 
 public class ELFFileParser {
     private static ELFFileParser elfParser;

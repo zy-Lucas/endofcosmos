@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.Bytecode;
-import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
 
 public class LookupswitchPair extends net.endofcosmos.sword.hotspot.interpreter.Bytecode {
   LookupswitchPair(Method method, int bci) {

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import net.endofcosmos.sword.hotspot.ui.Editor;
-
 /** The debugger supplies an implementation of this interface to
     Editors it requests be opened by the EditorFactory. Using this
     object the Editor can communicate with the debugger. */

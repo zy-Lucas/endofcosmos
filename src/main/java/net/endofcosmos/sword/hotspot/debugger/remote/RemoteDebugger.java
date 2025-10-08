@@ -24,10 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote;
 
-import java.rmi.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.MachineDescription;
+import net.endofcosmos.sword.hotspot.debugger.ReadResult;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+import java.util.Map;
 
 /** <P> This interface describes the methods which are used in a
     remote debugging scenario. It is only necessary because RMI

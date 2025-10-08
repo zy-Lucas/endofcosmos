@@ -24,20 +24,29 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.gc.epsilon.*;
-import net.endofcosmos.sword.hotspot.gc.g1.*;
-import net.endofcosmos.sword.hotspot.gc.parallel.*;
-import net.endofcosmos.sword.hotspot.gc.serial.*;
-import net.endofcosmos.sword.hotspot.gc.shenandoah.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.gc.z.*;
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.Tool;
+import net.endofcosmos.sword.hotspot.gc.epsilon.EpsilonHeap;
+import net.endofcosmos.sword.hotspot.gc.g1.G1CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.g1.G1MonitoringSupport;
+import net.endofcosmos.sword.hotspot.gc.g1.HeapRegion;
+import net.endofcosmos.sword.hotspot.gc.g1.HeapRegionSetBase;
+import net.endofcosmos.sword.hotspot.gc.parallel.MutableSpace;
+import net.endofcosmos.sword.hotspot.gc.parallel.PSOldGen;
+import net.endofcosmos.sword.hotspot.gc.parallel.PSYoungGen;
+import net.endofcosmos.sword.hotspot.gc.parallel.ParallelScavengeHeap;
+import net.endofcosmos.sword.hotspot.gc.serial.DefNewGeneration;
+import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.ContiguousSpace;
+import net.endofcosmos.sword.hotspot.gc.shared.GenCollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.Generation;
+import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeap;
+import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeapRegion;
+import net.endofcosmos.sword.hotspot.gc.z.ZCollectedHeap;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+
+import java.io.PrintStream;
+import java.util.HashMap;
+import java.util.Map;
 
 public class HeapSummary extends net.endofcosmos.sword.hotspot.tools.Tool {
 

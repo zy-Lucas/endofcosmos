@@ -24,10 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LocalSym;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
 
 public class BasicLocalSym extends net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicSym implements LocalSym {
   private Type   type;

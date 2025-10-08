@@ -26,11 +26,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc.riscv64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.riscv64.ProcRISCV64ThreadContext;
-import net.endofcosmos.sword.hotspot.debugger.riscv64.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
+import net.endofcosmos.sword.hotspot.debugger.riscv64.RISCV64ThreadContext;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
 public class ProcRISCV64Thread implements ThreadProxy {
     private ProcDebugger debugger;

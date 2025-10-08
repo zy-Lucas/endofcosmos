@@ -24,7 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.code;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** NOTE that this class takes the address of a buffer. This means
     that it can read previously-generated debug information directly

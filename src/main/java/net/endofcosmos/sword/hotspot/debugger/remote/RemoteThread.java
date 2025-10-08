@@ -24,8 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
 
 public abstract class RemoteThread implements ThreadProxy {
    protected RemoteDebuggerClient debugger;

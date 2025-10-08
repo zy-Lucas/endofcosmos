@@ -27,8 +27,6 @@ package net.endofcosmos.sword.swing.ui;
 
 import net.endofcosmos.sword.swing.action.ActionManager;
 import net.endofcosmos.sword.swing.action.StateChangeAction;
-import net.endofcosmos.sword.swing.ui.StatusBar;
-import net.endofcosmos.sword.swing.ui.ToggleActionPropertyChangeListener;
 
 import javax.swing.*;
 

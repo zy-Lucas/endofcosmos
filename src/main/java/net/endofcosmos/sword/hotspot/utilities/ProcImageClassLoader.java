@@ -24,10 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.tools.jcore.*;
-import net.endofcosmos.sword.hotspot.utilities.SystemDictionaryHelper;
+import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
+import net.endofcosmos.sword.hotspot.tools.jcore.ClassWriter;
+
+import java.io.ByteArrayOutputStream;
 
 /**
    Class loader that loads classes from the process/core image

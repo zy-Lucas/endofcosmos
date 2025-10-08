@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.utilities.UnsupportedPlatformException;
-
 /** Provides canonicalized OS and CPU information for the rest of the
     system. */
 

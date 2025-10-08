@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.ProcAddress;
-import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 
 class ProcOopHandle extends net.endofcosmos.sword.hotspot.debugger.proc.ProcAddress implements OopHandle {
   ProcOopHandle(net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger debugger, long addr) {

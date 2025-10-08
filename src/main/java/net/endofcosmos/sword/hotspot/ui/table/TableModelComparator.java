@@ -24,10 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.ui.table;
 
-import java.util.*;
-
 import javax.swing.table.TableModel;
-import javax.swing.event.TableModelEvent;
+import java.util.Comparator;
 
 /**
  * A comparator which compares rows in a table model

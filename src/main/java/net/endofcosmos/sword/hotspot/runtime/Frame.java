@@ -24,20 +24,23 @@
 
 package net.endofcosmos.sword.hotspot.runtime;
 
-import java.io.*;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.compiler.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
+import net.endofcosmos.sword.hotspot.code.CodeBlob;
+import net.endofcosmos.sword.hotspot.compiler.ImmutableOopMapSet;
+import net.endofcosmos.sword.hotspot.compiler.OopMapVisitor;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.interpreter.BytecodeInvoke;
+import net.endofcosmos.sword.hotspot.interpreter.OffsetClosure;
+import net.endofcosmos.sword.hotspot.interpreter.OopMapCacheEntry;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.VM;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.utilities.AddressOps;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 /** <P> A frame represents a physical stack frame (an activation).
     Frames can be C or Java frames, and the Java frames can be

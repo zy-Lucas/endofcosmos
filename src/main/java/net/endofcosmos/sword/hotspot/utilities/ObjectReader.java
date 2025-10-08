@@ -24,14 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.runtime.SignatureIterator;
+
 import java.lang.reflect.Modifier;
 import java.util.*;
-import java.util.stream.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.utilities.Assert;
+import java.util.stream.LongStream;
 
 /**
  * ObjectReader can "deserialize" objects from debuggee.

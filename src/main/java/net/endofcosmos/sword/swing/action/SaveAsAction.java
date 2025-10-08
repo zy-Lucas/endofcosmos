@@ -29,9 +29,6 @@ package net.endofcosmos.sword.swing.action;
 // Referenced classes of package net.endofcosmos.sword.swing.action:
 //            DelegateAction, ActionManager
 
-import net.endofcosmos.sword.swing.action.ActionManager;
-import net.endofcosmos.sword.swing.action.DelegateAction;
-
 public class SaveAsAction extends DelegateAction
 {
 

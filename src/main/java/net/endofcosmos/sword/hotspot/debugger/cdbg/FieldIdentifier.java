@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 /** Abstraction over named fields and indices of arrays. Call
     toString() on a FieldIdentifier to get a printable name for the
     field. */

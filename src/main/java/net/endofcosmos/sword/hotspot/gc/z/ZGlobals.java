@@ -24,7 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.gc.z;
 
-import net.endofcosmos.sword.hotspot.gc.z.ZGlobalsForVMStructs;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.Field;
 import net.endofcosmos.sword.hotspot.types.Type;

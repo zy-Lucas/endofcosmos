@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+
+import java.util.Comparator;
 
 // a comparator used to sort LoadObjects by base address
 

@@ -30,9 +30,8 @@ package net.endofcosmos.sword.hotspot.runtime;
     handles the last Java frame pointer and other constructs
     properly. */
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.JavaThread;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 
 public interface JavaThreadFactory {
   public net.endofcosmos.sword.hotspot.runtime.JavaThread createJavaThreadWrapper(Address realThreadObjAddr, TypeDataBase db);

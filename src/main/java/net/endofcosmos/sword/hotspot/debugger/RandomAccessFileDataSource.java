@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.DataSource;
-
-import java.io.*;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 
 /* This class is used by the Windows COFF and Posix ELF implementations. */
 public class RandomAccessFileDataSource implements net.endofcosmos.sword.hotspot.debugger.DataSource {

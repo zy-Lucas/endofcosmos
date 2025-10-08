@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import java.io.*;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
 import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.ui.tree.*;
-import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 
 /** An adapter class which allows oops to be displayed in a tree via
     the SimpleTreeNode interface. FIXME: must attach this to some sort

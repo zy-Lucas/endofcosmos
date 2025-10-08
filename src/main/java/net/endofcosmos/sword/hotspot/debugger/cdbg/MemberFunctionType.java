@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.FunctionType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 public interface MemberFunctionType extends net.endofcosmos.sword.hotspot.debugger.cdbg.FunctionType {
   /** Containing class of this member function */
   public net.endofcosmos.sword.hotspot.debugger.cdbg.Type getContainingClass();

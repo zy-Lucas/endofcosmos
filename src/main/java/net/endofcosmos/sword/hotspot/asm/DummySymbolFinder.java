@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.asm;
 
-import net.endofcosmos.sword.hotspot.asm.SymbolFinder;
-
 public class DummySymbolFinder implements net.endofcosmos.sword.hotspot.asm.SymbolFinder {
    public String getSymbolFor(long address) {
       return "0x" + Long.toHexString(address);

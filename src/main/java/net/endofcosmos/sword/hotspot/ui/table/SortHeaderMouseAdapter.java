@@ -24,15 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.ui.table;
 
+import net.endofcosmos.sword.swing.ui.CommonUI;
+
+import javax.swing.*;
+import javax.swing.table.TableColumnModel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
-import javax.swing.JTable;
-import javax.swing.SwingUtilities;
-import javax.swing.table.TableColumnModel;
-
-import net.endofcosmos.sword.swing.ui.CommonUI;
-import net.endofcosmos.sword.hotspot.ui.table.SortableTableModel;
 
 /**
  * A mouse adapater which is attached to the header of a JTable. It listens

@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.ui.tree;
 
-import javax.swing.*;
-import javax.swing.tree.*;
-
 /** A very simple interface for nodes in the SimpleTreeModel. */
 
 public interface SimpleTreeNode {

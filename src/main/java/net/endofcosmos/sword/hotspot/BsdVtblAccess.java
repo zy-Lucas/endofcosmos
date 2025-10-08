@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.*;
+import net.endofcosmos.sword.hotspot.debugger.SymbolLookup;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.basic.BasicVtblAccess;
 
 public class BsdVtblAccess extends BasicVtblAccess {
   private String vt;

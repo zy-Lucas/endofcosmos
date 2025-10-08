@@ -24,12 +24,15 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import java.io.*;
-import java.net.*;
-import java.rmi.*;
-import java.rmi.registry.*;
-import java.util.regex.*;
 import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+
+import java.rmi.Naming;
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RMIHelper {
     private static final boolean startRegistry;

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstSrcLnSeg" subsection in Visual C++ 5.0 debug
     information. This subsection has been replaced by the sstSrcModule
     table and therefore currently has an empty implementation. */

@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.runtime.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.code.*;
-import net.endofcosmos.sword.hotspot.interpreter.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.runtime.x86.X86Frame;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
+import net.endofcosmos.sword.hotspot.runtime.Frame;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.runtime.RegisterMap;
+import net.endofcosmos.sword.hotspot.runtime.VM;
 
 /** <P> Should be able to be used on all x86 platforms we support
     (Win32, Solaris/x86, and soon Linux) to implement JavaThread's

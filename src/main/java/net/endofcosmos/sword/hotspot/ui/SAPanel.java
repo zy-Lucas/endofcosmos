@@ -24,29 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-
-import java.awt.event.*;
-
-import java.io.*;
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.oops.Oop;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.ui.tree.OopTreeNodeAdapter;
+import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
 
 import javax.swing.*;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
-import javax.swing.table.*;
-
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.ui.SAListener;
-import net.endofcosmos.sword.hotspot.ui.tree.*;
-
-import net.endofcosmos.sword.hotspot.ui.action.*;
-
-import net.endofcosmos.sword.swing.ui.*;
-import net.endofcosmos.sword.swing.action.*;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 /**
  * This base class encapsulates many of the events that are fired from

@@ -24,15 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.MethodDataInterface;
-import net.endofcosmos.sword.hotspot.oops.ProfileData;
-import net.endofcosmos.sword.hotspot.oops.TypeEntries;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
 
 // Type entry used for return from a call. A single cell to record the
 // type.

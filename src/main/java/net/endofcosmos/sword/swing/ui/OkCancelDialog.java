@@ -25,15 +25,10 @@
 
 package net.endofcosmos.sword.swing.ui;
 
-import net.endofcosmos.sword.swing.ui.CommonUI;
-import net.endofcosmos.sword.swing.ui.OkCancelButtonPanel;
-
-import java.awt.BorderLayout;
-import java.awt.Container;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.JDialog;
-import javax.swing.JPanel;
 
 // Referenced classes of package net.endofcosmos.sword.swing.ui:
 //            OkCancelButtonPanel, CommonUI

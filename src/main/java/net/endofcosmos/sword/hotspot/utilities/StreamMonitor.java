@@ -24,8 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.ListIterator;
 
 /** Reads all of the data from the given InputStream, and allows the
     caller to wait for a given string to come in or watch for many

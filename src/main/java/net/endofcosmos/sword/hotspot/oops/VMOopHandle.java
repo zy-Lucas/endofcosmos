@@ -26,7 +26,6 @@ package net.endofcosmos.sword.hotspot.oops;
 
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.OopHandle;
-import net.endofcosmos.sword.hotspot.oops.Instance;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.types.AddressField;

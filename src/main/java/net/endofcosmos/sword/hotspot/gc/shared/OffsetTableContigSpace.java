@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.gc.shared;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.gc.shared.ContiguousSpace;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** No additional functionality for now */
 

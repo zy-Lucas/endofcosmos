@@ -24,12 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicCDebugInfoDataBase;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicFunctionType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
 
 public class BasicMemberFunctionType extends net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicFunctionType implements MemberFunctionType {
   private Type containingClass;

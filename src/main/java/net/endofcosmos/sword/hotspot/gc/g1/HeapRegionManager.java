@@ -24,21 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.gc.g1;
 
-import java.util.Iterator;
-
-import net.endofcosmos.sword.hotspot.gc.g1.G1HeapRegionTable;
-import net.endofcosmos.sword.hotspot.gc.g1.HeapRegion;
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-import net.endofcosmos.sword.hotspot.utilities.Observer;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
-import net.endofcosmos.sword.hotspot.types.AddressField;
-import net.endofcosmos.sword.hotspot.types.CIntegerField;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.utilities.Observable;
+import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.util.Iterator;
 
 // Mirror class for HeapRegionManager.
 

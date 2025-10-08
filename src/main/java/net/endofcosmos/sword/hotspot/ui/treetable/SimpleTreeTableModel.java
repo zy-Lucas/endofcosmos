@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.ui.treetable;
 
-import javax.swing.tree.*;
-import net.endofcosmos.sword.hotspot.ui.tree.*;
-import net.endofcosmos.sword.hotspot.ui.treetable.TreeTableModel;
+import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeModel;
+import net.endofcosmos.sword.hotspot.ui.tree.SimpleTreeNode;
 
 /** An extension of SimpleTreeModel which implements the
     TreeTableModel interface. It supports a two-column "Name, Value"

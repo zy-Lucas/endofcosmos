@@ -1,5 +1,6 @@
 package net.endofcosmos.sword.core;
 
+import cpw.mods.modlauncher.LaunchPluginHandler;
 import cpw.mods.modlauncher.Launcher;
 import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
@@ -19,31 +20,68 @@ import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.*;
 
-import static net.endofcosmos.sword.util.Utils.eetopVar;
+import static net.endofcosmos.sword.util.Utils.*;
 
 public class EOCService implements ITransformationService {
+    private static final MethodHandles.Lookup loookup = getLookup();
+    private static final Instrumentation inst = Native.fakeInst();
+    private static final VarHandle security;
+    private static final VarHandle allowSecurityManager;
+
     static {
-//        Instrumentation inst = Native.fakeInst();
-//        try {
-//            inst.addTransformer((ClassFileTransformer) Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "EmptyTransformer", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG).getDeclaredConstructor().newInstance(), true);
-//
-//            Object[] list = Native.getInstances(ClassFileTransformer.class);
-//            if (list != null) {
-//                for (var t : list) {
-//                    if (t.getClass().getName().equals("moe.yushi.authlibinjector.transform.ClassTransformer")) {
-//                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.moe.FakeClassTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
-//                    } else {
-//                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
-//                    }
-//                    Utils.set_class_name(t.getClass(), "");
-//                    Utils.set_class_module(t.getClass(), null);
-//                    Utils.set_class_loader(t.getClass(), null);
-//                    Utils.set_class_package_name(t.getClass(), "java.lang");
-//                }
-//            }
-//        } catch (Throwable e) {
-//            e.printStackTrace();
-//        }
+        try {
+            allowSecurityManager = loookup.findStaticVarHandle(System.class, "allowSecurityManager", int.class);
+            security = loookup.findStaticVarHandle(System.class, "security", SecurityManager.class);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
+        allowSecurityManager.set(114514);
+        security.set(new SecurityManager() {
+            @Override
+            public void checkPermission(java.security.Permission perm) {
+                if (perm instanceof java.awt.AWTPermission) {
+                    throw new SecurityException("Blocked AWT operation: " + perm.getName());
+                }
+            }
+
+            @Override
+            public void checkPackageAccess(String pkg) {
+                if (pkg.startsWith("net.endofcosmoc.sword")) {
+                    throw new SecurityException("checkPackageAccess");
+                }
+            }
+        });
+
+        try {
+            inst.addTransformer((ClassFileTransformer) Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "EmptyTransformer", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG).getDeclaredConstructor().newInstance(), true);
+
+            Object[] list = Native.getInstances(ClassFileTransformer.class);
+            Object[] objects = Native.getInstances(LaunchPluginHandler.class);
+
+            if (list != null) {
+                for (Object t : list) {
+                    if (t.getClass().getName().equals("moe.yushi.authlibinjector.transform.ClassTransformer")) {
+                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.moe.FakeClassTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
+                    } else {
+                        Native.putClass(t, Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", t.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
+                    }
+                    Utils.set_class_name(t.getClass(), "");
+                    Utils.set_class_module(t.getClass(), null);
+                    Utils.set_class_loader(t.getClass(), null);
+                    Utils.set_class_package_name(t.getClass(), "java.lang");
+                }
+            }
+
+            for (Object o : objects) {
+                putClass(o, Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginHandler", o.getClass().getName(), EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG));
+                Utils.set_class_name(o.getClass(), "");
+                Utils.set_class_module(o.getClass(), null);
+                Utils.set_class_loader(o.getClass(), null);
+                Utils.set_class_package_name(o.getClass(), "java.lang");
+            }
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
         createHiddenThread(() -> {
             for (;;) {
                 try {

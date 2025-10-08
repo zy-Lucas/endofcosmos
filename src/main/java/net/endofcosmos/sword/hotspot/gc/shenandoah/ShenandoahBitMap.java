@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.gc.shenandoah;
 
-import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeap;
-import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeapRegion;
 import net.endofcosmos.sword.hotspot.utilities.BitMap;
 import net.endofcosmos.sword.hotspot.utilities.BitMapInterface;
 

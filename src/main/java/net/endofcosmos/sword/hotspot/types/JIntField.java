@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.types;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.Field;
-import net.endofcosmos.sword.hotspot.types.WrongTypeException;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.UnalignedAddressException;
+import net.endofcosmos.sword.hotspot.debugger.UnmappedAddressException;
 
 /** A specialization of Field which represents a field containing a
     Java int value (in either a C/C++ data structure or a Java

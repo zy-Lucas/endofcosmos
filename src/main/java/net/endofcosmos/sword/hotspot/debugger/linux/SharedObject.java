@@ -24,10 +24,10 @@
 
 package net.endofcosmos.sword.hotspot.debugger.linux;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebugger;
-import net.endofcosmos.sword.hotspot.debugger.posix.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ClosestSymbol;
+import net.endofcosmos.sword.hotspot.debugger.posix.DSO;
 
 /** A Object can represent either a .so or an a.out file. */
 

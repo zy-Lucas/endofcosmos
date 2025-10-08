@@ -24,10 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.*;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFFile;
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.COFFHeader;
-
 public class TestParser {
   public static void main(String[] args) {
     if (args.length != 1) {

@@ -24,12 +24,16 @@
 
 package net.endofcosmos.sword.hotspot.debugger.proc;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ProcessControl;
+
+import java.io.File;
+import java.util.List;
 
 class ProcCDebugger implements CDebugger {
   private net.endofcosmos.sword.hotspot.debugger.proc.ProcDebugger dbg;

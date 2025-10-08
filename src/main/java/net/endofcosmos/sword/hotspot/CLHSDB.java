@@ -24,11 +24,12 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import net.endofcosmos.sword.hotspot.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
 
-import java.io.*;
-import java.util.*;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
 
 public class CLHSDB {
 

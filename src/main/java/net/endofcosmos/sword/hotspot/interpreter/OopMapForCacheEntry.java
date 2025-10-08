@@ -24,12 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import java.util.*;
+import net.endofcosmos.sword.hotspot.oops.CellTypeStateList;
+import net.endofcosmos.sword.hotspot.oops.GenerateOopMap;
+import net.endofcosmos.sword.hotspot.oops.Method;
+import net.endofcosmos.sword.hotspot.utilities.Assert;
 
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeStream;
-import net.endofcosmos.sword.hotspot.interpreter.OopMapCacheEntry;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.util.List;
 
 class OopMapForCacheEntry extends GenerateOopMap {
   private net.endofcosmos.sword.hotspot.interpreter.OopMapCacheEntry entry;

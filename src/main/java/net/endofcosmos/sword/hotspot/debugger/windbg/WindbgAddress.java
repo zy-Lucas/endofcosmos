@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgOopHandle;
 
 class WindbgAddress implements Address {
   protected WindbgDebugger debugger;

@@ -24,16 +24,22 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.amd64.*;
-import net.endofcosmos.sword.hotspot.debugger.windows.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.windows.amd64.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.amd64.AMD64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CDebugger;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.ProcessControl;
+import net.endofcosmos.sword.hotspot.debugger.windows.amd64.WindowsAMD64CFrame;
+import net.endofcosmos.sword.hotspot.debugger.windows.x86.WindowsX86CFrame;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
 import net.endofcosmos.sword.hotspot.utilities.AddressOps;
+
+import java.io.File;
+import java.util.Iterator;
+import java.util.List;
 
 class WindbgCDebugger implements CDebugger {
   // FIXME: think about how to make this work in a remote debugging

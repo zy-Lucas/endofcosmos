@@ -25,8 +25,6 @@
 package net.endofcosmos.sword.hotspot.gc.g1;
 
 import java.io.PrintStream;
-import net.endofcosmos.sword.hotspot.gc.g1.HeapRegion;
-import net.endofcosmos.sword.hotspot.gc.g1.HeapRegionClosure;
 
 public class PrintRegionClosure implements net.endofcosmos.sword.hotspot.gc.g1.HeapRegionClosure {
     private PrintStream tty;

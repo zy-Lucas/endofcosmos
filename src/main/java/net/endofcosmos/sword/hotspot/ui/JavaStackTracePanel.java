@@ -24,13 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import javax.swing.*;
-import javax.swing.event.*;
+import net.endofcosmos.sword.hotspot.runtime.JavaThread;
+import net.endofcosmos.sword.hotspot.ui.classbrowser.HTMLGenerator;
 
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.ui.SAEditorPane;
-import net.endofcosmos.sword.hotspot.ui.classbrowser.*;
+import javax.swing.*;
+import javax.swing.event.HyperlinkEvent;
+import javax.swing.event.HyperlinkListener;
+import java.awt.*;
 
 /** Provides Java stack trace of a Java Thread */
 

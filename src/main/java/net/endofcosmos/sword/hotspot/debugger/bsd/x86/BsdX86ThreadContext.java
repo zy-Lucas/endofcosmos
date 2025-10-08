@@ -24,9 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.debugger.bsd.x86;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.x86.*;
-import net.endofcosmos.sword.hotspot.debugger.bsd.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebugger;
+import net.endofcosmos.sword.hotspot.debugger.x86.X86ThreadContext;
 
 public class BsdX86ThreadContext extends X86ThreadContext {
   private BsdDebugger debugger;

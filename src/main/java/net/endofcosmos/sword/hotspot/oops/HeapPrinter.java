@@ -24,11 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.HeapVisitor;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.oops.OopPrinter;
-
-import java.io.*;
+import java.io.PrintStream;
 
 public class HeapPrinter implements HeapVisitor {
 

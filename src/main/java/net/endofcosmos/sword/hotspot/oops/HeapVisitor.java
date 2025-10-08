@@ -26,8 +26,6 @@ package net.endofcosmos.sword.hotspot.oops;
 
 // A HeapVisitor is used for visiting all object in the heap
 
-import net.endofcosmos.sword.hotspot.oops.Oop;
-
 public interface HeapVisitor {
   // This is called at the beginning of the iteration to provide the
   // HeapVisitor with information about the amount of memory which

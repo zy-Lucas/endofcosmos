@@ -24,10 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.types;
 
-import net.endofcosmos.sword.hotspot.types.Type;
-
-import java.util.*;
-
 /** This interface describes C pointer types, specifically to be able
     to model pointer fields within types more accurately. */
 

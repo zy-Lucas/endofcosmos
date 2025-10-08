@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50;
-
 /** Models an entry in the Debug Directory, which is an entry in the
     image optional header. This directory indicates where in the image
     the CodeView debug information appears, if enabled using /Z7

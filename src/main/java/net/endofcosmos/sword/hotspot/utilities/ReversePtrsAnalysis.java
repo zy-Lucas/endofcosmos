@@ -24,19 +24,20 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.classfile.*;
-import net.endofcosmos.sword.hotspot.gc.shared.*;
-import net.endofcosmos.sword.hotspot.memory.*;
+import net.endofcosmos.sword.hotspot.classfile.ClassLoaderDataGraph;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
+import net.endofcosmos.sword.hotspot.gc.shared.OopStorage;
+import net.endofcosmos.sword.hotspot.memory.Universe;
 import net.endofcosmos.sword.hotspot.oops.*;
 import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.utilities.HeapProgressThunk;
-import net.endofcosmos.sword.hotspot.utilities.LivenessPathElement;
-import net.endofcosmos.sword.hotspot.utilities.MarkBits;
-import net.endofcosmos.sword.hotspot.utilities.ReversePtrs;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.util.EmptyStackException;
+import java.util.Stack;
 
 /** For a set of known roots, descends recursively into the object
     graph, for each object recording those objects (and their fields)

@@ -24,24 +24,22 @@
 
 package net.endofcosmos.sword.hotspot.gc.shenandoah;
 
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeap;
 import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeapName;
 import net.endofcosmos.sword.hotspot.gc.shared.LiveRegionsClosure;
-import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahBitMap;
-import net.endofcosmos.sword.hotspot.gc.shenandoah.ShenandoahHeapRegion;
+import net.endofcosmos.sword.hotspot.memory.MemRegion;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
 import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.CIntegerField;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
-import net.endofcosmos.sword.hotspot.memory.MemRegion;
-import net.endofcosmos.sword.hotspot.types.CIntegerField;
 import net.endofcosmos.sword.hotspot.utilities.BitMapInterface;
-
-import java.io.PrintStream;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
+
+import java.io.PrintStream;
 
 public class ShenandoahHeap extends CollectedHeap {
     static private CIntegerField numRegions;

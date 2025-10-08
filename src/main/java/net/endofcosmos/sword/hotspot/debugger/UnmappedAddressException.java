@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.AddressException;
-
 public class UnmappedAddressException extends net.endofcosmos.sword.hotspot.debugger.AddressException {
   public UnmappedAddressException(long addr) {
     super(addr);

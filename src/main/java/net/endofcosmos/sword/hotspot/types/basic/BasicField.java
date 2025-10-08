@@ -25,8 +25,10 @@
 package net.endofcosmos.sword.hotspot.types.basic;
 
 import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.BasicTypeDataBase;
+import net.endofcosmos.sword.hotspot.types.CIntegerType;
+import net.endofcosmos.sword.hotspot.types.Field;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
 
 /** A basic implementation of Field which should be suitable for
     cross-platform use. */

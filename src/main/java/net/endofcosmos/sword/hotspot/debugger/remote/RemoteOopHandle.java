@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.remote;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteAddress;
-import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebuggerClient;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
 
 class RemoteOopHandle extends net.endofcosmos.sword.hotspot.debugger.remote.RemoteAddress implements OopHandle {
   RemoteOopHandle(RemoteDebuggerClient debugger, long addr) {

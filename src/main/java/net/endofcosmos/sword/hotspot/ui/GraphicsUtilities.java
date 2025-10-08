@@ -24,12 +24,11 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import java.awt.*;
-import java.awt.font.*;
-import java.awt.geom.*;
-import java.util.Random;
 import javax.swing.*;
-import javax.swing.border.*;
+import javax.swing.border.Border;
+import java.awt.*;
+import java.awt.geom.Rectangle2D;
+import java.util.Random;
 
 /** Useful utilities for drawing graphics */
 

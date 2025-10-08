@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SrcModLineNumberMap;
-
 /** Describes code segments that receive code from a given source
     file. See {@link
     net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50SSSrcModule}. */

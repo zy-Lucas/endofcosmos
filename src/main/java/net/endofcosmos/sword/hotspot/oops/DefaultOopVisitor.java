@@ -24,21 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.BooleanField;
-import net.endofcosmos.sword.hotspot.oops.ByteField;
-import net.endofcosmos.sword.hotspot.oops.CIntField;
-import net.endofcosmos.sword.hotspot.oops.CharField;
-import net.endofcosmos.sword.hotspot.oops.DoubleField;
-import net.endofcosmos.sword.hotspot.oops.FloatField;
-import net.endofcosmos.sword.hotspot.oops.IntField;
-import net.endofcosmos.sword.hotspot.oops.LongField;
-import net.endofcosmos.sword.hotspot.oops.MetadataField;
-import net.endofcosmos.sword.hotspot.oops.NarrowOopField;
-import net.endofcosmos.sword.hotspot.oops.Oop;
-import net.endofcosmos.sword.hotspot.oops.OopField;
-import net.endofcosmos.sword.hotspot.oops.OopVisitor;
-import net.endofcosmos.sword.hotspot.oops.ShortField;
-
 /** A DefaultOopVisitor implements basic no-op OopVisitor
     functionality except that the setObj() and getObj() methods are
     implemented properly. */

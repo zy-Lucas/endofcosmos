@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType;
 
 public class BasicVoidType extends net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType implements VoidType {
   public BasicVoidType() {

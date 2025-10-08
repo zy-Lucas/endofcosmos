@@ -24,11 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.types.basic;
 
-import java.util.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.SymbolLookup;
+import net.endofcosmos.sword.hotspot.types.Type;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.types.basic.VtblAccess;
+import java.util.HashMap;
+import java.util.Map;
 
 public abstract class BasicVtblAccess implements net.endofcosmos.sword.hotspot.types.basic.VtblAccess {
   protected SymbolLookup symbolLookup;

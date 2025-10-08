@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LineNumberInfo;
-
 public interface LineNumberVisitor {
   public void doLineNumber(net.endofcosmos.sword.hotspot.debugger.cdbg.LineNumberInfo info);
 }

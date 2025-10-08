@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.AuxSymbolRecord;
-
 /** Describes an Auxiliary Function Definition record, which follows a
     function definition symbol record. (Some of the descriptions are
     taken directly from Microsoft's documentation and are copyrighted

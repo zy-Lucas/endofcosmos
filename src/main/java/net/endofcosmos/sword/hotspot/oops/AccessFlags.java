@@ -25,7 +25,8 @@
 package net.endofcosmos.sword.hotspot.oops;
 
 import net.endofcosmos.sword.hotspot.runtime.ClassConstants;
-import java.io.*;
+
+import java.io.PrintStream;
 
 public class AccessFlags implements /* imports */ ClassConstants {
   public AccessFlags(long flags) {

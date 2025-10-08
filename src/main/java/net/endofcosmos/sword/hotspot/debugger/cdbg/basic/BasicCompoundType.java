@@ -24,16 +24,13 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg.basic;
 
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicBaseClass;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicField;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.CompoundTypeKind;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.basic.ResolveListener;
 import net.endofcosmos.sword.hotspot.utilities.Assert;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 public class BasicCompoundType extends net.endofcosmos.sword.hotspot.debugger.cdbg.basic.BasicType implements CompoundType {
   private net.endofcosmos.sword.hotspot.debugger.cdbg.basic.CompoundTypeKind kind;

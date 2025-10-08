@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Type;
-
 /** Models a base class; effectively just provides the "virtual"
     keyword as well as public/private derivation information. */
 public interface BaseClass {

@@ -24,11 +24,12 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg;
 
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.LoadObject;
+
 import java.util.List;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgAddress;
-import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgOopHandle;
 
 /** An extension of the JVMDebugger interface with a few additions to
     support 32-bit vs. 64-bit debugging as well as features required

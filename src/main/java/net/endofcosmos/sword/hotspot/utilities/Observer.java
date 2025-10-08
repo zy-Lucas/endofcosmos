@@ -25,8 +25,6 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.utilities.Observable;
-
 /**
  * A simple class for sending updates to objects.
  * The design of this class is based on the deprecated java.util.Observer.

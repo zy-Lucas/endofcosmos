@@ -24,10 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.DataSource;
-
-import java.io.*;
-import java.nio.*;
+import java.io.IOException;
+import java.nio.MappedByteBuffer;
 
 /** Implementation of DataSource using MappedByteBuffer. This works
     around a performance problem in JDK 1.4 where ByteBuffer's

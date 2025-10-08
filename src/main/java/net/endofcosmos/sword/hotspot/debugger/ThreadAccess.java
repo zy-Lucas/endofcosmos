@@ -24,9 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
-
 /** <P> This interface abstracts over access to operating system-level
     threads in the underlying process. It is designed to be minimal
     and generic to allow cross-platform compatibility. </P>

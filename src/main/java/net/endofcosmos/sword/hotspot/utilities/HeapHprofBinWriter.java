@@ -24,20 +24,19 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
+import net.endofcosmos.sword.hotspot.classfile.ClassLoaderDataGraph;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.Debugger;
+import net.endofcosmos.sword.hotspot.debugger.OopHandle;
+import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.runtime.*;
+import net.endofcosmos.sword.hotspot.runtime.StackFrameInfo;
+
 import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.nio.channels.*;
 import java.util.*;
-import java.util.zip.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.classfile.*;
-import net.endofcosmos.sword.hotspot.gc.z.ZCollectedHeap;
-import net.endofcosmos.sword.hotspot.utilities.AbstractHeapGraphWriter;
-import net.endofcosmos.sword.hotspot.utilities.Assert;
+import java.util.zip.GZIPOutputStream;
 
 /*
  * This class writes Java heap in hprof binary format. This format is

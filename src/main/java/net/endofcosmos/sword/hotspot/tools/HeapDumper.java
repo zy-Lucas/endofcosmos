@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.tools;
 
-import net.endofcosmos.sword.hotspot.tools.Tool;
-import net.endofcosmos.sword.hotspot.utilities.HeapHprofBinWriter;
 import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.utilities.HeapHprofBinWriter;
 
 import java.io.IOException;
 

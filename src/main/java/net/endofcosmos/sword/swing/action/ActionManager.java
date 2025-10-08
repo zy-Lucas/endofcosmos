@@ -25,13 +25,8 @@
 
 package net.endofcosmos.sword.swing.action;
 
-import net.endofcosmos.sword.swing.action.ActionUtilities;
-import net.endofcosmos.sword.swing.action.DelegateAction;
-import net.endofcosmos.sword.swing.action.StateChangeAction;
-
+import javax.swing.*;
 import java.util.HashMap;
-import javax.swing.Action;
-import javax.swing.ImageIcon;
 
 // Referenced classes of package net.endofcosmos.sword.swing.action:
 //            DelegateAction, StateChangeAction, ActionUtilities

@@ -24,19 +24,19 @@
 
 package net.endofcosmos.sword.hotspot.tools.jcore;
 
+import net.endofcosmos.sword.hotspot.classfile.ClassLoaderDataGraph;
+import net.endofcosmos.sword.hotspot.debugger.AddressException;
+import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
+import net.endofcosmos.sword.hotspot.oops.InstanceKlass;
+import net.endofcosmos.sword.hotspot.oops.Klass;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.tools.Tool;
+
 import java.io.*;
 import java.lang.reflect.Constructor;
-import java.util.jar.JarOutputStream;
 import java.util.jar.JarEntry;
+import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
-import net.endofcosmos.sword.hotspot.classfile.*;
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.tools.*;
-import net.endofcosmos.sword.hotspot.tools.jcore.ClassFilter;
-import net.endofcosmos.sword.hotspot.tools.jcore.ClassWriter;
 
 public class ClassDump extends Tool {
     private ClassFilter classFilter;

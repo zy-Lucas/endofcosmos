@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.AuxSymbolRecord;
-
 /** Describes an Auxiliary Section Definitions record, which follows a
     symbol that defines a section. Such a symbol has a name that is
     the name of a section (such as <B>.text</B> or <B>drectve</B> and

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstMPC" subsection in Visual C++ 5.0 debug
     information. This subsection is only used for Pcode programs and
     therefore the contents are not exposed. */

@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.utilities;
 
-import net.endofcosmos.sword.hotspot.memory.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.utilities.HeapProgressThunk;
+import net.endofcosmos.sword.hotspot.oops.HeapVisitor;
+import net.endofcosmos.sword.hotspot.oops.Oop;
 
 /** This class wraps a user's chosen HeapVisitor with the
     functionality that a chosen "thunk" is called periodically during

@@ -25,11 +25,9 @@
 
 package net.endofcosmos.sword.swing.action;
 
-import net.endofcosmos.sword.swing.action.DelegateAction;
-
+import javax.swing.*;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
-import javax.swing.Icon;
 
 // Referenced classes of package net.endofcosmos.sword.swing.action:
 //            DelegateAction

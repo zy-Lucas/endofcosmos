@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.debugger.Debugger;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.*;
+import net.endofcosmos.sword.hotspot.debugger.cdbg.CFrame;
 
 /** This is a placeholder interface for a thread's context, containing
     only integer registers (no floating-point ones). What it contains

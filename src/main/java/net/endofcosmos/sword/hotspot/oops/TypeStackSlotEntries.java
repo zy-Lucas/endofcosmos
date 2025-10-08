@@ -24,15 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.MethodDataInterface;
-import net.endofcosmos.sword.hotspot.oops.ProfileData;
-import net.endofcosmos.sword.hotspot.oops.TypeEntries;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
 
 // Type entries used for arguments passed at a call and parameters on
 // method entry. 2 cells per entry: one for the type encoded as in

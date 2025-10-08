@@ -24,7 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
 
 /** Describes in an abstract sense the kind of debug events which may
     be received from the target process. On UNIX platforms these are

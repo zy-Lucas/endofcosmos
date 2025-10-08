@@ -25,25 +25,7 @@
 
 package net.endofcosmos.sword.hotspot;
 
-import java.rmi.RemoteException;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-
-import net.endofcosmos.sword.hotspot.BsdVtblAccess;
-import net.endofcosmos.sword.hotspot.HotSpotTypeDataBase;
-import net.endofcosmos.sword.hotspot.LinuxVtblAccess;
-import net.endofcosmos.sword.hotspot.RMIHelper;
-import net.endofcosmos.sword.hotspot.Win32VtblAccess;
-import net.endofcosmos.sword.hotspot.debugger.Debugger;
-import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
-import net.endofcosmos.sword.hotspot.debugger.JVMDebugger;
-import net.endofcosmos.sword.hotspot.debugger.MachineDescription;
-import net.endofcosmos.sword.hotspot.debugger.MachineDescriptionAMD64;
-import net.endofcosmos.sword.hotspot.debugger.MachineDescriptionPPC64;
-import net.endofcosmos.sword.hotspot.debugger.MachineDescriptionAArch64;
-import net.endofcosmos.sword.hotspot.debugger.MachineDescriptionRISCV64;
-import net.endofcosmos.sword.hotspot.debugger.MachineDescriptionIntelX86;
-import net.endofcosmos.sword.hotspot.debugger.NoSuchSymbolException;
+import net.endofcosmos.sword.hotspot.debugger.*;
 import net.endofcosmos.sword.hotspot.debugger.bsd.BsdDebuggerLocal;
 import net.endofcosmos.sword.hotspot.debugger.linux.LinuxDebuggerLocal;
 import net.endofcosmos.sword.hotspot.debugger.remote.RemoteDebugger;
@@ -54,6 +36,10 @@ import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
 import net.endofcosmos.sword.hotspot.utilities.PlatformInfo;
 import net.endofcosmos.sword.hotspot.utilities.UnsupportedPlatformException;
+
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.rmi.RemoteException;
 
 /** <P> This class wraps much of the basic functionality and is the
  * highest-level factory for VM data structures. It makes it simple

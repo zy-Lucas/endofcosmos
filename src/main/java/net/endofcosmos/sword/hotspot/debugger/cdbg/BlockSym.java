@@ -24,9 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.debugger.cdbg;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.LocalSym;
-import net.endofcosmos.sword.hotspot.debugger.cdbg.Sym;
+import net.endofcosmos.sword.hotspot.debugger.Address;
 
 /** A BlockSym models a lexical scope in a block-structured
     language. It is (currently) the bottommost scope type. */

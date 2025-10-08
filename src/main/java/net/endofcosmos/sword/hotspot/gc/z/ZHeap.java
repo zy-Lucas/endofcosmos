@@ -24,15 +24,14 @@
 
 package net.endofcosmos.sword.hotspot.gc.z;
 
-import java.io.PrintStream;
-
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.gc.z.*;
 import net.endofcosmos.sword.hotspot.runtime.VM;
 import net.endofcosmos.sword.hotspot.runtime.VMObject;
 import net.endofcosmos.sword.hotspot.runtime.VMObjectFactory;
 import net.endofcosmos.sword.hotspot.types.Type;
 import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+
+import java.io.PrintStream;
 
 // Mirror class for ZHeap
 

@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger;
 
-import net.endofcosmos.sword.hotspot.debugger.AddressException;
-
 public class UnalignedAddressException extends net.endofcosmos.sword.hotspot.debugger.AddressException {
   public UnalignedAddressException(long addr) {
     super(addr);

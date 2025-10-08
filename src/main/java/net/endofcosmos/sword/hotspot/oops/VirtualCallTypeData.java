@@ -24,19 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import java.io.*;
-import java.util.*;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.oops.CallTypeDataInterface;
-import net.endofcosmos.sword.hotspot.oops.DataLayout;
-import net.endofcosmos.sword.hotspot.oops.MethodDataInterface;
-import net.endofcosmos.sword.hotspot.oops.ReturnTypeEntry;
-import net.endofcosmos.sword.hotspot.oops.TypeEntriesAtCall;
-import net.endofcosmos.sword.hotspot.oops.TypeStackSlotEntries;
-import net.endofcosmos.sword.hotspot.oops.VirtualCallData;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.types.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
+import java.io.PrintStream;
 
 // VirtualCallTypeData
 //

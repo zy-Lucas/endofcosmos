@@ -24,8 +24,7 @@
 
 package net.endofcosmos.sword.hotspot.interpreter;
 
-import net.endofcosmos.sword.hotspot.interpreter.BytecodeWideable;
-import net.endofcosmos.sword.hotspot.oops.*;
+import net.endofcosmos.sword.hotspot.oops.Method;
 
 public abstract class BytecodeLoadStore extends net.endofcosmos.sword.hotspot.interpreter.BytecodeWideable {
   BytecodeLoadStore(Method method, int bci) {

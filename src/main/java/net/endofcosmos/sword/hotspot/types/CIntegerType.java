@@ -24,10 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.types;
 
-import net.endofcosmos.sword.hotspot.types.Type;
-
-import java.util.*;
-
 /** <P> This subinterface of Type provides accessors to deal with all
     C integer types. The observation is that, according to the C
     specification, there is no guarantee that the integer types of

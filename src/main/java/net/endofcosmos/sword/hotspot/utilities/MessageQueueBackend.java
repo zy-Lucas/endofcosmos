@@ -28,8 +28,6 @@ package net.endofcosmos.sword.hotspot.utilities;
     instantiated first and queried to provide the two "sides" of the
     message queue. */
 
-import net.endofcosmos.sword.hotspot.utilities.MessageQueue;
-
 import java.util.LinkedList;
 
 public class MessageQueueBackend {

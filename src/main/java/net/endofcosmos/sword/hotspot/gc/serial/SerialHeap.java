@@ -25,8 +25,8 @@
 package net.endofcosmos.sword.hotspot.gc.serial;
 
 import net.endofcosmos.sword.hotspot.debugger.Address;
-import net.endofcosmos.sword.hotspot.gc.shared.GenCollectedHeap;
 import net.endofcosmos.sword.hotspot.gc.shared.CollectedHeapName;
+import net.endofcosmos.sword.hotspot.gc.shared.GenCollectedHeap;
 
 public class SerialHeap extends GenCollectedHeap {
 

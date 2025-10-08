@@ -24,7 +24,9 @@
 
 package net.endofcosmos.sword.hotspot.ui;
 
-import javax.swing.text.*;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.PlainDocument;
 
 /** This class implements a special type of document in which edits
     can only be performed at the end, from "mark" to the end of the

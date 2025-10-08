@@ -25,10 +25,11 @@
 
 package net.endofcosmos.sword.hotspot.debugger.windbg.aarch64;
 
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.debugger.aarch64.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.*;
-import net.endofcosmos.sword.hotspot.debugger.windbg.aarch64.WindbgAARCH64ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.debugger.DebuggerException;
+import net.endofcosmos.sword.hotspot.debugger.ThreadContext;
+import net.endofcosmos.sword.hotspot.debugger.ThreadProxy;
+import net.endofcosmos.sword.hotspot.debugger.windbg.WindbgDebugger;
 
 class WindbgAARCH64Thread implements ThreadProxy {
   private WindbgDebugger debugger;

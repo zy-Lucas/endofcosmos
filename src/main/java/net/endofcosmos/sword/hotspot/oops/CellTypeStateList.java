@@ -24,9 +24,8 @@
 
 package net.endofcosmos.sword.hotspot.oops;
 
-import net.endofcosmos.sword.hotspot.oops.CellTypeState;
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Auxiliary class for GenerateOopMap */
 public class CellTypeStateList {

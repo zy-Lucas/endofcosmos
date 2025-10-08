@@ -24,8 +24,6 @@
 
 package net.endofcosmos.sword.hotspot.debugger.win32.coff;
 
-import net.endofcosmos.sword.hotspot.debugger.win32.coff.DebugVC50Subsection;
-
 /** Models the "sstFileIndex" subsection in Visual C++ 5.0 debug
     information. This subsection contains a list of all of the source
     files that contribute code to any module (compiland) in the

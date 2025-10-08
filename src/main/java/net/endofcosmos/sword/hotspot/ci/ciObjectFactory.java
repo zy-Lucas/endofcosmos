@@ -24,17 +24,15 @@
 
 package net.endofcosmos.sword.hotspot.ci;
 
-import java.lang.reflect.Constructor;
-import java.util.*;
-
-import net.endofcosmos.sword.hotspot.ci.ciMetadata;
-import net.endofcosmos.sword.hotspot.ci.ciObject;
-import net.endofcosmos.sword.hotspot.ci.ciSymbol;
-import net.endofcosmos.sword.hotspot.debugger.*;
-import net.endofcosmos.sword.hotspot.runtime.*;
-import net.endofcosmos.sword.hotspot.utilities.*;
-import net.endofcosmos.sword.hotspot.oops.*;
-import net.endofcosmos.sword.hotspot.types.*;
+import net.endofcosmos.sword.hotspot.debugger.Address;
+import net.endofcosmos.sword.hotspot.runtime.VM;
+import net.endofcosmos.sword.hotspot.runtime.VMObject;
+import net.endofcosmos.sword.hotspot.runtime.VirtualBaseConstructor;
+import net.endofcosmos.sword.hotspot.types.AddressField;
+import net.endofcosmos.sword.hotspot.types.Type;
+import net.endofcosmos.sword.hotspot.types.TypeDataBase;
+import net.endofcosmos.sword.hotspot.types.WrongTypeException;
+import net.endofcosmos.sword.hotspot.utilities.GrowableArray;
 import net.endofcosmos.sword.hotspot.utilities.Observable;
 import net.endofcosmos.sword.hotspot.utilities.Observer;
 
