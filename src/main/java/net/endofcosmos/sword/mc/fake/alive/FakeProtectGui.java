@@ -58,4 +58,8 @@ public class FakeProtectGui extends ForgeGui {
         RenderSystem.disableBlend();
         this.minecraft.getProfiler().pop();
     }
+
+    @Override
+    protected void renderBossHealth(GuiGraphics guiGraphics) {
+    }
 }

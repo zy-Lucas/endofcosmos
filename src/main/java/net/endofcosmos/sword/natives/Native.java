@@ -5,8 +5,14 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.instrument.Instrumentation;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+
+import static net.endofcosmos.sword.util.Utils.getJarPath;
 
 public class Native {
     // 生成一个与premain一样的Instrumentation实例
@@ -55,7 +61,6 @@ public class Native {
             try {
                 loadDylibFromJar("/native/bsd/libagent0.dylib");
             } catch (Throwable ignored) {
-                //throwable.printStackTrace();
                 try {
                     loadDylibFromJar("/native/bsd/libagent.dylib");
                 } catch (Throwable throwable) {
@@ -64,6 +69,7 @@ public class Native {
             }
         } else {
             System.out.println("不支持" + os + "系统");
+            System.exit(3);
         }
     }
 

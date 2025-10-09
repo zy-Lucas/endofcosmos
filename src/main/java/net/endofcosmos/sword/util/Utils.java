@@ -39,6 +39,7 @@ public class Utils {
     public static final VarHandle class_data;
     public static final VarHandle class_package_name;
     public static final VarHandle class_reflection_data;
+    public static final VarHandle allowSecurityManager;
     public static final Unsafe UNSAFE;
 
     static {
@@ -69,6 +70,7 @@ public class Utils {
             class_data = lookup.findVarHandle(Class.class, "classData", Object.class);
             class_package_name = lookup.findVarHandle(Class.class, "packageName", String.class);
             class_reflection_data = lookup.findVarHandle(Class.class, "reflectionData", SoftReference.class);
+            allowSecurityManager = lookup.findStaticVarHandle(System.class, "allowSecurityManager", int.class);
         } catch (Throwable e) {
             throw new RuntimeException(e);
         }

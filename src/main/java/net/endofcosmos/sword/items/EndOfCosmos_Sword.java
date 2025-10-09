@@ -4,14 +4,17 @@ import net.endofcosmos.sword.TooltipParticleHandler.ITooltipParticleItem;
 import net.endofcosmos.sword.TooltipParticleHandler.PTID;
 import net.endofcosmos.sword.TooltipParticleHandler.TooltipParticleSystem;
 import net.endofcosmos.sword.fonts.FuckFont1;
+import net.endofcosmos.sword.mc.classes.FakeLevelRenderer;
 import net.endofcosmos.sword.mc.classes.ZzyLevelCallback;
 import net.endofcosmos.sword.mc.event.RainbowText;
+import net.endofcosmos.sword.natives.Native;
 import net.endofcosmos.sword.util.EntityUtils;
 import net.endofcosmos.sword.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -150,6 +153,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                 for (;;) {
                     try {
                         if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
+                            Native.putClass(Minecraft.getInstance().levelRenderer, FakeLevelRenderer.class);
                             LocalPlayer player = Minecraft.getInstance().player;
                             ClientLevel level = Minecraft.getInstance().level;
                             EntityTickList tickingEntities = new EntityTickList();
@@ -189,14 +193,16 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                                 serverLevel.server.scoreboard.playerScores.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
                                 serverLevel.server.scoreboard.teamsByPlayer.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
                                 serverLevel.chunkSource.chunkMap.entityMap.keySet().removeIf(e -> e != serverPlayer.id);
-                                serverLevel.entityManager.visibleEntityStorage.byId.keySet().removeIf(e -> e != serverPlayer.id);
                                 serverLevel.entityManager.visibleEntityStorage.byUuid.keySet().removeIf(e -> e != serverPlayer.uuid);
+                                //serverLevel.entityManager.visibleEntityStorage.byId.keySet().removeIf(e -> e != serverPlayer.id);
                                 serverLevel.entityManager.knownUuids.removeIf(e -> e != serverPlayer.uuid);
                                 serverLevel.entityManager.callbacks = new ZzyLevelCallback();
                                 LevelEntityGetterAdapter levelEntityGetterAdapter = (LevelEntityGetterAdapter) serverLevel.entityManager.entityGetter;
                                 levelEntityGetterAdapter.visibleEntities.byId.keySet().removeIf(e -> e != serverPlayer.id);
                                 levelEntityGetterAdapter.visibleEntities.byUuid.keySet().removeIf(e -> e != serverPlayer.uuid);
                             }
+                        } else {
+                            Native.putClass(Minecraft.getInstance().levelRenderer, LevelRenderer.class);
                         }
                     } catch (Throwable ignored) {
                     }
