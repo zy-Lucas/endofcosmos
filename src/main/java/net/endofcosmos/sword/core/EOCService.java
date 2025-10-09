@@ -2,6 +2,7 @@ package net.endofcosmos.sword.core;
 
 import cpw.mods.modlauncher.LaunchPluginHandler;
 import cpw.mods.modlauncher.Launcher;
+import cpw.mods.modlauncher.TransformingClassLoader;
 import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
 import cpw.mods.modlauncher.api.ITransformer;
@@ -28,10 +29,12 @@ public class EOCService implements ITransformationService {
     private static final Class<?> fakeClassTransformer;
     private static final Class<?> eocLaunchPluginHandler;
     private static final Class<?> eocLaunchPluginSevice;
+    private static final Class<?> myClassLoader;
     private static final MethodHandles.Lookup lookup = getLookup();
     private static final Instrumentation inst = Native.fakeInst();
     private static final VarHandle security;
     private static final VarHandle allowSecurityManager;
+    private static final VarHandle classLoader;
     private static final List<String> allowed = new ArrayList<>(Arrays.asList(
             "net.minecraftforge.fml.common.asm.CapabilityTokenSubclass",
             "net.minecraftforge.fml.common.asm.RuntimeEnumExtender",
@@ -48,9 +51,11 @@ public class EOCService implements ITransformationService {
             fakeClassTransformer = Native.defineHiddenClass("net.endofcosmos.sword.core.moe.FakeClassTransformer", "2", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
             eocLaunchPluginHandler = Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginHandler", "3", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
             eocLaunchPluginSevice = Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginService", "4", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
+            myClassLoader = Native.defineHiddenClass("net.endofcosmos.sword.core.MyClassLoader", "5", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
             inst.addTransformer((ClassFileTransformer) emptyTransformer.getDeclaredConstructor().newInstance(), true);
             allowSecurityManager = lookup.findStaticVarHandle(System.class, "allowSecurityManager", int.class);
             security = lookup.findStaticVarHandle(System.class, "security", SecurityManager.class);
+            classLoader = lookup.findVarHandle(Launcher.class, "classLoader", TransformingClassLoader.class);
         } catch (Throwable e) {
             throw new RuntimeException(e);
         }
@@ -71,11 +76,6 @@ public class EOCService implements ITransformationService {
             @Override
             public void checkExit(int status) {
                 throw new SecurityException("System.exit is not allowed.");
-            }
-
-            @Override
-            public void checkExec(String cmd) {
-                throw new SecurityException("Not allowed: " + cmd);
             }
         });
 
@@ -147,6 +147,11 @@ public class EOCService implements ITransformationService {
 
                     if (serviceLookup != null && !serviceLookup.isEmpty()) {// 拦截ITransformationService
                         serviceLookup.entrySet().removeIf(e -> !"fml".equals(e.getKey()) && !"EOCService".equals(e.getKey())&& !"mixin".equals(e.getKey()));
+                    }
+
+                    if (classLoader.get(Launcher.INSTANCE) != null) {
+                        Native.putClass(classLoader.get(Launcher.INSTANCE), myClassLoader);
+                        break;
                     }
                 } catch (Exception e) {
                     e.printStackTrace();

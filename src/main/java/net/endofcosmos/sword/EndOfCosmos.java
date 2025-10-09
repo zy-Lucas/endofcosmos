@@ -1,8 +1,5 @@
 package net.endofcosmos.sword;
 
-import cpw.mods.modlauncher.Launcher;
-import cpw.mods.modlauncher.api.ILaunchHandlerService;
-import cpw.mods.modlauncher.serviceapi.ILaunchPluginService;
 import net.endofcosmos.sword.items.DeadItem;
 import net.endofcosmos.sword.items.EndOfCosmos_Sword;
 import net.endofcosmos.sword.mc.event.ZzyEventBus;
@@ -33,10 +30,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.server.ServerLifecycleHooks;
-
-import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.Map;
 
 import static net.endofcosmos.sword.util.EntityUtils.*;
 
