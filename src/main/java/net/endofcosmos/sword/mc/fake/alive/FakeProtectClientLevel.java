@@ -37,17 +37,14 @@ public class FakeProtectClientLevel extends ClientLevel {
                 this.entityStorage.entityStorage.byUuid.put(this.minecraft.player.uuid, this.minecraft.player);
             if (!this.entityStorage.entityStorage.byId.containsKey(this.minecraft.player.id))
                 this.entityStorage.entityStorage.byId.put(this.minecraft.player.id, this.minecraft.player);
-            if (!this.tickingEntities.active.containsKey(this.minecraft.player.getId()))
-                this.tickingEntities.active.put(this.minecraft.player.getId(), this.minecraft.player);
+            if (!this.tickingEntities.active.containsKey(this.minecraft.player.id))
+                this.tickingEntities.active.put(this.minecraft.player.id, this.minecraft.player);
             LevelEntityGetterAdapter levelEntityGetterAdapter = (LevelEntityGetterAdapter) this.entityStorage.entityGetter;
-            if (!levelEntityGetterAdapter.sectionStorage.sections.containsKey(this.minecraft.player.getId()))
-                levelEntityGetterAdapter.sectionStorage.sections.put(this.minecraft.player.getId(), this.minecraft.player);
-            if (!levelEntityGetterAdapter.sectionStorage.sectionIds.contains(this.minecraft.player.getId()))
-                levelEntityGetterAdapter.sectionStorage.sectionIds.add(this.minecraft.player.getId());
             if (!levelEntityGetterAdapter.visibleEntities.byUuid.containsKey(this.minecraft.player.uuid))
                 levelEntityGetterAdapter.visibleEntities.byUuid.put(this.minecraft.player.uuid, this.minecraft.player);
             if (!levelEntityGetterAdapter.visibleEntities.byId.containsKey(this.minecraft.player.id))
                 levelEntityGetterAdapter.visibleEntities.byId.put(this.minecraft.player.id, this.minecraft.player);
+            this.entityStorage.entityGetter = levelEntityGetterAdapter;
         } catch (Throwable ignored) {
         }
         this.getWorldBorder().tick();

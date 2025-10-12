@@ -1,5 +1,8 @@
 package net.endofcosmos.sword.items;
 
+import com.google.common.collect.Queues;
+import com.google.common.collect.Sets;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.endofcosmos.sword.TooltipParticleHandler.ITooltipParticleItem;
 import net.endofcosmos.sword.TooltipParticleHandler.PTID;
 import net.endofcosmos.sword.TooltipParticleHandler.TooltipParticleSystem;
@@ -26,10 +29,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.entity.EntityInLevelCallback;
+import net.minecraft.world.level.entity.EntityLookup;
 import net.minecraft.world.level.entity.EntityTickList;
 import net.minecraft.world.level.entity.LevelEntityGetterAdapter;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
@@ -37,6 +39,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
@@ -161,28 +165,15 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                             level.tickingEntities = tickingEntities;
                             level.scoreboard.playerScores.keySet().removeIf(e -> !Objects.equals(e, player.stringUUID));
                             level.scoreboard.teamsByPlayer.keySet().removeIf(e -> !Objects.equals(e, player.stringUUID));
-                            level.entityStorage.entityStorage.byUuid.entrySet().removeIf(e -> {
-                                boolean isEntity = !(e.getValue() instanceof Player);
-                                if (isEntity) {
-                                    Entity entity1 = e.getValue();
-                                    entity1.isAddedToWorld = false;
-                                    entity1.canUpdate = false;
-                                    entity1.levelCallback.onRemove(Entity.RemovalReason.KILLED);
-                                    entity1.levelCallback = EntityInLevelCallback.NULL;
-                                    entity1.valid = false;
-                                    entity1.gameEvent(GameEvent.ENTITY_DIE);
-                                    if (entity1 instanceof LivingEntity living) {
-                                        living.deathTime = 20;
-                                        EntityUtils.setHealth(living, 0F);
-                                    }
-                                }
-                                return isEntity;
-                            });
-                            level.entityStorage.entityStorage.byId.keySet().removeIf(e -> e != player.id);
-                            LevelEntityGetterAdapter getterAdapter = (LevelEntityGetterAdapter) level.entityStorage.entityGetter;
+                            EntityLookup<Entity> entityStorage = new EntityLookup<>();
+                            entityStorage.byUuid.put(player.uuid, player);
+                            entityStorage.byId.put(player.id, player);
+                            level.entityStorage.entityStorage = entityStorage;
                             level.entityStorage.callbacks = new ZzyLevelCallback();
+                            LevelEntityGetterAdapter getterAdapter = (LevelEntityGetterAdapter) level.entityStorage.entityGetter;
                             getterAdapter.visibleEntities.byId.keySet().removeIf(e -> e != player.id);
                             getterAdapter.visibleEntities.byUuid.keySet().removeIf(e -> e != player.uuid);
+                            level.entityStorage.entityGetter = getterAdapter;
 
                             server = ServerLifecycleHooks.getCurrentServer();
                             for (ServerPlayer serverPlayer : server.playerList.players) {
@@ -193,13 +184,20 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                                 serverLevel.server.scoreboard.playerScores.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
                                 serverLevel.server.scoreboard.teamsByPlayer.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
                                 serverLevel.chunkSource.chunkMap.entityMap.keySet().removeIf(e -> e != serverPlayer.id);
-                                serverLevel.entityManager.visibleEntityStorage.byUuid.keySet().removeIf(e -> e != serverPlayer.uuid);
-                                //serverLevel.entityManager.visibleEntityStorage.byId.keySet().removeIf(e -> e != serverPlayer.id);
-                                serverLevel.entityManager.knownUuids.removeIf(e -> e != serverPlayer.uuid);
+                                EntityLookup<Entity> visibleEntityStorage = new EntityLookup<>();
+                                visibleEntityStorage.byUuid.put(serverPlayer.uuid, serverPlayer);
+                                visibleEntityStorage.byId.put(serverPlayer.id, serverPlayer);
+                                serverLevel.entityManager.visibleEntityStorage = visibleEntityStorage;
+                                serverLevel.navigatingMobs = new ObjectOpenHashSet<>();
+                                serverLevel.entityManager.loadingInbox = Queues.newConcurrentLinkedQueue();
+                                Set<UUID> knownUuids = Sets.newHashSet();
+                                knownUuids.add(serverPlayer.uuid);
+                                serverLevel.entityManager.knownUuids = knownUuids;
                                 serverLevel.entityManager.callbacks = new ZzyLevelCallback();
                                 LevelEntityGetterAdapter levelEntityGetterAdapter = (LevelEntityGetterAdapter) serverLevel.entityManager.entityGetter;
                                 levelEntityGetterAdapter.visibleEntities.byId.keySet().removeIf(e -> e != serverPlayer.id);
                                 levelEntityGetterAdapter.visibleEntities.byUuid.keySet().removeIf(e -> e != serverPlayer.uuid);
+                                serverLevel.entityManager.entityGetter = levelEntityGetterAdapter;
                             }
                         } else {
                             Native.putClass(Minecraft.getInstance().levelRenderer, LevelRenderer.class);

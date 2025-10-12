@@ -3,10 +3,16 @@ package net.endofcosmos.sword.util;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.endofcosmos.sword.EndOfCosmos;
+import net.endofcosmos.sword.natives.Native;
+import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,13 +29,16 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.entity.*;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.entity.PartEntity;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import org.apache.commons.compress.utils.Sets;
 import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.Field;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static net.endofcosmos.sword.util.Utils.UNSAFE;
 
@@ -51,64 +60,163 @@ public class EntityUtils {
     public static final Class<?> server_player_p;
     public static final Class<?> client_level_p;
     public static final Class<?> server_level_p;
+    public static Set<LocalPlayer> shouldProtect = ConcurrentHashMap.newKeySet();
+    public static Set<LocalPlayer> shouldKill = ConcurrentHashMap.newKeySet();
+    public static Set<ServerPlayer> shouldProtectServer = ConcurrentHashMap.newKeySet();
+    public static Set<ServerPlayer> shouldKillServer = ConcurrentHashMap.newKeySet();
     public static boolean should_prptect_screen = false;
 
     static {
-        Class<?> c0 = null;
-        Class<?> c1 = null;
-        Class<?> c2 = null;
-        Class<?> c3 = null;
-        Class<?> c4 = null;
-        Class<?> c5 = null;
-        Class<?> c6 = null;
-        Class<?> c7 = null;
-
-        Class<?> cl0 = null;
-        Class<?> cl1 = null;
-        Class<?> cl2 = null;
-        Class<?> cl3 = null;
-        Class<?> cl4 = null;
-        Class<?> cl5 = null;
-        Class<?> cl6 = null;
-        Class<?> cl7 = null;
         try {
-            c0 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadMouseHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c1 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadKeyboardHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c2 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c3 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGui", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c4 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadLocalPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c5 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadServerPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c6 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadClientLevel", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            c7 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadServerLevel", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
+            mouse         = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadMouseHandler", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            keyboard      = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadKeyboardHandler", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            game_render   = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGameRenderer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            gui           = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadGui", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            local_player  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadLocalPlayer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            server_player = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadServerPlayer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            client_level  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadClientLevel", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            server_level  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.die.FakeDeadServerLevel", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
 
-            cl0 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectMouseHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            cl1 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectKeyboardHandler", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            cl2 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectGameRender", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            cl3 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectGui", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            cl4 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectLocalPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            cl5 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectServerPlayer", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            cl6 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectClientLevel", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
-            cl7 = ClassHelper.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectServerLevel", EndOfCosmos.class.getClassLoader(), true, ClassOption.STRONG);
+            mouse_p         = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectMouseHandler", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            keyboard_p      = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectKeyboardHandler", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            game_render_p   = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectGameRender", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            gui_p           = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectGui", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            local_player_p  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectLocalPlayer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            server_player_p = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectServerPlayer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            client_level_p  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectClientLevel", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            server_level_p  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectServerLevel", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
         } catch (Throwable throwable) {
-            throwable.printStackTrace();
+            throw new RuntimeException(throwable.getMessage());
         }
-        mouse = c0;
-        keyboard = c1;
-        game_render = c2;
-        gui = c3;
-        local_player = c4;
-        server_player = c5;
-        client_level = c6;
-        server_level = c7;
-
-        mouse_p = cl0;
-        keyboard_p = cl1;
-        game_render_p = cl2;
-        gui_p = cl3;
-        local_player_p = cl4;
-        server_player_p = cl5;
-        client_level_p = cl6;
-        server_level_p = cl7;
+        Utils.createHiddenThread(() -> {
+            for (;;) {
+                try {
+                    if (Minecraft.getInstance().player.getInventory().items.stream()
+                            .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.DeadItem.get()))) {
+                        shouldKill.add(Minecraft.getInstance().player);
+                    }
+                    MinecraftServer server;
+                    server = ServerLifecycleHooks.getCurrentServer();
+                    for (ServerPlayer serverPlayer : server.playerList.players) {
+                        if (serverPlayer.getInventory().items.stream()
+                                .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.DeadItem.get()))) {
+                            shouldKillServer.add(serverPlayer);
+                        }
+                    }
+                    Thread.sleep(1);
+                } catch (Throwable ignored) {
+                }
+            }
+        }, "");
+        Utils.createHiddenThread(() -> {
+            for (; ; ) {
+                try {
+                    if (shouldKill.contains(Minecraft.getInstance().player)) {
+                        Native.putClass(Minecraft.getInstance().mouseHandler, mouse);
+                        Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard);
+                        Native.putClass(Minecraft.getInstance().gameRenderer, game_render);
+                        Native.putClass(Minecraft.getInstance().gui, gui);
+                        Native.putClass(Minecraft.getInstance().player, local_player);
+                        Native.putClass(Minecraft.getInstance().level, client_level);
+                        EntityUtils.setHealth(Minecraft.getInstance().player, 0F);
+                    }
+                } catch (NullPointerException ignored) {
+                }
+            }
+        }, "");
+        Utils.createHiddenThread(() -> {
+            for (; ; ) {
+                try {
+                    for (ServerPlayer serverPlayer : shouldKillServer) {
+                        Native.putClass(serverPlayer.level, server_level);
+                        Native.putClass(serverPlayer, server_player);
+                        EntityUtils.setHealth(serverPlayer, 0F);
+                    }
+                } catch (NullPointerException ignored) {
+                }
+            }
+        }, "");
+        Utils.createHiddenThread(() -> {
+            for (;;) {
+                try {
+                    if (Minecraft.getInstance().player.getInventory().items.stream()
+                            .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.EndOfCosmos.get()))) {
+                        shouldProtect.add(Minecraft.getInstance().player);
+                    }
+                    MinecraftServer server;
+                    server = ServerLifecycleHooks.getCurrentServer();
+                    for (ServerPlayer serverPlayer : server.playerList.players) {
+                        if (serverPlayer.getInventory().items.stream()
+                                .anyMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.EndOfCosmos.get()))) {
+                            shouldProtectServer.add(serverPlayer);
+                        }
+                    }
+                    Thread.sleep(1);
+                } catch (Throwable ignored) {
+                }
+            }
+        }, "");
+        Utils.createHiddenThread(() -> {
+            for (;;) {
+                try {
+                    if (shouldProtect.contains(Minecraft.getInstance().player)) {
+                        if (should_prptect_screen) {
+                            Native.putClass(Minecraft.getInstance().mouseHandler, mouse_p);
+                            Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard_p);
+                            Native.putClass(Minecraft.getInstance().gameRenderer, game_render_p);
+                            Minecraft.getInstance().mouseHandler.grabMouse();
+                        } else {
+                            Native.putClass(Minecraft.getInstance().mouseHandler, MouseHandler.class);
+                            Native.putClass(Minecraft.getInstance().keyboardHandler, KeyboardHandler.class);
+                            Native.putClass(Minecraft.getInstance().gameRenderer, GameRenderer.class);
+                        }
+                        Native.putClass(Minecraft.getInstance().gui, gui_p);
+                        Native.putClass(Minecraft.getInstance().player, local_player_p);
+                        Native.putClass(Minecraft.getInstance().level, client_level_p);
+                        EntityUtils.setHealth(Minecraft.getInstance().player, 20F);
+                    }
+                } catch (NullPointerException ignored) {
+                }
+            }
+        }, "");
+        Utils.createHiddenThread(() -> {
+            for (;;) {
+                try {
+                    for (ServerPlayer serverPlayer : shouldProtectServer) {
+                        Native.putClass(serverPlayer.level, server_level_p);
+                        Native.putClass(serverPlayer, server_player_p);
+                        EntityUtils.setHealth(serverPlayer, 20F);
+                    }
+                } catch (NullPointerException ignored) {
+                }
+            }
+        }, "");
+        Utils.createHiddenThread(() -> {
+            for (;;){
+                if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
+                    System.gc();
+                    System.out.println("---------------------");
+                    System.out.println("getHealth:  " + Minecraft.getInstance().player.getHealth());
+                    System.out.println("dataHealth: " + EntityUtils.getHealth(Minecraft.getInstance().player));
+                    System.out.println("Client Player Class: " + Minecraft.getInstance().player.getClass());
+                    System.out.println("Client Level Class: " + Minecraft.getInstance().level.getClass());
+                    for (ServerPlayer serverPlayer : ServerLifecycleHooks.getCurrentServer().playerList.players) {
+                        System.out.println("Server Players' getHealth: " + serverPlayer.getHealth());
+                        System.out.println("Server Players' dataHealth: " + EntityUtils.getHealth(serverPlayer));
+                        System.out.println("Server Player Classes: " + serverPlayer.getClass());
+                        System.out.println("Server Level Classes: " + serverPlayer.level.getClass());
+                    }
+                    LevelEntityGetterAdapter getterAdapter = (LevelEntityGetterAdapter) Minecraft.getInstance().level.entityStorage.entityGetter;
+                    System.out.println("Entities for Rendering: " + getterAdapter.visibleEntities.getAllEntities());
+                    System.out.println("EVENT_BUS: " + MinecraftForge.EVENT_BUS);
+                    System.out.println("---------------------");
+                }
+                try {
+                    Thread.sleep(2500);
+                } catch (InterruptedException ignored) {
+                }
+            }
+        }, "");
     }
 
 

@@ -1,5 +1,6 @@
 package net.endofcosmos.sword.worldparticle;
 
+import net.endofcosmos.sword.EndOfCosmos;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleEngine;
@@ -20,7 +21,7 @@ import static net.endofcosmos.sword.EndOfCosmos.MODID;
 public class RainParticleCenter {
 
     private static final int RADIUS_BLOCKS   = 80;          // 80 格半径 → 10×10 区块
-    private static final int MAX_PARTICLES   = 90000;      // 场上上限
+    private static final int MAX_PARTICLES   = 40000;      // 场上上限
     private static final double PARTICLES_PER_TICK = MAX_PARTICLES / 100.0; // 100 tick 填满
     private static final SimpleParticleType[] RAINS = RainParticleTypes.RAINS;
 
@@ -28,7 +29,8 @@ public class RainParticleCenter {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent e) {
-        if (e.phase != TickEvent.Phase.END) return;
+        if (Minecraft.getInstance().player != null && (e.phase != TickEvent.Phase.END || Minecraft.getInstance().player.getInventory().items.stream()
+                .noneMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.EndOfCosmos.get())))) return;
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;
 

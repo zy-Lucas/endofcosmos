@@ -20,6 +20,7 @@ public class FakeLevelRenderer extends LevelRenderer {
         super(p_234245_, p_234246_, p_234247_, p_234248_);
     }
 
+    @Override
     public void renderLevel(PoseStack p_109600_, float p_109601_, long p_109602_, boolean p_109603_, Camera p_109604_, GameRenderer p_109605_, LightTexture p_109606_, Matrix4f p_254120_) {
         RenderSystem.setShaderGameTime(this.level.getGameTime(), p_109601_);
         ProfilerFiller profilerfiller = this.level.getProfiler();

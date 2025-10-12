@@ -4,6 +4,7 @@ import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.player.KeyboardInput;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.stats.StatsCounter;
 
@@ -21,6 +22,11 @@ public class FakeProtectLocalPlayer extends LocalPlayer {
     @Override
     public boolean shouldShowDeathScreen() {
         return false;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
     }
 
     @Override

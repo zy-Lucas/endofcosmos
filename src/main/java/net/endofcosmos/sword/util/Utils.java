@@ -30,7 +30,7 @@ public class Utils {
     public static final MethodHandle open;
     public static final MethodHandle find;
     private static final Object internalUNSAFE;
-    private static final Object native_library_impl_o;
+    public static final Object native_library_impl_o;
     public static final Class<?> native_library_impl;
     public static final VarHandle eetopVar;
     public static final VarHandle class_name;
