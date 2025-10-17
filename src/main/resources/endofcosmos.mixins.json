@@ -5,12 +5,8 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "endofcosmos.refmap.json",
   "mixins": [
-    "ItemRendererMixin",
-    "UseAnimMixin"
   ],
   "client": [
-    "HumanoidModelMixin",
-    "ItemInHandRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -3,11 +3,12 @@ package net.endofcosmos.sword.items;
 import com.google.common.collect.Queues;
 import com.google.common.collect.Sets;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import net.endofcosmos.sword.EndOfCosmos;
 import net.endofcosmos.sword.TooltipParticleHandler.ITooltipParticleItem;
 import net.endofcosmos.sword.TooltipParticleHandler.PTID;
 import net.endofcosmos.sword.TooltipParticleHandler.TooltipParticleSystem;
 import net.endofcosmos.sword.fonts.FuckFont1;
-import net.endofcosmos.sword.mc.classes.FakeLevelRenderer;
+import net.endofcosmos.sword.mc.classes.FakeItemEntity;
 import net.endofcosmos.sword.mc.classes.ZzyLevelCallback;
 import net.endofcosmos.sword.mc.event.RainbowText;
 import net.endofcosmos.sword.natives.Native;
@@ -25,13 +26,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.entity.EntityLookup;
 import net.minecraft.world.level.entity.EntityTickList;
 import net.minecraft.world.level.entity.LevelEntityGetterAdapter;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
@@ -43,9 +47,12 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+import static net.endofcosmos.sword.util.EntityUtils.fakeLevelRenderer;
+
 public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
     private static int flag = 0;
+    private static Bee bee;
     static {
     }
 
@@ -55,7 +62,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
     @Override
     public @NotNull UseAnim getUseAnimation(@NotNull ItemStack p_41452_) {
-        return EntityUtils.getUseAnim();
+        return UseAnim.BLOCK;
     }
 
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
@@ -144,6 +151,11 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
+//        if (world instanceof ClientLevel) {
+//            FakeItemEntity itemEntity = new FakeItemEntity(Minecraft.getInstance().level, 0, -60, 0, EndOfCosmos.EndOfCosmos.get().getDefaultInstance());
+//            itemEntity.getItem().getItem().descriptionId = "『寰宇终焉』";
+//            EntityUtils.myEntitiesForRendering.add(itemEntity);
+//        }
         if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isShiftKeyDown()) {
             if (world instanceof ClientLevel) {
                 EntityUtils.should_prptect_screen = !EntityUtils.should_prptect_screen;
@@ -157,7 +169,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                 for (;;) {
                     try {
                         if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
-                            Native.putClass(Minecraft.getInstance().levelRenderer, FakeLevelRenderer.class);
+                            Native.putClass(Minecraft.getInstance().levelRenderer, fakeLevelRenderer);
                             LocalPlayer player = Minecraft.getInstance().player;
                             ClientLevel level = Minecraft.getInstance().level;
                             EntityTickList tickingEntities = new EntityTickList();

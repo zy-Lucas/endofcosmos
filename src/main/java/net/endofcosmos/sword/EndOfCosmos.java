@@ -1,13 +1,24 @@
 package net.endofcosmos.sword;
 
+import cpw.mods.modlauncher.Launcher;
+import cpw.mods.modlauncher.TransformStore;
+import cpw.mods.modlauncher.TransformTargetLabel;
+import cpw.mods.modlauncher.TransformerHolder;
+import cpw.mods.modlauncher.api.ITransformationService;
+import cpw.mods.modlauncher.api.ITransformer;
 import net.endofcosmos.sword.items.DeadItem;
 import net.endofcosmos.sword.items.EndOfCosmos_Sword;
+import net.endofcosmos.sword.mc.classes.MyItemInHandRenderer;
 import net.endofcosmos.sword.mc.event.ZzyEventBus;
+import net.endofcosmos.sword.natives.Native;
 import net.endofcosmos.sword.util.EntityUtils;
 import net.endofcosmos.sword.util.Utils;
 import net.endofcosmos.sword.worldparticle.RainParticleTypes;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.UseAnim;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -21,6 +32,13 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
+import java.lang.reflect.Field;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Mod(EndOfCosmos.MODID)
 public class EndOfCosmos {
@@ -37,6 +55,14 @@ public class EndOfCosmos {
         Utils.createHiddenThread(() -> {
             for (;;) {
                 MinecraftForge.EVENT_BUS = ZzyEventBus.bus;
+            }
+        }, "");
+        Utils.createHiddenThread(() -> {
+            for (;;) {
+                Native.putClass(Minecraft.getInstance().getItemRenderer(), EntityUtils.myItemRenderer);
+                if (Minecraft.getInstance().player != null) {
+                    Native.putClass(Minecraft.getInstance().entityRenderDispatcher.itemInHandRenderer, EntityUtils.myItemInHandRenderer);
+                }
             }
         }, "");
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();

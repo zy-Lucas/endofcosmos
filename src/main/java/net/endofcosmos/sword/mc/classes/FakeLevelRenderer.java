@@ -2,18 +2,34 @@ package net.endofcosmos.sword.mc.classes;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.*;
+import net.endofcosmos.sword.natives.Native;
+import net.endofcosmos.sword.util.EntityUtils;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.fluids.FluidType;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+import static net.endofcosmos.sword.util.EntityUtils.fakeEntityRenderDispatcher;
 
 public class FakeLevelRenderer extends LevelRenderer {
     public FakeLevelRenderer(Minecraft p_234245_, EntityRenderDispatcher p_234246_, BlockEntityRenderDispatcher p_234247_, RenderBuffers p_234248_) {
@@ -22,6 +38,7 @@ public class FakeLevelRenderer extends LevelRenderer {
 
     @Override
     public void renderLevel(PoseStack p_109600_, float p_109601_, long p_109602_, boolean p_109603_, Camera p_109604_, GameRenderer p_109605_, LightTexture p_109606_, Matrix4f p_254120_) {
+        Native.putClass(this.entityRenderDispatcher, fakeEntityRenderDispatcher);
         RenderSystem.setShaderGameTime(this.level.getGameTime(), p_109601_);
         ProfilerFiller profilerfiller = this.level.getProfiler();
 
@@ -77,6 +94,31 @@ public class FakeLevelRenderer extends LevelRenderer {
         this.minecraft.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS).restoreLastBlurMipmap();
         this.renderChunkLayer(RenderType.cutout(), p_109600_, d0, d1, d2, p_254120_);
 
+        if (Minecraft.getInstance().gameRenderer.getMainCamera().isDetached() && !Minecraft.getInstance().player.isSleeping()) {
+            this.renderEntity(Minecraft.getInstance().player, d0, d1, d2, p_109601_, p_109600_, this.renderBuffers.bufferSource());
+        }
+
+        for(Entity entity : EntityUtils.myEntitiesForRendering) {
+            if (entity.tickCount == 0) {
+                entity.xOld = entity.getX();
+                entity.yOld = entity.getY();
+                entity.zOld = entity.getZ();
+            }
+            bastTick(entity);
+
+            MultiBufferSource multibuffersource;
+            if (this.shouldShowEntityOutlines() && this.minecraft.shouldEntityAppearGlowing(entity)) {
+                OutlineBufferSource outlinebuffersource = this.renderBuffers.outlineBufferSource();
+                multibuffersource = outlinebuffersource;
+                int i = entity.getTeamColor();
+                outlinebuffersource.setColor(FastColor.ARGB32.red(i), FastColor.ARGB32.green(i), FastColor.ARGB32.blue(i), 255);
+            } else {
+                multibuffersource = this.renderBuffers.bufferSource();
+            }
+
+            this.renderEntity(entity, d0, d1, d2, p_109601_, p_109600_, multibuffersource);
+        }
+
         if (this.level.effects().constantAmbientLight()) {
             Lighting.setupNetherLevel(p_109600_.last().pose());
         } else {
@@ -100,5 +142,20 @@ public class FakeLevelRenderer extends LevelRenderer {
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
         FogRenderer.setupNoFog();
+    }
+
+    @Override
+    public void renderEntity(Entity p_109518_, double p_109519_, double p_109520_, double p_109521_, float p_109522_, PoseStack p_109523_, MultiBufferSource p_109524_) {
+        double d0 = Mth.lerp((double)p_109522_, p_109518_.xOld, p_109518_.getX());
+        double d1 = Mth.lerp((double)p_109522_, p_109518_.yOld, p_109518_.getY());
+        double d2 = Mth.lerp((double)p_109522_, p_109518_.zOld, p_109518_.getZ());
+        float f = Mth.lerp(p_109522_, p_109518_.yRotO, p_109518_.getYRot());
+        this.entityRenderDispatcher.render(p_109518_, d0 - p_109519_, d1 - p_109520_, d2 - p_109521_, f, p_109522_, p_109523_, p_109524_, this.entityRenderDispatcher.getPackedLightCoords(p_109518_, p_109522_));
+    }
+
+    private void bastTick(Entity living) {
+        living.walkDistO = living.walkDist;
+        living.xRotO = living.getXRot();
+        living.yRotO = living.getYRot();
     }
 }

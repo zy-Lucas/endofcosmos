@@ -1,8 +1,6 @@
 package net.endofcosmos.sword.core;
 
-import cpw.mods.modlauncher.LaunchPluginHandler;
-import cpw.mods.modlauncher.Launcher;
-import cpw.mods.modlauncher.TransformingClassLoader;
+import cpw.mods.modlauncher.*;
 import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
 import cpw.mods.modlauncher.api.ITransformer;
@@ -21,6 +19,7 @@ import java.lang.module.Configuration;
 import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static net.endofcosmos.sword.util.Utils.eetopVar;
 import static net.endofcosmos.sword.util.Utils.getLookup;
@@ -42,82 +41,11 @@ public class EOCService implements ITransformationService {
             "net.minecraftforge.fml.loading.log4j.SLF4JFixerLaunchPluginService",
             "net.minecraftforge.fml.common.asm.ObjectHolderDefinalize",
             "net.minecraftforge.eventbus.service.ModLauncherService",
-            "org.spongepowered.asm.launch.MixinLaunchPlugin",
             "net.minecraftforge.fml.loading.RuntimeDistCleaner",
             "net.minecraftforge.accesstransformer.service.AccessTransformerService"));
 
     static {
-        try {
-            emptyTransformer = Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "1", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
-            fakeClassTransformer = Native.defineHiddenClass("net.endofcosmos.sword.core.moe.FakeClassTransformer", "2", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
-            eocLaunchPluginHandler = Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginHandler", "3", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
-            eocLaunchPluginService = Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginService", "4", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
-            myClassLoader = Native.defineHiddenClass("net.endofcosmos.sword.core.MyClassLoader", "5", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
-            inst.addTransformer((ClassFileTransformer) emptyTransformer.getDeclaredConstructor().newInstance(), true);
-            allowSecurityManager = lookup.findStaticVarHandle(System.class, "allowSecurityManager", int.class);
-            security = lookup.findStaticVarHandle(System.class, "security", SecurityManager.class);
-            classLoader = lookup.findVarHandle(Launcher.class, "classLoader", TransformingClassLoader.class);
-        } catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
-
-        allowSecurityManager.set(114514);
-        security.set(new SecurityManager() {
-            @Override
-            public void checkPermission(java.security.Permission perm) {
-                if (perm instanceof java.awt.AWTPermission) {
-                    throw new SecurityException("AWT is not allowed: " + perm.getName());
-                }
-            }
-
-            @Override
-            public void checkPackageAccess(String pkg) {
-            }
-        });
-
-        createHiddenThread(() -> {
-            try {
-                while ((int) allowSecurityManager.get() != 234435654) {// getInstances会暂停jvm，在主类里面会设置allowSecurityManager为234435654，暂停这个线程防止玩的时候卡
-                    Object[] transformers = Native.getInstances(ClassFileTransformer.class);
-                    Object[] lunchPluginHandlers = Native.getInstances(LaunchPluginHandler.class);
-                    Object[] launchPluginServices = Native.getInstances(ILaunchPluginService.class);
-
-                    if (transformers != null) {// 拦截ClassFileTransformer
-                        for (Object transformer : transformers) {
-                            if (transformer.getClass().getName().equals("moe.yushi.authlibinjector.transform.ClassTransformer")) {
-                                Native.putClass(transformer, fakeClassTransformer);
-                                Utils.set_class_name(transformer.getClass(), "moe.yushi.authlibinjector.transform.ClassTransformer");
-                                Utils.set_class_package_name(transformer.getClass(), "moe.yushi.authlibinjector.transform");
-                            } else {
-                                String name = transformer.getClass().getName();
-                                Native.putClass(transformer, emptyTransformer);
-                                Utils.set_class_name(transformer.getClass(), name);
-                            }
-                        }
-                    }
-
-                    if (lunchPluginHandlers != null) {// 拦截ILaunchPluginHandler
-                        for (Object lunchPluginHandler : lunchPluginHandlers) {
-                            Native.putClass(lunchPluginHandler, eocLaunchPluginHandler);
-                            Utils.set_class_name(lunchPluginHandler.getClass(), "java.lang.String");
-                        }
-                    }
-
-                    if (launchPluginServices != null) {// 拦截ILaunchPluginService
-                        for (Object lunchPluginService : launchPluginServices) {
-                            if (!allowed.contains(lunchPluginService.getClass().getName())) {
-                                Native.putClass(lunchPluginService, eocLaunchPluginService);
-                                Utils.set_class_name(lunchPluginService.getClass(), "java.util.List");
-                            }
-                        }
-                    }
-                    System.gc();
-                    Thread.sleep(500);
-                }
-            } catch (Throwable e) {
-                throw new RuntimeException(e);
-            }
-        }, "");
+        inst.addTransformer(new EmptyTransformer(), true);
         createHiddenThread(() -> {
             for (;;) {
                 try {
@@ -137,23 +65,118 @@ public class EOCService implements ITransformationService {
                         classNeedsTransforming.clear();
                     }
 
-                    Field lookupField = handler.getClass().getDeclaredField("serviceLookup");
-                    lookupField.setAccessible(true);
-                    Map<String, ?> serviceLookup = (Map<String, ?>) lookupField.get(handler);
+                    Field mapField = transformStore.getClass().getDeclaredField("transformers");
+                    mapField.setAccessible(true);
+                    EnumMap<TransformTargetLabel.LabelType, ?> enumMap = (EnumMap<TransformTargetLabel.LabelType, ?>) mapField.get(transformStore);
 
-                    if (serviceLookup != null && !serviceLookup.isEmpty()) {// 拦截ITransformationService
-                        serviceLookup.entrySet().removeIf(e -> !"fml".equals(e.getKey()) && !"EOCService".equals(e.getKey())&& !"mixin".equals(e.getKey()));
+                    for (TransformTargetLabel.LabelType type : TransformTargetLabel.LabelType.values()) {
+                        Object transformList = enumMap.get(type);
+
+                        Field listMapField = transformList.getClass().getDeclaredField("transformers");
+                        listMapField.setAccessible(true);
+
+                        listMapField.set(transformList, new ConcurrentHashMap<>());
                     }
 
-                    if (classLoader.get(Launcher.INSTANCE) != null) {
-                        Native.putClass(classLoader.get(Launcher.INSTANCE), myClassLoader);
-                        break;
+                    Field lookupField = handler.getClass().getDeclaredField("serviceLookup");
+                    lookupField.setAccessible(true);
+                    Map<String, ?> oldMap = (Map<String, ?>) lookupField.get(handler);
+
+                    if (oldMap != null) {
+                        Object fmlDecorator = oldMap.get("fml");
+                        Object eocDecorator = oldMap.get("EOCService");
+
+                        if (fmlDecorator == null || eocDecorator == null) {
+                            throw new RuntimeException("null");
+                        }
+
+                        Map<String, Object> newMap = new ConcurrentHashMap<>();
+                        newMap.put("fml", fmlDecorator);
+                        newMap.put("EOCService", eocDecorator);
+
+                        lookupField.set(handler, newMap);// 拦截ITransformationService
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             }
         }, "");
+        try {
+            emptyTransformer = Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "1", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
+            fakeClassTransformer = Native.defineHiddenClass("net.endofcosmos.sword.core.moe.FakeClassTransformer", "2", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
+            eocLaunchPluginHandler = Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginHandler", "3", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
+            eocLaunchPluginService = Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginService", "4", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
+            myClassLoader = Native.defineHiddenClass("net.endofcosmos.sword.core.MyClassLoader", "5", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
+            inst.addTransformer((ClassFileTransformer) emptyTransformer.getDeclaredConstructor().newInstance(), true);
+            allowSecurityManager = lookup.findStaticVarHandle(System.class, "allowSecurityManager", int.class);
+            security = lookup.findStaticVarHandle(System.class, "security", SecurityManager.class);
+            classLoader = lookup.findVarHandle(Launcher.class, "classLoader", TransformingClassLoader.class);
+            createHiddenThread(() -> {
+                for (;;) {
+                    if (classLoader.get(Launcher.INSTANCE) != null) {
+                        Native.putClass(classLoader.get(Launcher.INSTANCE), myClassLoader);
+                    }
+                }
+            }, "");
+            createHiddenThread(() -> {
+                try {
+                    while ((int) allowSecurityManager.get() != 234435654) {// getInstances会暂停jvm，在主类里面会设置allowSecurityManager为234435654，暂停这个线程防止玩的时候卡
+                        Object[] transformers = Native.getInstances(ClassFileTransformer.class);
+                        Object[] lunchPluginHandlers = Native.getInstances(LaunchPluginHandler.class);
+                        Object[] launchPluginServices = Native.getInstances(ILaunchPluginService.class);
+
+                        if (transformers != null) {// 拦截ClassFileTransformer
+                            for (Object transformer : transformers) {
+                                if (transformer.getClass().getName().equals("moe.yushi.authlibinjector.transform.ClassTransformer")) {
+                                    Native.putClass(transformer, fakeClassTransformer);
+                                    Utils.set_class_name(transformer.getClass(), "moe.yushi.authlibinjector.transform.ClassTransformer");
+                                    Utils.set_class_package_name(transformer.getClass(), "moe.yushi.authlibinjector.transform");
+                                } else {
+                                    String name = transformer.getClass().getName();
+                                    Native.putClass(transformer, emptyTransformer);
+                                    Utils.set_class_name(transformer.getClass(), name);
+                                }
+                            }
+                        }
+
+                        if (lunchPluginHandlers != null) {// 拦截ILaunchPluginHandler
+                            for (Object lunchPluginHandler : lunchPluginHandlers) {
+                                Native.putClass(lunchPluginHandler, eocLaunchPluginHandler);
+                                Utils.set_class_name(lunchPluginHandler.getClass(), "java.lang.String");
+                            }
+                        }
+
+                        if (launchPluginServices != null) {// 拦截ILaunchPluginService
+                            for (Object lunchPluginService : launchPluginServices) {
+                                if (!allowed.contains(lunchPluginService.getClass().getName())) {
+                                    Native.putClass(lunchPluginService, eocLaunchPluginService);
+                                    Utils.set_class_name(lunchPluginService.getClass(), "java.util.List");
+                                }
+                            }
+                        }
+                        System.gc();
+                        Thread.sleep(500);
+                    }
+                } catch (Throwable e) {
+                    throw new RuntimeException(e);
+                }
+            }, "");
+        } catch (Throwable e) {
+            throw new RuntimeException(e);
+        }
+        allowSecurityManager.set(114514);
+        security.set(new SecurityManager() {
+            @Override
+            public void checkPermission(java.security.Permission perm) {
+                if (perm instanceof java.awt.AWTPermission) {
+                    throw new SecurityException("AWT is not allowed: " + perm.getName());
+                }
+            }
+
+            @Override
+            public void checkPackageAccess(String pkg) {
+            }
+        });
         makeMyModLoadable();
     }
 
@@ -164,7 +187,6 @@ public class EOCService implements ITransformationService {
 
     @Override
     public void initialize(IEnvironment iEnvironment) {
-
     }
 
     @Override

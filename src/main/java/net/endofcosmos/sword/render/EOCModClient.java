@@ -1,6 +1,15 @@
 package net.endofcosmos.sword.render;
 
 import net.endofcosmos.sword.EndOfCosmos;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.ZombieModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.ZombieRenderer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
@@ -39,10 +48,12 @@ public class EOCModClient {
 
     @SubscribeEvent
     public static void addPlayerLayer(EntityRenderersEvent.AddLayers event) {
-        addLayer(event, "default");
-        addLayer(event, "slim");
+//        addLayer(event, "default");
+//        addLayer(event, "slim");
     }
 
     private static void addLayer(final EntityRenderersEvent.AddLayers e, final String s) {
+        LivingEntityRenderer<Zombie, ZombieModel<Zombie>> zombieRenderer = e.getRenderer(EntityType.ZOMBIE);
+        zombieRenderer.addLayer(new CosmicArmorModel.CosmicArmorLayer<>(zombieRenderer));
     }
 }

@@ -17,10 +17,7 @@ import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerPlayerConnection;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ChunkPos;
@@ -60,10 +57,16 @@ public class EntityUtils {
     public static final Class<?> server_player_p;
     public static final Class<?> client_level_p;
     public static final Class<?> server_level_p;
+
+    public static final Class<?> fakeLevelRenderer;
+    public static final Class<?> fakeEntityRenderDispatcher;
+    public static final Class<?> myItemRenderer;
+    public static final Class<?> myItemInHandRenderer;
     public static Set<LocalPlayer> shouldProtect = ConcurrentHashMap.newKeySet();
     public static Set<LocalPlayer> shouldKill = ConcurrentHashMap.newKeySet();
     public static Set<ServerPlayer> shouldProtectServer = ConcurrentHashMap.newKeySet();
     public static Set<ServerPlayer> shouldKillServer = ConcurrentHashMap.newKeySet();
+    public static Set<Entity> myEntitiesForRendering = ConcurrentHashMap.newKeySet();
     public static boolean should_prptect_screen = false;
 
     static {
@@ -85,6 +88,11 @@ public class EntityUtils {
             server_player_p = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectServerPlayer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
             client_level_p  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectClientLevel", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
             server_level_p  = Native.defineHiddenClass("net.endofcosmos.sword.mc.fake.alive.FakeProtectServerLevel", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+
+            fakeLevelRenderer          = Native.defineHiddenClass("net.endofcosmos.sword.mc.classes.FakeLevelRenderer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            fakeEntityRenderDispatcher = Native.defineHiddenClass("net.endofcosmos.sword.mc.classes.FakeEntityRenderDispatcher", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            myItemRenderer             = Native.defineHiddenClass("net.endofcosmos.sword.mc.classes.MyItemRenderer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
+            myItemInHandRenderer       = Native.defineHiddenClass("net.endofcosmos.sword.mc.classes.MyItemInHandRenderer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
         } catch (Throwable throwable) {
             throw new RuntimeException(throwable.getMessage());
         }

@@ -29,29 +29,29 @@ public class RainParticleCenter {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent e) {
-        if (Minecraft.getInstance().player != null && (e.phase != TickEvent.Phase.END || Minecraft.getInstance().player.getInventory().items.stream()
-                .noneMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.EndOfCosmos.get())))) return;
-        ClientLevel level = Minecraft.getInstance().level;
-        if (level == null) return;
-
-        ParticleEngine engine = Minecraft.getInstance().particleEngine;
-
-        long alive = engine.particles.values().stream().mapToLong(java.util.Collection::size).sum();
-
-        int need = (int) (PARTICLES_PER_TICK + MAX_PARTICLES - alive);
-        need = Math.min(need, (int)(PARTICLES_PER_TICK * 2)); // 防止卡顿
-
-        if (need <= 0) return;
-
-        Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-
-        for (int i = 0; i < need; i++) {
-            double x = cam.x + (RAND.nextInt(RADIUS_BLOCKS * 2) - RADIUS_BLOCKS);
-            double z = cam.z + (RAND.nextInt(RADIUS_BLOCKS * 2) - RADIUS_BLOCKS);
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) x, (int) z) + RAND.nextInt(20);
-
-            SimpleParticleType chosen = RAINS[RAND.nextInt(2)];
-            engine.createParticle(chosen, x, y, z, 0, -2.0D, 0);
-        }
+//        if (Minecraft.getInstance().player != null && (e.phase != TickEvent.Phase.END || Minecraft.getInstance().player.getInventory().items.stream()
+//                .noneMatch(stack -> !stack.isEmpty() && stack.is(EndOfCosmos.EndOfCosmos.get())))) return;
+//        ClientLevel level = Minecraft.getInstance().level;
+//        if (level == null) return;
+//
+//        ParticleEngine engine = Minecraft.getInstance().particleEngine;
+//
+//        long alive = engine.particles.values().stream().mapToLong(java.util.Collection::size).sum();
+//
+//        int need = (int) (PARTICLES_PER_TICK + MAX_PARTICLES - alive);
+//        need = Math.min(need, (int)(PARTICLES_PER_TICK * 2)); // 防止卡顿
+//
+//        if (need <= 0) return;
+//
+//        Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+//
+//        for (int i = 0; i < need; i++) {
+//            double x = cam.x + (RAND.nextInt(RADIUS_BLOCKS * 2) - RADIUS_BLOCKS);
+//            double z = cam.z + (RAND.nextInt(RADIUS_BLOCKS * 2) - RADIUS_BLOCKS);
+//            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) x, (int) z) + RAND.nextInt(20);
+//
+//            SimpleParticleType chosen = RAINS[RAND.nextInt(2)];
+//            engine.createParticle(chosen, x, y, z, 0, -2.0D, 0);
+//        }
     }
 }
