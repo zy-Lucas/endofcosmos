@@ -3,12 +3,10 @@ package net.endofcosmos.sword.items;
 import com.google.common.collect.Queues;
 import com.google.common.collect.Sets;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
-import net.endofcosmos.sword.EndOfCosmos;
 import net.endofcosmos.sword.TooltipParticleHandler.ITooltipParticleItem;
 import net.endofcosmos.sword.TooltipParticleHandler.PTID;
 import net.endofcosmos.sword.TooltipParticleHandler.TooltipParticleSystem;
 import net.endofcosmos.sword.fonts.FuckFont1;
-import net.endofcosmos.sword.mc.classes.FakeItemEntity;
 import net.endofcosmos.sword.mc.classes.ZzyLevelCallback;
 import net.endofcosmos.sword.mc.event.RainbowText;
 import net.endofcosmos.sword.natives.Native;
@@ -24,11 +22,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
@@ -41,6 +39,7 @@ import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import javax.sound.sampled.*;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -149,19 +148,19 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
     public void inventoryTick(ItemStack p_41404_, Level p_41405_, Entity p_41406_, int p_41407_, boolean p_41408_) {
     }
 
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
+    public void use0(Level world, Player entity, InteractionHand hand) {
 //        if (world instanceof ClientLevel) {
-//            FakeItemEntity itemEntity = new FakeItemEntity(Minecraft.getInstance().level, 0, -60, 0, EndOfCosmos.EndOfCosmos.get().getDefaultInstance());
-//            itemEntity.getItem().getItem().descriptionId = "『寰宇终焉』";
-//            EntityUtils.myEntitiesForRendering.add(itemEntity);
+//            Cow cow = new Cow(EntityType.COW, Minecraft.getInstance().level);
+//            cow.setPos(new Vec3(0, -60, 0));
+//            EntityUtils.myEntitiesForRendering.add(cow);
 //        }
         if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.isShiftKeyDown()) {
             if (world instanceof ClientLevel) {
                 EntityUtils.should_prptect_screen = !EntityUtils.should_prptect_screen;
             }
             entity.startUsingItem(hand);
-            return super.use(world, entity, hand);
+            super.use(world, entity, hand);
+            return;
         }
         if (flag == 0) {
             Utils.createHiddenThread(() -> {
@@ -221,7 +220,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
             flag = 1;
         }
         entity.startUsingItem(hand);
-        return super.use(world, entity, hand);
+        super.use(world, entity, hand);
     }
 
     private static int getRGBFromHSV(float hue, float saturation, float value) {

@@ -176,6 +176,16 @@ public class EOCService implements ITransformationService {
             @Override
             public void checkPackageAccess(String pkg) {
             }
+//
+//            @Override
+//            public void checkLink(String lib) {
+//                if (lib.equals("attach")) {
+//                    System.out.println(Arrays.toString(getClassContext()));
+//                    System.out.println(Arrays.toString(Thread.currentThread().getStackTrace()));
+//                    throw new SecurityException("Attach is not allowed: " + lib);
+//                }
+//                super.checkLink(lib);
+//            }
         });
         makeMyModLoadable();
     }

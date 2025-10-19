@@ -3,6 +3,10 @@ package net.endofcosmos.sword.util;
 import net.endofcosmos.sword.natives.Native;
 import sun.misc.Unsafe;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
@@ -17,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -313,5 +318,20 @@ public class Utils {
 
     public static long find0(String entry) {
         return UNSAFE.getLong(Native.lookupInSelf(entry));
+    }
+
+    public static File copyFileFromJar(String pathInJar) throws IOException {
+        String tempDir = System.getProperty("java.io.tmpdir");
+        String fileName = new File(pathInJar).getName();
+        File tempLib = new File(tempDir, fileName);
+
+        try (InputStream is = Native.class.getResourceAsStream(pathInJar)) {
+            if (is == null) {
+                throw new FileNotFoundException("File not found in JAR: " + pathInJar);
+            }
+            Files.copy(is, tempLib.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        }
+
+        return tempLib;
     }
 }

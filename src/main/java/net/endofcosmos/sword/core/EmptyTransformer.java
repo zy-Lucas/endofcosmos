@@ -1,5 +1,6 @@
 package net.endofcosmos.sword.core;
 
+import net.endofcosmos.sword.natives.Native;
 import org.objectweb.asm.*;
 
 import java.io.*;
