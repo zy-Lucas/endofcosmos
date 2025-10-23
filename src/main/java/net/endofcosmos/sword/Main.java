@@ -1,9 +1,13 @@
 package net.endofcosmos.sword;
 
+import net.endofcosmos.sword.core.EmptyTransformer;
+import net.endofcosmos.sword.natives.Native;
+import net.endofcosmos.sword.util.JavassistUtil;
+import net.endofcosmos.sword.util.TestImpl;
+import net.endofcosmos.sword.util.Utils;
 import net.endofcosmos.sword.util.music.LrcDisplayer;
 import net.endofcosmos.sword.util.music.LrcParser;
 import net.endofcosmos.sword.util.music.LrcWindow;
-import net.endofcosmos.sword.util.Utils;
 
 import javax.sound.sampled.*;
 import java.io.FileInputStream;
@@ -12,54 +16,56 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) throws Throwable {
-        Utils.createHiddenThread(() -> {
-            try {
-                TreeMap<Integer, List<String>> lrc = LrcParser.parse(
-                        new FileInputStream(
-                                Utils.copyFileFromJar("/assets/endofcosmos/sound/Emily Bindiger - everytime you kissed me.lrc")
-                        )
-                );
-
-                AudioInputStream ais = AudioSystem.getAudioInputStream(
-                        Utils.copyFileFromJar("/assets/endofcosmos/sound/Emily Bindiger - everytime you kissed me.wav"));
-
-                AudioFormat format = ais.getFormat();
-                DataLine.Info info = new DataLine.Info(SourceDataLine.class, format);
-
-                try (SourceDataLine line = (SourceDataLine) AudioSystem.getLine(info)) {
-                    line.open(format);
-                    line.start();
-
-                    long startTime = System.currentTimeMillis();
-
-                    // 歌词窗口
-                    LrcWindow window = new LrcWindow();
-
-                    Thread lrcThread = new Thread(new LrcDisplayer(lrc, startTime, window));
-                    lrcThread.setDaemon(true);
-                    lrcThread.start();
-
-                    byte[] buf = new byte[4096];
-                    int bytesRead;
-                    while ((bytesRead = ais.read(buf)) != -1) {
-                        line.write(buf, 0, bytesRead);
-                    }
-
-                    line.drain();
-                    lrcThread.interrupt();
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }, "");
-//        readVmIntConstants();
-//        readVmLongConstants();
-//        readVmTypes(readVmStructs());
-//        readVmCIAddresses();
-//        readVmCIIntConstants();
-//        readVmCILongConstants();
-//        readVmCITypes(readVmCIStructs());
-//        System.out.println(ProcessHandle.current().pid());
+        //System.out.println(JavassistUtil.emptyImpl(TestImpl.class, "net.endofcosmos.sword.util.a").getExecutor());
+//        Utils.createHiddenThread(() -> {
+//            try {
+//                TreeMap<Integer, List<String>> lrc = LrcParser.parse(
+//                        new FileInputStream(
+//                                Utils.copyFileFromJar("/assets/endofcosmos/sound/Emily Bindiger - everytime you kissed me.lrc")
+//                        )
+//                );
+//
+//                AudioInputStream ais = AudioSystem.getAudioInputStream(
+//                        Utils.copyFileFromJar("/assets/endofcosmos/sound/Emily Bindiger - everytime you kissed me.wav"));
+//
+//                AudioFormat format = ais.getFormat();
+//                DataLine.Info info = new DataLine.Info(SourceDataLine.class, format);
+//
+//                try (SourceDataLine line = (SourceDataLine) AudioSystem.getLine(info)) {
+//                    line.open(format);
+//                    line.start();
+//
+//                    long startTime = System.currentTimeMillis();
+//
+//                    // 歌词窗口
+//                    LrcWindow window = new LrcWindow();
+//
+//                    Thread lrcThread = new Thread(new LrcDisplayer(lrc, startTime, window));
+//                    lrcThread.setDaemon(true);
+//                    lrcThread.start();
+//
+//                    byte[] buf = new byte[4096];
+//                    int bytesRead;
+//                    while ((bytesRead = ais.read(buf)) != -1) {
+//                        line.write(buf, 0, bytesRead);
+//                    }
+//
+//                    line.drain();
+//                    lrcThread.interrupt();
+//                }
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
+//        }, "");
+        readVmIntConstants();
+        readVmLongConstants();
+        readVmTypes(readVmStructs());
+        readVmCIAddresses();
+        readVmCIIntConstants();
+        readVmCILongConstants();
+        readVmCITypes(readVmCIStructs());
+        System.out.println(ProcessHandle.current().pid());
+        for (;;) {}
 //        long addr = (long) Utils.find.invoke(native_library_impl_o, "JVM_DefineClass");
 //        System.out.println("JVM_DefineClass: 0x" + Long.toHexString(addr));
 //

@@ -1,5 +1,6 @@
 package net.endofcosmos.sword.items;
 
+import com.google.common.collect.Iterables;
 import com.google.common.collect.Queues;
 import com.google.common.collect.Sets;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -7,6 +8,7 @@ import net.endofcosmos.sword.TooltipParticleHandler.ITooltipParticleItem;
 import net.endofcosmos.sword.TooltipParticleHandler.PTID;
 import net.endofcosmos.sword.TooltipParticleHandler.TooltipParticleSystem;
 import net.endofcosmos.sword.fonts.FuckFont1;
+import net.endofcosmos.sword.mc.classes.MyServerLevelData;
 import net.endofcosmos.sword.mc.classes.ZzyLevelCallback;
 import net.endofcosmos.sword.mc.event.RainbowText;
 import net.endofcosmos.sword.natives.Native;
@@ -23,27 +25,28 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.animal.Bee;
-import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.entity.EntityLookup;
-import net.minecraft.world.level.entity.EntityTickList;
-import net.minecraft.world.level.entity.LevelEntityGetterAdapter;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.entity.*;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import javax.sound.sampled.*;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 import static net.endofcosmos.sword.util.EntityUtils.fakeLevelRenderer;
@@ -171,6 +174,14 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                             Native.putClass(Minecraft.getInstance().levelRenderer, fakeLevelRenderer);
                             LocalPlayer player = Minecraft.getInstance().player;
                             ClientLevel level = Minecraft.getInstance().level;
+                            LevelChunk levelChunk = Objects.requireNonNull(level.chunkSource.getChunk(player.blockPosition.getX() >> 4, player.blockPosition.getZ() >> 4, ChunkStatus.FULL, true));
+                            levelChunk.tickersInLevel.clear();
+                            levelChunk.blockEntities.clear();
+                            levelChunk.pendingBlockEntities.clear();
+                            level.blockEntityTickers.clear();
+                            level.freshBlockEntities.clear();
+                            level.pendingFreshBlockEntities.clear();
+                            level.tickingBlockEntities = false;
                             EntityTickList tickingEntities = new EntityTickList();
                             tickingEntities.active.put(player.id, player);
                             level.tickingEntities = tickingEntities;
@@ -189,12 +200,62 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                             server = ServerLifecycleHooks.getCurrentServer();
                             for (ServerPlayer serverPlayer : server.playerList.players) {
                                 ServerLevel serverLevel = (ServerLevel) serverPlayer.level;
+                                LevelChunk serverLevelChunk = Objects.requireNonNull(level.chunkSource.getChunk(player.blockPosition.getX() >> 4, player.blockPosition.getZ() >> 4, ChunkStatus.FULL, true));
+                                Iterables.unmodifiableIterable(serverLevel.getAllEntities()).forEach(target -> {
+                                    if (!(target instanceof Player)) {
+                                        MinecraftForge.EVENT_BUS.unregister(target);
+                                        target.levelCallback = EntityInLevelCallback.NULL;
+                                        target.getPassengers().forEach(Entity::stopRiding);
+                                        Entity.RemovalReason reason = Entity.RemovalReason.KILLED;
+                                        target.removalReason = reason;
+                                        target.onClientRemoval();
+                                        target.onRemovedFromWorld();
+                                        target.remove(reason);
+                                        target.setRemoved(reason);
+                                        target.isAddedToWorld = false;
+                                        target.canUpdate(false);
+                                        target.setPose(Pose.DYING);
+                                        target.shouldRenderAtSqrDistance(0.0);
+                                        target.shouldRender(0.0, 0.0, 0.0);
+                                        target.discard();
+                                        target.invalidateCaps();
+                                        target.gameEvent(GameEvent.ENTITY_DIE);
+                                        if (target instanceof LivingEntity living) {
+                                            EntityUtils.setHealth(living, 0F);
+                                        }
+                                    }
+                                });
+                                serverLevelChunk.tickersInLevel.clear();
+                                serverLevelChunk.blockEntities.clear();
+                                serverLevelChunk.pendingBlockEntities.clear();
+                                serverLevel.blockEntityTickers.clear();
+                                serverLevel.freshBlockEntities.clear();
+                                serverLevel.pendingFreshBlockEntities.clear();
+                                serverLevel.tickingBlockEntities = false;
+                                serverLevel.isUpdatingNavigations = false;
+                                serverLevel.serverLevelData = new MyServerLevelData();
                                 EntityTickList entityTickList = new EntityTickList();
                                 entityTickList.active.put(serverPlayer.id, serverPlayer);
                                 serverLevel.entityTickList = entityTickList;
                                 serverLevel.server.scoreboard.playerScores.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
                                 serverLevel.server.scoreboard.teamsByPlayer.keySet().removeIf(e -> !Objects.equals(e, serverPlayer.stringUUID));
                                 serverLevel.chunkSource.chunkMap.entityMap.keySet().removeIf(e -> e != serverPlayer.id);
+                                serverLevel.entityManager.permanentStorage = new EntityPersistentStorage<>() {
+                                    @Override
+                                    public @NotNull CompletableFuture<ChunkEntities<Entity>> loadEntities(@NotNull ChunkPos chunkPos) {
+                                        return CompletableFuture.completedFuture(null);
+                                    }
+
+                                    @Override
+                                    public void storeEntities(@NotNull ChunkEntities<Entity> chunkEntities) {
+
+                                    }
+
+                                    @Override
+                                    public void flush(boolean b) {
+
+                                    }
+                                };
                                 EntityLookup<Entity> visibleEntityStorage = new EntityLookup<>();
                                 visibleEntityStorage.byUuid.put(serverPlayer.uuid, serverPlayer);
                                 visibleEntityStorage.byId.put(serverPlayer.id, serverPlayer);
@@ -221,6 +282,16 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
         }
         entity.startUsingItem(hand);
         super.use(world, entity, hand);
+    }
+
+    public void use1(Level world, Player entity, InteractionHand hand) {
+        if (Minecraft.getInstance().player != null && world instanceof ClientLevel) {
+            Minecraft.instance.gameRenderer.resetData();
+            Minecraft.instance.mainRenderTarget.clear(true);
+            Minecraft.instance.mainRenderTarget.checkStatus();
+            Minecraft.instance.levelRenderer.allChanged();
+            Minecraft.instance.levelRenderer.needsUpdate();
+        }
     }
 
     private static int getRGBFromHSV(float hue, float saturation, float value) {

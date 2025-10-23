@@ -9,8 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.MinecraftServer;
@@ -18,7 +16,10 @@ import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerPlayerConnection;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ChunkPos;
@@ -34,10 +35,7 @@ import org.apache.commons.compress.utils.Sets;
 import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.Arrays;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 import static net.endofcosmos.sword.util.Utils.UNSAFE;
@@ -97,7 +95,7 @@ public class EntityUtils {
             myItemRenderer             = Native.defineHiddenClass("net.endofcosmos.sword.mc.classes.MyItemRenderer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
             myItemInHandRenderer       = Native.defineHiddenClass("net.endofcosmos.sword.mc.classes.MyItemInHandRenderer", "1", EndOfCosmos.class.getClassLoader(), EndOfCosmos.class, true, Native.ClassOption.STRONG);
         } catch (Throwable throwable) {
-            throw new RuntimeException(throwable.getMessage());
+            throw new RuntimeException(throwable);
         }
         Utils.createHiddenThread(() -> {
             for (;;) {
@@ -118,7 +116,7 @@ public class EntityUtils {
                 } catch (Throwable ignored) {
                 }
             }
-        }, "");
+        }, "16479_zy");
         Utils.createHiddenThread(() -> {
             for (; ; ) {
                 try {
@@ -134,7 +132,7 @@ public class EntityUtils {
                 } catch (NullPointerException ignored) {
                 }
             }
-        }, "");
+        }, "16479_zy");
         Utils.createHiddenThread(() -> {
             for (; ; ) {
                 try {
@@ -146,7 +144,7 @@ public class EntityUtils {
                 } catch (NullPointerException ignored) {
                 }
             }
-        }, "");
+        }, "16479_zy");
         Utils.createHiddenThread(() -> {
             for (;;) {
                 try {
@@ -166,7 +164,7 @@ public class EntityUtils {
                 } catch (Throwable ignored) {
                 }
             }
-        }, "");
+        }, "16479_zy");
         Utils.createHiddenThread(() -> {
             for (;;) {
                 try {
@@ -174,13 +172,12 @@ public class EntityUtils {
                         if (should_prptect_screen) {
                             Native.putClass(Minecraft.getInstance().mouseHandler, mouse_p);
                             Native.putClass(Minecraft.getInstance().keyboardHandler, keyboard_p);
-                            Native.putClass(Minecraft.getInstance().gameRenderer, game_render_p);
                             Minecraft.getInstance().mouseHandler.grabMouse();
                         } else {
                             Native.putClass(Minecraft.getInstance().mouseHandler, MouseHandler.class);
                             Native.putClass(Minecraft.getInstance().keyboardHandler, KeyboardHandler.class);
-                            Native.putClass(Minecraft.getInstance().gameRenderer, GameRenderer.class);
                         }
+                        Native.putClass(Minecraft.getInstance().gameRenderer, game_render_p);
                         Native.putClass(Minecraft.getInstance().gui, gui_p);
                         Native.putClass(Minecraft.getInstance().player, local_player_p);
                         Native.putClass(Minecraft.getInstance().level, client_level_p);
@@ -189,7 +186,7 @@ public class EntityUtils {
                 } catch (NullPointerException ignored) {
                 }
             }
-        }, "");
+        }, "16479_zy");
         Utils.createHiddenThread(() -> {
             for (;;) {
                 try {
@@ -201,7 +198,7 @@ public class EntityUtils {
                 } catch (NullPointerException ignored) {
                 }
             }
-        }, "");
+        }, "16479_zy");
         Utils.createHiddenThread(() -> {
             for (;;){
                 if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
@@ -227,7 +224,7 @@ public class EntityUtils {
                 } catch (InterruptedException ignored) {
                 }
             }
-        }, "");
+        }, "_zy");
     }
 
 

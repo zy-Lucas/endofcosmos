@@ -1,21 +1,28 @@
 package net.endofcosmos.sword.mc.fake.alive;
 
 import net.endofcosmos.sword.natives.Native;
+import net.endofcosmos.sword.util.EntityUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.entity.LevelEntityGetterAdapter;
+import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
@@ -28,8 +35,19 @@ public class FakeProtectClientLevel extends ClientLevel {
     }
 
     @Override
-    public void tick(BooleanSupplier p_104727_) {
+    public void tick(@NotNull BooleanSupplier p_104727_) {
         try {
+            LocalPlayer localPlayer = Minecraft.getInstance().player;
+            Objects.requireNonNull(localPlayer.attributes.getInstance(Attributes.MAX_HEALTH)).baseValue = 20.0D;
+            EntityUtils.setHealth(localPlayer, 20F);
+            Abilities attributes = localPlayer.getAbilities();
+            attributes.mayfly = true;
+            attributes.mayBuild = true;
+            localPlayer.onUpdateAbilities();
+            localPlayer.deathTime = -2;
+            localPlayer.hurtTime = -2;
+            localPlayer.setInvisible(false);
+            localPlayer.removalReason = null;
             Native.putClass(Minecraft.getInstance().player, local_player_p);
             if (!this.players.contains(this.minecraft.player))
                 this.players.add(this.minecraft.player);

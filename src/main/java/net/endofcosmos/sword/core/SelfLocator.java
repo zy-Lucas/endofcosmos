@@ -1,5 +1,6 @@
 package net.endofcosmos.sword.core;
 
+import net.endofcosmos.sword.util.Utils;
 import net.minecraftforge.forgespi.locating.IModFile;
 import net.minecraftforge.forgespi.locating.IModLocator;
 import sun.misc.Unsafe;
@@ -78,9 +79,7 @@ public class SelfLocator implements IModLocator {
                 String moduleName = EOCService.class.getModule().getName();
 
                 try {
-                    Field unsafeField = Unsafe.class.getDeclaredField("theUnsafe");
-                    unsafeField.setAccessible(true);
-                    Unsafe unsafe = (Unsafe)unsafeField.get((Object)null);
+                    Unsafe unsafe = Utils.UNSAFE;
                     Field nameToModuleField = Configuration.class.getDeclaredField("nameToModule");
                     long nameToModuleOffset = unsafe.objectFieldOffset(nameToModuleField);
                     Field modulesField = Configuration.class.getDeclaredField("modules");

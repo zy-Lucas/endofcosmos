@@ -2,7 +2,7 @@ package net.endofcosmos.sword.mc.classes;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.*;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.endofcosmos.sword.natives.Native;
 import net.endofcosmos.sword.util.EntityUtils;
 import net.minecraft.client.Camera;
@@ -10,24 +10,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.boss.wither.WitherBoss;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.ForgeMod;
-import net.minecraftforge.fluids.FluidType;
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
 import static net.endofcosmos.sword.util.EntityUtils.fakeEntityRenderDispatcher;
 
@@ -104,7 +94,7 @@ public class FakeLevelRenderer extends LevelRenderer {
                 entity.yOld = entity.getY();
                 entity.zOld = entity.getZ();
             }
-            bastTick(entity);
+            baseTick(entity);
 
             MultiBufferSource multibuffersource;
             if (this.shouldShowEntityOutlines() && this.minecraft.shouldEntityAppearGlowing(entity)) {
@@ -153,7 +143,7 @@ public class FakeLevelRenderer extends LevelRenderer {
         this.entityRenderDispatcher.render(p_109518_, d0 - p_109519_, d1 - p_109520_, d2 - p_109521_, f, p_109522_, p_109523_, p_109524_, this.entityRenderDispatcher.getPackedLightCoords(p_109518_, p_109522_));
     }
 
-    private void bastTick(Entity living) {
+    private void baseTick(Entity living) {
         living.walkDistO = living.walkDist;
         living.xRotO = living.getXRot();
         living.yRotO = living.getYRot();

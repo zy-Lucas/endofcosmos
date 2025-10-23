@@ -1,6 +1,7 @@
 package net.endofcosmos.sword.util.music;
 
-import java.util.*;
+import java.util.List;
+import java.util.TreeMap;
 
 public class LrcDisplayer implements Runnable {
     private final TreeMap<Integer, List<String>> lrc;
@@ -8,7 +9,7 @@ public class LrcDisplayer implements Runnable {
     private final LrcWindow window;
 
     public LrcDisplayer(TreeMap<Integer, List<String>> lrc, long startTime, LrcWindow window) {
-        this.lrc = lrc;
+        this.lrc    = lrc;
         this.startTime = startTime;
         this.window = window;
     }

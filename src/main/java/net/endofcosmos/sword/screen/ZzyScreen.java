@@ -15,8 +15,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import java.util.Random;
 
 @OnlyIn(value=Dist.CLIENT)
-public class ZzyScreen
-        extends Screen {
+public class ZzyScreen extends Screen {
     private final Font font;
     private final Minecraft mc = Minecraft.getInstance();
     private final int width;

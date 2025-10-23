@@ -1,8 +1,13 @@
 package net.endofcosmos.sword.util.music;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeMap;
 
 public class LrcParser {
     public static TreeMap<Integer, List<String>> parse(InputStream lrcStream) throws IOException {

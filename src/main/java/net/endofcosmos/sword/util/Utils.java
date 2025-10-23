@@ -1,6 +1,7 @@
 package net.endofcosmos.sword.util;
 
 import net.endofcosmos.sword.natives.Native;
+import org.jetbrains.annotations.NotNull;
 import sun.misc.Unsafe;
 
 import java.io.File;
@@ -22,18 +23,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
+import java.util.concurrent.Executor;
 
 public class Utils {
     private static final String OS = System.getProperty("os.name").toLowerCase(Locale.ROOT);
     private static final MethodHandles.Lookup lookup;
     private static final MethodHandle objectFieldOffsetInternal;
     private static final MethodHandle native_library_impl_constructor;
-    public static final MethodHandle open;
-    public static final MethodHandle find;
+    private static final MethodHandle open;
+    private static final MethodHandle find;
     private static final Object internalUNSAFE;
     public static final Object native_library_impl_o;
     public static final Class<?> native_library_impl;
@@ -46,6 +45,8 @@ public class Utils {
     public static final VarHandle class_reflection_data;
     public static final VarHandle allowSecurityManager;
     public static final Unsafe UNSAFE;
+    public static final Runnable runnable = () -> {};
+    public static final Executor executor = command -> {};
 
     static {
         Unsafe instance = null;
@@ -221,6 +222,14 @@ public class Utils {
         }
     }
 
+    public static byte[] getClassByte(Class<?> clazz) throws IOException {
+        String resource = clazz.getName().replace('.', '/') + ".class";
+        try (InputStream in = clazz.getClassLoader().getResourceAsStream(resource)) {
+            if (in == null) throw new IOException("Resource not found: " + resource);
+            return in.readAllBytes();
+        }
+    }
+
     private static boolean isStatic(int mod) {
         return Modifier.isStatic(mod);
     }
@@ -333,5 +342,9 @@ public class Utils {
         }
 
         return tempLib;
+    }
+
+    public static @NotNull Executor getExecutor() {
+        return command -> {};
     }
 }

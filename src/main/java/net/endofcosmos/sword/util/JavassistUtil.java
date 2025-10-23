@@ -5,7 +5,8 @@ import net.endofcosmos.sword.agent.javassist.*;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
-import java.util.List;
+import java.util.*;
+import java.util.concurrent.Executor;
 
 public class JavassistUtil {
     private static final ClassPool pool = ClassPool.getDefault();
@@ -108,7 +109,26 @@ public class JavassistUtil {
     private static String defaultValue(Class<?> ret) {
         if (ret == boolean.class) return "false";// 17不支持用Class<?>写switch
         if (ret == char.class)    return "'\\0'";
-        if (ret.isPrimitive())    return "0";
+        if (String.class.isAssignableFrom(ret))   return "\"\"";
+        if (Map.class.isAssignableFrom(ret))      return "new java.util.HashMap()";
+        if (Set.class.isAssignableFrom(ret))      return "new java.util.HashSet()";
+        if (List.class.isAssignableFrom(ret))     return "new java.util.ArrayList()";
+        if (Optional.class.isAssignableFrom(ret)) return "java.util.Optional.empty()";
+        if (Runnable.class.isAssignableFrom(ret)) return "net.endofcosmos.sword.util.Utils.runnable";
+        if (Executor.class.isAssignableFrom(ret)) return "net.endofcosmos.sword.util.Utils.executor";
+        if (ret.isArray()) {
+            Class<?> componentType = ret.getComponentType();
+            int dims = 1;
+            while (componentType.isArray()) {
+                componentType = componentType.getComponentType();
+                dims++;
+            }
+
+            StringBuilder sb = new StringBuilder("new ").append(componentType.getCanonicalName()).append("[0]");
+            sb.append("[]".repeat(Math.max(0, dims - 1)));
+            return sb.toString();
+        }
+        if (ret.isPrimitive()) return "0";
         return "null";
     }
 

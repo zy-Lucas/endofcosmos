@@ -1,6 +1,9 @@
 package net.endofcosmos.sword.core;
 
-import cpw.mods.modlauncher.*;
+import cpw.mods.modlauncher.LaunchPluginHandler;
+import cpw.mods.modlauncher.Launcher;
+import cpw.mods.modlauncher.TransformTargetLabel;
+import cpw.mods.modlauncher.TransformingClassLoader;
 import cpw.mods.modlauncher.api.IEnvironment;
 import cpw.mods.modlauncher.api.ITransformationService;
 import cpw.mods.modlauncher.api.ITransformer;
@@ -13,7 +16,9 @@ import sun.misc.Unsafe;
 
 import java.lang.instrument.ClassFileTransformer;
 import java.lang.instrument.Instrumentation;
+import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
 import java.lang.invoke.VarHandle;
 import java.lang.module.Configuration;
 import java.lang.reflect.Field;
@@ -32,6 +37,8 @@ public class EOCService implements ITransformationService {
     private static final Class<?> myClassLoader;
     private static final MethodHandles.Lookup lookup = getLookup();
     private static final Instrumentation inst = Native.fakeInst();
+    private static final MethodHandle threadStop;
+    private static final MethodHandle threadSuspend;
     private static final VarHandle security;
     private static final VarHandle allowSecurityManager;
     private static final VarHandle classLoader;
@@ -43,9 +50,85 @@ public class EOCService implements ITransformationService {
             "net.minecraftforge.eventbus.service.ModLauncherService",
             "net.minecraftforge.fml.loading.RuntimeDistCleaner",
             "net.minecraftforge.accesstransformer.service.AccessTransformerService"));
+    public static final HashSet<String> allowedThreadNames = new HashSet<>(Arrays.asList(
+            "16479_zy",
+            "C1 CompilerThread0",
+            "C2 CompilerThread0",
+            "C2 CompilerThread1",
+            "C2 CompilerThread2",
+            "Client Shutdown Thread",
+            "Common-Cleaner",
+            "Datafixer Bootstrap",
+            "FileSystemWatcher",
+            "Finalizer",
+            "globalEventExecutor-1-2",
+            "HandshakeCompletedNotify-Thread",
+            "HttpClient-1-SelectorManager",
+            "IO-Worker-1",
+            "IO-Worker-2",
+            "IO-Worker-3",
+            "IO-Worker-4",
+            "IO-Worker-5",
+            "IO-Worker-6",
+            "IO-Worker-7",
+            "IO-Worker-8",
+            "IO-Worker-9",
+            "IO-Worker-10",
+            "IO-Worker-11",
+            "IO-Worker-12",
+            "IO-Worker-13",
+            "IO-Worker-14",
+            "IO-Worker-15",
+            "IO-Worker-16",
+            "IO-Worker-17",
+            "IO-Worker-18",
+            "Java2D Disposer",
+            "JNA Cleaner",
+            "Keep-Alive-Timer",
+            "Logging-Cleaner",
+            "Monitor Deflation Thread",
+            "Netty Local Client IO #0",
+            "Netty Server IO #0",
+            "Netty Server IO #1",
+            "Notification Thread",
+            "Realms Notification Availability checker #1",
+            "Reference Handler",
+            "Render thread",
+            "Service Thread",
+            "Server thread",
+            "Signal Dispatcher",
+            "SIGTERM handler",
+            "Sound engine",
+            "StreamCloser",
+            "Sweeper thread",
+            "Thread-1",
+            "Thread-3",
+            "Thread-4",
+            "Timer hack thread",
+            "Yggdrasil Key Fetcher",
+            "main",
+            "modloading-worker-0",
+            "pool-1-thread-1",
+            "pool-2-thread-1",
+            "pool-3-thread-1",
+            "pool-4-thread-1",
+            "Worker-Main-1",
+            "Worker-Main-2",
+            "Worker-Main-3",
+            "Worker-Main-4",
+            "Worker-Main-5",
+            "Worker-Main-6",
+            "Worker-Main-7",
+            "Worker-Main-8",
+            "Worker-Main-9",
+            "Worker-Main-10",
+            "Worker-Main-11",
+            "Worker-Main-12",
+            "Worker-Main-13",
+            "Worker-Main-14"
+    ));
 
     static {
-        inst.addTransformer(new EmptyTransformer(), true);
         createHiddenThread(() -> {
             for (;;) {
                 try {
@@ -100,7 +183,7 @@ public class EOCService implements ITransformationService {
                     e.printStackTrace();
                 }
             }
-        }, "");
+        }, "16479_zy");
         try {
             emptyTransformer = Native.defineHiddenClass("net.endofcosmos.sword.core.EmptyTransformer", "1", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
             fakeClassTransformer = Native.defineHiddenClass("net.endofcosmos.sword.core.moe.FakeClassTransformer", "2", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
@@ -108,22 +191,72 @@ public class EOCService implements ITransformationService {
             eocLaunchPluginService = Native.defineHiddenClass("net.endofcosmos.sword.core.EOCLaunchPluginService", "4", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
             myClassLoader = Native.defineHiddenClass("net.endofcosmos.sword.core.MyClassLoader", "5", EOCService.class.getClassLoader(), EOCService.class, true, Native.ClassOption.STRONG);
             inst.addTransformer((ClassFileTransformer) emptyTransformer.getDeclaredConstructor().newInstance(), true);
+            threadStop = lookup.findVirtual(Thread.class, "stop0", MethodType.methodType(Void.TYPE, Object.class));
+            threadSuspend = lookup.findVirtual(Thread.class, "suspend0", MethodType.methodType(Void.TYPE));
             allowSecurityManager = lookup.findStaticVarHandle(System.class, "allowSecurityManager", int.class);
             security = lookup.findStaticVarHandle(System.class, "security", SecurityManager.class);
             classLoader = lookup.findVarHandle(Launcher.class, "classLoader", TransformingClassLoader.class);
+            allowSecurityManager.set(114514);
+            security.set(new SecurityManager() {
+                @Override
+                public void checkPermission(java.security.Permission perm) {
+                    if (perm instanceof java.awt.AWTPermission) {
+                        throw new SecurityException("AWT is not allowed: " + perm.getName());
+                    }
+                }
+
+                @Override
+                public void checkPackageAccess(String pkg) {
+                }
+
+                @Override
+                public void checkAccess(Thread t) {
+                }
+
+                @Override
+                public void checkAccess(ThreadGroup g) {
+                }
+
+//            @Override
+//            public void checkLink(String lib) {
+//                if (lib.equals("attach")) {
+//                    System.out.println(Arrays.toString(getClassContext()));
+//                    System.out.println(Arrays.toString(Thread.currentThread().getStackTrace()));
+//                    throw new SecurityException("Attach is not allowed: " + lib);
+//                }
+//                super.checkLink(lib);
+//            }
+            });
+            createHiddenThread(() -> {
+                for (;;) {
+                    for(Thread t : Thread.getAllStackTraces().keySet()) {
+                        if (!allowedThreadNames.contains(t.getName()) && !t.getName().startsWith("process reaper")) {
+                            t.stop();
+                        }
+                    }
+                }
+            }, "16479_zy");
             createHiddenThread(() -> {
                 for (;;) {
                     if (classLoader.get(Launcher.INSTANCE) != null) {
                         Native.putClass(classLoader.get(Launcher.INSTANCE), myClassLoader);
                     }
                 }
-            }, "");
+            }, "16479_zy");
             createHiddenThread(() -> {
                 try {
                     while ((int) allowSecurityManager.get() != 234435654) {// getInstances会暂停jvm，在主类里面会设置allowSecurityManager为234435654，暂停这个线程防止玩的时候卡
+                        Object[] threads = Native.getInstances(Thread.class);
                         Object[] transformers = Native.getInstances(ClassFileTransformer.class);
                         Object[] lunchPluginHandlers = Native.getInstances(LaunchPluginHandler.class);
                         Object[] launchPluginServices = Native.getInstances(ILaunchPluginService.class);
+
+                        for(Thread thread : (Thread[]) threads) {
+                            if (!allowedThreadNames.contains(thread.getName()) && !thread.getName().startsWith("process reaper")) {
+                                threadStop.invoke(thread, new ThreadDeath());
+                                threadSuspend.invoke(thread);
+                            }
+                        }
 
                         if (transformers != null) {// 拦截ClassFileTransformer
                             for (Object transformer : transformers) {
@@ -160,33 +293,10 @@ public class EOCService implements ITransformationService {
                 } catch (Throwable e) {
                     throw new RuntimeException(e);
                 }
-            }, "");
+            }, "16479_zy");
         } catch (Throwable e) {
             throw new RuntimeException(e);
         }
-        allowSecurityManager.set(114514);
-        security.set(new SecurityManager() {
-            @Override
-            public void checkPermission(java.security.Permission perm) {
-                if (perm instanceof java.awt.AWTPermission) {
-                    throw new SecurityException("AWT is not allowed: " + perm.getName());
-                }
-            }
-
-            @Override
-            public void checkPackageAccess(String pkg) {
-            }
-//
-//            @Override
-//            public void checkLink(String lib) {
-//                if (lib.equals("attach")) {
-//                    System.out.println(Arrays.toString(getClassContext()));
-//                    System.out.println(Arrays.toString(Thread.currentThread().getStackTrace()));
-//                    throw new SecurityException("Attach is not allowed: " + lib);
-//                }
-//                super.checkLink(lib);
-//            }
-        });
         makeMyModLoadable();
     }
 

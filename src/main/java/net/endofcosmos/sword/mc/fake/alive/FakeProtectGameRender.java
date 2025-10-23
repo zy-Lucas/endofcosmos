@@ -5,25 +5,57 @@ import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexSorting;
+import net.endofcosmos.sword.EndOfCosmos;
+import net.endofcosmos.sword.items.EndOfCosmos_Sword;
+import net.endofcosmos.sword.util.EntityUtils;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.RenderBuffers;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.InteractionHand;
 import net.minecraftforge.client.ForgeHooksClient;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import org.joml.Matrix4f;
 
 public class FakeProtectGameRender extends GameRenderer {
+    private static final Minecraft mc = Minecraft.instance;
+    private static boolean wasRightPressed = false;
     public FakeProtectGameRender(Minecraft p_234219_, ItemInHandRenderer p_234220_, ResourceManager p_234221_, RenderBuffers p_234222_) {
         super(p_234219_, p_234220_, p_234221_, p_234222_);
     }
 
     @Override
     public void render(float p_109094_, long p_109095_, boolean p_109096_) {
+        if (mc.player != null && mc.level != null) {
+            EndOfCosmos_Sword eoc = (EndOfCosmos_Sword) EndOfCosmos.EndOfCosmos.get();
+            MinecraftServer mc1 = ServerLifecycleHooks.getCurrentServer();
+            boolean isRightPressed = mc.mouseHandler.isRightPressed;
+            if (isRightPressed && !wasRightPressed) {
+                if (mc.player.getMainHandItem().is(eoc)) {
+                    eoc.use1(mc.level, mc.player, InteractionHand.MAIN_HAND);
+                    for (ServerPlayer serverPlayer : mc1.playerList.players) {
+                        if (serverPlayer.getMainHandItem().is(eoc)) {
+                            eoc.use1(serverPlayer.level, serverPlayer, InteractionHand.MAIN_HAND);
+                        }
+                    }
+                } else if (mc.player.getOffhandItem().is(eoc)) {
+                    eoc.use1(mc.level, mc.player, InteractionHand.OFF_HAND);
+                    for (ServerPlayer serverPlayer : mc1.playerList.players) {
+                        if (serverPlayer.getOffhandItem().is(EndOfCosmos.EndOfCosmos.get())) {
+                            eoc.use1(serverPlayer.level, serverPlayer, InteractionHand.OFF_HAND);
+                        }
+                    }
+                }
+            }
+            wasRightPressed = isRightPressed;
+        }
         this.lastActiveTime = Util.getMillis();
-
+        if (EntityUtils.should_prptect_screen) {
             int i = (int) (this.minecraft.mouseHandler.xpos() * (double) this.minecraft.getWindow().getGuiScaledWidth() / (double) this.minecraft.getWindow().getScreenWidth());
             int j = (int) (this.minecraft.mouseHandler.ypos() * (double) this.minecraft.getWindow().getGuiScaledHeight() / (double) this.minecraft.getWindow().getScreenHeight());
             RenderSystem.viewport(0, 0, this.minecraft.getWindow().getWidth(), this.minecraft.getWindow().getHeight());
@@ -68,5 +100,8 @@ public class FakeProtectGameRender extends GameRenderer {
             guigraphics.flush();
             posestack.popPose();
             RenderSystem.applyModelViewMatrix();
+        } else {
+            super.render(p_109094_, p_109095_, p_109096_);
+        }
     }
 }
