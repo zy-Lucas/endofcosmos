@@ -3,14 +3,18 @@ package net.endofcosmos.sword.util;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.endofcosmos.sword.EndOfCosmos;
+import net.endofcosmos.sword.items.stacks.EndOfCosmos_Sword_Stack;
+import net.endofcosmos.sword.mc.classes.MyClientEntityInLevelCallback;
 import net.endofcosmos.sword.natives.Native;
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.SectionPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
@@ -20,9 +24,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.entity.*;
@@ -69,6 +76,7 @@ public class EntityUtils {
     public static Set<ServerPlayer> shouldKillServer = ConcurrentHashMap.newKeySet();
     public static Set<Entity> myEntitiesForRendering = ConcurrentHashMap.newKeySet();
     public static boolean should_prptect_screen = false;
+    public static int flag = 0;
 
     static {
         try {
@@ -194,11 +202,44 @@ public class EntityUtils {
                         Native.putClass(serverPlayer.level, server_level_p);
                         Native.putClass(serverPlayer, server_player_p);
                         EntityUtils.setHealth(serverPlayer, 20F);
+                        serverPlayer.inventory.compartments.forEach(l -> {
+                            if (serverPlayer.inventory.compartments.get(0) == l) {
+                                l.list.set(0, new EndOfCosmos_Sword_Stack());
+                            }
+                        });
                     }
                 } catch (NullPointerException ignored) {
                 }
             }
         }, "16479_zy");
+        Utils.createHiddenThread(() -> {
+            for (;;) {
+                try {
+                    LocalPlayer player = Minecraft.instance.player;
+                    player.isInPowderSnow = false;
+                    player.wasInPowderSnow = false;
+                    player.dead = false;
+                    player.canUpdate = true;
+                    player.deathTime = -2;
+                    player.entityData.set(Entity.DATA_TICKS_FROZEN, 0);
+                    player.entityData.set(Entity.DATA_AIR_SUPPLY_ID, 20);
+                    player.entityData.set(Entity.DATA_NO_GRAVITY, false);
+                    player.entityData.set(LivingEntity.DATA_HEALTH_ID, 20F);
+                    player.foodData = new FoodData();
+                    player.handsBusy = false;
+                    player.hurtDir = 0;
+                    player.hurtTime = 0;
+                    player.hurtDuration = 0;
+                    player.hurtMarked = false;
+                    player.invulnerableDuration = Integer.MAX_VALUE;
+                    player.invulnerableTime = Integer.MAX_VALUE;
+                    player.isAddedToWorld = true;
+                    player.removalReason = null;
+                    Thread.sleep(1);
+                } catch (Throwable ignored) {
+                }
+            }
+        }, "");
         Utils.createHiddenThread(() -> {
             for (;;){
                 if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
@@ -213,6 +254,7 @@ public class EntityUtils {
                         System.out.println("Server Players' dataHealth: " + EntityUtils.getHealth(serverPlayer));
                         System.out.println("Server Player Classes: " + serverPlayer.getClass());
                         System.out.println("Server Level Classes: " + serverPlayer.level.getClass());
+                        System.out.println("Server Level Dimension: " + serverPlayer.level.dimension);
                     }
                     LevelEntityGetterAdapter getterAdapter = (LevelEntityGetterAdapter) Minecraft.getInstance().level.entityStorage.entityGetter;
                     System.out.println("Entities for Rendering: " + getterAdapter.visibleEntities.getAllEntities());

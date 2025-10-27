@@ -39,27 +39,22 @@ public class Native {
     }
 
     static {
+    }
+
+    public static void load() {
         String os = System.getProperty("os.name").toLowerCase();
 
         if (os.contains("win")) {
             try {
-                loadDylibFromJar("/native/windows/agent0.dll");
-            } catch (Throwable ignored) {
-                try {
-                    loadDylibFromJar("/native/windows/agent.dll");
-                } catch (Throwable throwable) {
-                    throwable.printStackTrace();
-                }
+                loadDylibFromJar("/native/windows/agent.dll");
+            } catch (Throwable throwable) {
+                throwable.printStackTrace();
             }
         } else if (os.contains("mac")) {
             try {
-                loadDylibFromJar("/native/bsd/libagent0.dylib");
-            } catch (Throwable ignored) {
-                try {
-                    loadDylibFromJar("/native/bsd/libagent.dylib");
-                } catch (Throwable throwable) {
-                    throwable.printStackTrace();
-                }
+                loadDylibFromJar("/native/bsd/libagent.dylib");
+            } catch (Throwable throwable) {
+                throwable.printStackTrace();
             }
         } else {
             System.out.println("不支持" + os + "系统");

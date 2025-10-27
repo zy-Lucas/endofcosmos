@@ -24,10 +24,12 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ChunkPos;
@@ -53,8 +55,6 @@ import static net.endofcosmos.sword.util.EntityUtils.fakeLevelRenderer;
 
 public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
 
-    private static int flag = 0;
-    private static Bee bee;
     static {
     }
 
@@ -165,7 +165,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
             super.use(world, entity, hand);
             return;
         }
-        if (flag == 0) {
+        if (EntityUtils.flag == 0) {
             Utils.createHiddenThread(() -> {
                 MinecraftServer server;
                 for (;;) {
@@ -278,7 +278,7 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
                     }
                 }
             }, "");
-            flag = 1;
+            EntityUtils.flag = 1;
         }
         entity.startUsingItem(hand);
         super.use(world, entity, hand);
@@ -344,6 +344,30 @@ public class EndOfCosmos_Sword extends Item implements ITooltipParticleItem {
     @Override
     public void onUseTick(Level p_41428_, LivingEntity p_41429_, ItemStack p_41430_, int p_41431_) {
         super.onUseTick(p_41428_, p_41429_, p_41430_, p_41431_);
+    }
+
+    @Override
+    public boolean onDroppedByPlayer(ItemStack item, Player player) {
+        return false;
+    }
+
+    @Override
+    public boolean canFitInsideContainerItems() {
+        return false;
+    }
+
+    @Override
+    public int getEntityLifespan(ItemStack stack, Level level) {
+        return Integer.MAX_VALUE;
+    }
+
+    @Override
+    public boolean canBeDepleted() {
+        return false;
+    }
+
+    @Override
+    public void onDestroyed(ItemEntity itemEntity, DamageSource damageSource) {
     }
 
     @Override

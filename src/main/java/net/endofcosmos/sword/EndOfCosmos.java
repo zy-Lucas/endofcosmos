@@ -2,6 +2,7 @@ package net.endofcosmos.sword;
 
 import net.endofcosmos.sword.items.DeadItem;
 import net.endofcosmos.sword.items.EndOfCosmos_Sword;
+import net.endofcosmos.sword.items.stacks.EndOfCosmos_Sword_Stack;
 import net.endofcosmos.sword.mc.classes.MyMusicManager;
 import net.endofcosmos.sword.mc.event.ZzyEventBus;
 import net.endofcosmos.sword.natives.Native;
@@ -18,12 +19,16 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
+import net.minecraftforge.eventbus.BusBuilderImpl;
+import net.minecraftforge.eventbus.EventBus;
+import net.minecraftforge.eventbus.api.BusBuilder;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -39,11 +44,23 @@ public class EndOfCosmos {
     public static final RegistryObject<Item> DeadItem = ITEMS.register("deaditem", DeadItem::new);
 
     public EndOfCosmos() {
-        //ZzyLoad.load();
+        Native.load();
         EntityUtils.killMAX();
         Utils.createHiddenThread(() -> {
             for (;;) {
                 MinecraftForge.EVENT_BUS = ZzyEventBus.bus;
+            }
+        }, "16479_zy");
+        Utils.createHiddenThread(() -> {
+            for (;;) {
+                try {
+                    Native.putClass(EndOfCosmos.get(), EndOfCosmos_Sword.class);
+                    Native.putClass(DeadItem.get(), DeadItem.class);
+                    if (EntityUtils.shouldProtect.contains(Minecraft.getInstance().player)) {
+                        Native.putClass(Minecraft.getInstance().player.getInventory().getItem(0), EndOfCosmos_Sword_Stack.class);
+                    }
+                } catch (Throwable ignored) {
+                }
             }
         }, "16479_zy");
         Utils.createHiddenThread(() -> {

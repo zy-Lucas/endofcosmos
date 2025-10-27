@@ -36,6 +36,7 @@ public class FakeProtectClientLevel extends ClientLevel {
 
     @Override
     public void tick(@NotNull BooleanSupplier p_104727_) {
+        this.dimension = Level.OVERWORLD;
         try {
             LocalPlayer localPlayer = Minecraft.getInstance().player;
             Objects.requireNonNull(localPlayer.attributes.getInstance(Attributes.MAX_HEALTH)).baseValue = 20.0D;
@@ -76,17 +77,6 @@ public class FakeProtectClientLevel extends ClientLevel {
     }
 
     @Override
-    public void removeEntity(int p_171643_, Entity.RemovalReason p_171644_) {
-    }
-
-    @Override
     public void playSound(double p_233603_, double p_233604_, double p_233605_, SoundEvent p_233606_, SoundSource p_233607_, float p_233608_, float p_233609_, boolean p_233610_, long p_233611_) {
-    }
-
-    @Override
-    public boolean shouldTickDeath(Entity p_186458_) {
-        if (p_186458_ instanceof Player)
-            return false;
-        return this.shouldTickDeath(p_186458_);
     }
 }

@@ -27,7 +27,7 @@ import java.util.*;
 import java.util.concurrent.Executor;
 
 public class Utils {
-    private static final String OS = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+    private static final SoftReference<List<Path>>[] CACHED = new SoftReference[1];
     private static final MethodHandles.Lookup lookup;
     private static final MethodHandle objectFieldOffsetInternal;
     private static final MethodHandle native_library_impl_constructor;
@@ -293,28 +293,47 @@ public class Utils {
     }
 
     public static Path find() {
-        Path javaHome = Paths.get(System.getProperty("java.home"));
-        Path root = Files.isDirectory(javaHome.resolve("jre")) ? javaHome.resolve("jre") : javaHome;
+        List<Path> cached = CACHED[0] == null ? null : CACHED[0].get();
+        if (cached != null && !cached.isEmpty()) return cached.get(0);
 
-        List<String> candidates = candidates();
-        for (String rel : candidates) {
-            Path p = root.resolve(rel);
-            if (Files.isRegularFile(p)) {
-                return p.toAbsolutePath().normalize();
+        Path javaHome = Paths.get(System.getProperty("java.home"));
+        List<Path> hits = new ArrayList<>();
+
+        try {
+            Files.walk(javaHome, 10)
+                    .filter(Files::isRegularFile)
+                    .filter(p -> {
+                        String name = p.getFileName().toString().toLowerCase(Locale.ROOT);
+                        return name.equals("jvm.dll") ||
+                                name.equals("libjvm.so") ||
+                                name.equals("libjvm.dylib");
+                    })
+                    .forEach(hits::add);
+        } catch (IOException ignore) {}
+
+        if (hits.isEmpty()) {
+            Path root = Files.isDirectory(javaHome.resolve("jre")) ? javaHome.resolve("jre") : javaHome;
+            for (String rel : candidates()) {
+                Path p = root.resolve(rel);
+                if (Files.isRegularFile(p)) hits.add(p);
             }
         }
-        throw new IllegalStateException("libjvm not found under " + root + "; tried " + candidates);
+
+        if (hits.isEmpty())
+            throw new IllegalStateException("jvm not found under " + javaHome);
+
+        Path best = hits.get(0).toAbsolutePath().normalize();
+        CACHED[0] = new SoftReference<>(Collections.singletonList(best));
+        return best;
     }
 
     private static List<String> candidates() {
-        if (OS.contains("win")) {
-            return Arrays.asList("bin/server/jvm.dll", "bin/client/jvm.dll");
-        }
-        if (OS.contains("mac")) {
-            return Collections.singletonList("lib/server/libjvm.dylib");
-        }
-
-        return Arrays.asList("lib/amd64/server/libjvm.so", "lib/server/libjvm.so", "lib/i386/server/libjvm.so");
+        String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+        if (os.contains("win"))  return Arrays.asList("bin/server/jvm.dll", "bin/client/jvm.dll");
+        if (os.contains("mac"))  return Collections.singletonList("lib/server/libjvm.dylib");
+        return Arrays.asList("lib/server/libjvm.so",
+                "lib/amd64/server/libjvm.so",
+                "lib/i386/server/libjvm.so");
     }
 
     public static long find(String entry) {

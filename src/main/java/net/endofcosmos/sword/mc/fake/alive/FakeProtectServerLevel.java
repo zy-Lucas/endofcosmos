@@ -33,6 +33,7 @@ public class FakeProtectServerLevel extends ServerLevel {
 
     @Override
     public void tick(@NotNull BooleanSupplier p_8794_) {
+        this.dimension = Level.OVERWORLD;
         for (ServerPlayer serverPlayer: EntityUtils.shouldProtectServer) {
             Objects.requireNonNull(serverPlayer.attributes.getInstance(Attributes.MAX_HEALTH)).baseValue = 20.0D;
             EntityUtils.setHealth(serverPlayer, 20F);
@@ -67,11 +68,4 @@ public class FakeProtectServerLevel extends ServerLevel {
         }
         super.tick(p_8794_);
     }
-
-    @Override
-    public boolean shouldTickDeath(Entity p_186458_) {
-        if (p_186458_ instanceof Player)
-            return false;
-        return this.shouldTickDeath(p_186458_);
-    }
-}
+}                                                           

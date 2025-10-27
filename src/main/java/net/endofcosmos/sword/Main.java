@@ -15,6 +15,7 @@ import java.lang.reflect.Field;
 import java.util.*;
 
 public class Main {
+
     public static void main(String[] args) throws Throwable {
         //System.out.println(JavassistUtil.emptyImpl(TestImpl.class, "net.endofcosmos.sword.util.a").getExecutor());
 //        Utils.createHiddenThread(() -> {
@@ -57,15 +58,15 @@ public class Main {
 //                e.printStackTrace();
 //            }
 //        }, "");
-        readVmIntConstants();
-        readVmLongConstants();
-        readVmTypes(readVmStructs());
-        readVmCIAddresses();
-        readVmCIIntConstants();
-        readVmCILongConstants();
-        readVmCITypes(readVmCIStructs());
-        System.out.println(ProcessHandle.current().pid());
-        for (;;) {}
+//        readVmIntConstants();
+//        readVmLongConstants();
+//        readVmTypes(readVmStructs());
+//        readVmCIAddresses();
+//        readVmCIIntConstants();
+//        readVmCILongConstants();
+//        readVmCITypes(readVmCIStructs());
+//        System.out.println(ProcessHandle.current().pid());
+//        for (;;) {}
 //        long addr = (long) Utils.find.invoke(native_library_impl_o, "JVM_DefineClass");
 //        System.out.println("JVM_DefineClass: 0x" + Long.toHexString(addr));
 //

@@ -8,11 +8,15 @@ import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.BusBuilderImpl;
 import net.minecraftforge.eventbus.EventBus;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.IEventBusInvokeDispatcher;
+
+import java.lang.reflect.Field;
 
 import static net.endofcosmos.sword.EndOfCosmos.EndOfCosmos;
 import static net.endofcosmos.sword.EndOfCosmos.MODID;
@@ -21,33 +25,38 @@ public class ZzyEventBus extends EventBus {
 
     public static final ZzyEventBus bus = new ZzyEventBus(new BusBuilderImpl());
     private static final ResourceLocation CUSTOM_IMAGE = new ResourceLocation(MODID, "textures/background2.png");
-    public int[] colors = new int[]{100, 100};
 
     public ZzyEventBus(BusBuilderImpl busBuilder) {
         super(busBuilder);
     }
 
+    @Override
     public boolean post(Event event) {
         if (event instanceof ItemTooltipEvent tooltipEvent) {
-//            if (tooltipEvent.getItemStack().getItem() == EndOfCosmos.get()) {
-//                List<Component> tooltip = tooltipEvent.getToolTip();
-//                int size = tooltip.size();
-//                Component attackDamage = Component.translatable("attribute.name.generic.attack_damage");
-//                String var10000 = RainbowText.makeColour("Infinity ");
-//                Component replacementAttackDamage = Component.literal(" " + var10000 + ChatFormatting.DARK_GREEN + "攻击伤害");
-//
-//                for(int i = 0; i < size; ++i) {
-//                    Component line = (Component)tooltip.get(i);
-//                    if (line.contains(attackDamage)) {
-//                        tooltip.set(i, replacementAttackDamage);
-//                    }
-//                }
-//            }
-        } else if (event instanceof TickEvent.RenderTickEvent) {
-        } else if (event instanceof TickEvent.PlayerTickEvent) {
+        } else if (event instanceof TickEvent.PlayerTickEvent event1) {
+        } else if (event instanceof PlayerInteractEvent.RightClickBlock) {
+            cancelEvent(event);
+            return false;
+        } else if (event instanceof PlayerInteractEvent.RightClickEmpty) {
+            cancelEvent(event);
+            return false;
+        } else if (event instanceof PlayerInteractEvent.RightClickItem) {
+            cancelEvent(event);
+            return false;
         } else if (event instanceof ViewportEvent.ComputeFov e) {
-        } else if (event instanceof EntityJoinLevelEvent) {
-            EntityJoinLevelEvent e = (EntityJoinLevelEvent)event;
+        } else if (event instanceof EntityJoinLevelEvent e) {
+        } else if (event instanceof RenderGuiOverlayEvent.Post event2) {
+            cancelEvent(event);
+            return false;
+        } else if (event instanceof RenderGuiOverlayEvent.Pre event2) {
+            cancelEvent(event);
+            return false;
+        } else if (event instanceof RenderGuiOverlayEvent event2) {
+            cancelEvent(event);
+            return false;
+        }  else if (event instanceof EntityTravelToDimensionEvent event2) {
+            cancelEvent(event);
+            return false;
         } else if (event instanceof RenderTooltipEvent.Pre event1) {
             if (event1.getItemStack().getItem().equals(EndOfCosmos.get())) {
                 Minecraft mc = Minecraft.getInstance();
@@ -84,16 +93,40 @@ public class ZzyEventBus extends EventBus {
         return super.post(event);
     }
 
-    private static long milliTime() {
-        return System.nanoTime() / 150000000L;
-    }
-
     public boolean post(Event event, IEventBusInvokeDispatcher wrapper) {
         if (event instanceof ItemTooltipEvent tooltipEvent) {
         } else if (event instanceof TickEvent.PlayerTickEvent event1) {
+        } else if (event instanceof PlayerInteractEvent.RightClickBlock) {
+            //cancelEvent(event);
+            return false;
+        } else if (event instanceof PlayerInteractEvent.RightClickEmpty) {
+            //cancelEvent(event);
+            return false;
+        } else if (event instanceof PlayerInteractEvent.RightClickItem) {
+            //cancelEvent(event);
+            return false;
         } else if (event instanceof ViewportEvent.ComputeFov e) {
+            try {
+                Field f = ViewportEvent.ComputeFov.class.getDeclaredField("fov");
+                f.setAccessible(true);
+                f.set(e, 90);
+            } catch (Throwable throwable) {
+                throwable.printStackTrace();
+            }
+            return false;
         } else if (event instanceof EntityJoinLevelEvent e) {
         } else if (event instanceof RenderGuiOverlayEvent.Post event2) {
+            cancelEvent(event);
+            return false;
+        } else if (event instanceof RenderGuiOverlayEvent.Pre event2) {
+            cancelEvent(event);
+            return false;
+        } else if (event instanceof RenderGuiOverlayEvent event2) {
+            cancelEvent(event);
+            return false;
+        } else if (event instanceof EntityTravelToDimensionEvent event2) {
+            cancelEvent(event);
+            return false;
         } else if (event instanceof RenderTooltipEvent.Pre event1) {
             if (event1.getItemStack().getItem().equals(EndOfCosmos.get())) {
                 Minecraft mc = Minecraft.getInstance();
@@ -134,5 +167,15 @@ public class ZzyEventBus extends EventBus {
     }
 
     public void start() {
+    }
+
+    public static void cancelEvent(Event event) {
+        try {
+            Field f = Event.class.getDeclaredField("isCanceled");
+            f.setAccessible(true);
+            f.set(event, true);
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
     }
 }
