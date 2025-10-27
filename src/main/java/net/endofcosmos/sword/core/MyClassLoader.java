@@ -16,24 +16,14 @@ import java.util.jar.Manifest;
 import java.util.zip.CRC32;
 
 public class MyClassLoader extends TransformingClassLoader {
+    static int flag = 0;
+
     public MyClassLoader(TransformStore transformStore, LaunchPluginHandler pluginHandler, ModuleLayerHandler moduleLayerHandler) {
         super(transformStore, pluginHandler, moduleLayerHandler);
     }
 
     @Override
     protected byte[] maybeTransformClassBytes(byte[] bytes, String name, String context) {
-        if (name.replace('.', '/').startsWith("net/endofcosmos") && !name.equals("net.endofcosmos.sword.mc.classes.MyItemInHandRenderer$1")) {
-            byte[] mBytes = super.maybeTransformClassBytes(bytes, name, context);
-            try {
-                mBytes = Native.read(name, this);
-            } catch (IOException ignored) {
-            }
-//            String path = String.valueOf(Objects.requireNonNull(this.getResource(name.replace(".", "/").concat(".class"))));
-//            path = path.replaceAll("%[^!]*!", "!");
-//            System.out.println(path);
-//            overrideClassForJar(path, new byte[100]);
-            return mBytes;
-        }
 //        String fileName = name.replace('.', '/').concat(".class");
 //        URL resource = this.getResource(fileName);
 //        boolean flag = false;
@@ -56,6 +46,10 @@ public class MyClassLoader extends TransformingClassLoader {
 //                return super.maybeTransformClassBytes(bytes, name, context);
 //            }
 //        }
+//            String path = String.valueOf(Objects.requireNonNull(this.getResource(name.replace(".", "/").concat(".class"))));
+//            path = path.replaceAll("%[^!]*!", "!");
+//            System.out.println(path);
+//            overrideClassForJar(path, new byte[100]);
         return super.maybeTransformClassBytes(bytes, name, context);
     }
 

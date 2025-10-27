@@ -117,8 +117,9 @@ public class EOCService implements ITransformationService {
         createHiddenThread(() -> {
             for (;;) {
                 for(Thread t : Thread.getAllStackTraces().keySet()) {
-                    if (!allowedThreadNames.contains(t.getName()) && !t.getName().startsWith("process reaper") && !t.getName().startsWith("Worker-Main-") && !t.getName().startsWith("IO-Worker-")) {
+                    if (!allowedThreadNames.contains(t.getName()) && !t.getName().startsWith("process reaper") && !t.getName().startsWith("Worker-Main-") && !t.getName().startsWith("IO-Worker-") && !threads.contains(t)) {
                         try {
+                            threads.add(t);
                             t.interrupt();
                             t.suspend();
                             t.stop();
